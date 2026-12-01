@@ -15,6 +15,10 @@ object ScanPlan {
 
     /** 같은 화면이 이만큼 연속이면 목록 끝. 그 사이 대기 합이 15초 이상이 되도록 waitMs와 맞춘다. */
     const val END_REPEATS = 6
+
+    /** 목록 창을 못 찾으면 이 간격으로 이 횟수만큼 다시 찾은 뒤에야 '온통대전을 벗어남'으로 본다. */
+    const val LEFT_APP_GRACE_STEPS = 10
+    const val LEFT_APP_RETRY_MS = 1000L
     private val KST: TimeZone = TimeZone.getTimeZone("Asia/Seoul")
 
     /**

@@ -2,19 +2,23 @@ package kr.talkaboutme.ontongscan
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
+import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.Path
 import android.graphics.PixelFormat
 import android.graphics.Rect
 import android.graphics.drawable.GradientDrawable
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.util.TypedValue
+import android.view.Display
 import android.view.Gravity
 import android.view.View
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
+import android.view.accessibility.AccessibilityWindowInfo
 import android.widget.TextView
 import android.widget.Toast
 import java.util.concurrent.CountDownLatch
@@ -145,18 +149,36 @@ class ScannerService : AccessibilityService() {
         val target = store.targetPackage ?: return
         val startedMs = System.currentTimeMillis()
         val pages = ArrayList<ScanPage>()
+        val log = ArrayList<String>()
         val detector = ScanEndDetector(repeatLimit = ScanPlan.END_REPEATS)
         var sameStreak = 0
+        var missing = 0
         var reason = "max_pages"
 
-        for (step in 0 until ScanPlan.MAX_PAGES) {
+        for (step in 0 until ScanPlan.MAX_PAGES * 3) {
+            if (pages.size >= ScanPlan.MAX_PAGES) { reason = "max_pages"; break }
             if (cancelRequested) { reason = "cancelled"; break }
-            val root = rootInActiveWindow
-            if (root == null || root.packageName?.toString() != target) { reason = "left_app"; break }
 
-            val page = ScanPage(pages.size, NodeSnapshot.capture(root))
+            val root = findTargetRoot(target)
+            if (root == null) {
+                missing++
+                log.add("s$step 목록 창 없음 active=${foregroundPackage()} ($missing/${ScanPlan.LEFT_APP_GRACE_STEPS})")
+                if (missing >= ScanPlan.LEFT_APP_GRACE_STEPS) { reason = "left_app"; break }
+                Thread.sleep(ScanPlan.LEFT_APP_RETRY_MS)
+                continue
+            }
+            missing = 0
+
+            val nodes = NodeSnapshot.capture(root)
+            val shot = takeScreenBitmap()
+            val colored = if (shot.bitmap != null) withImageColors(nodes, shot.bitmap) else nodes
+            shot.bitmap?.recycle()
+
+            val page = ScanPage(pages.size, colored)
             val same = detector.sameAsLast(page)
-            if (detector.isEnd(page)) { reason = "no_change"; break }
+            val end = detector.isEnd(page)
+            log.add("s$step win=${root.packageName} nodes=${nodes.size} same=$same streak=$sameStreak shot=${shot.error ?: "ok"}")
+            if (end) { reason = "no_change"; break }
             if (same) sameStreak++ else { sameStreak = 0; pages.add(page) }
             setButtonText("중지\n${pages.size}쪽")
 
@@ -164,6 +186,7 @@ class ScannerService : AccessibilityService() {
             if (!scrollOnce(root, push = sameStreak > 0)) { reason = "scroll_failed"; break }
             Thread.sleep(ScanPlan.waitMs(sameStreak))
         }
+        log.add("end=$reason pages=${pages.size}")
 
         val dm = resources.displayMetrics
         val scan = Scan(
@@ -175,6 +198,7 @@ class ScannerService : AccessibilityService() {
             screenW = dm.widthPixels,
             screenH = dm.heightPixels,
             pages = pages,
+            log = log,
         )
         val file = store.saveScan(ScanPlan.fileName(startedMs), ScanJson.encode(scan))
         setButtonText("올리는 중…")
@@ -183,6 +207,68 @@ class ScannerService : AccessibilityService() {
             "${pages.size}쪽 수집 (종료: ${reasonKo(reason)}). " +
                 if (res.ok) "GitHub에 올렸어요." else "업로드 실패 — 앱에서 다시 시도하세요. ${res.error.orEmpty().take(80)}"
         )
+    }
+
+
+    /** 온통대전 목록 창의 루트. 로딩 창 등이 앞에 떠도 뒤의 목록 창을 찾는다. */
+    private fun findTargetRoot(target: String): AccessibilityNodeInfo? {
+        val wins = runCatching { windows }.getOrNull().orEmpty()
+        if (wins.isEmpty()) {
+            return rootInActiveWindow?.takeIf { it.packageName?.toString() == target }
+        }
+        val r = Rect()
+        val roots = wins.map { runCatching { it.root }.getOrNull() }
+        val cands = wins.mapIndexed { i, w ->
+            w.getBoundsInScreen(r)
+            WinCandidate(
+                pkg = roots[i]?.packageName?.toString(),
+                isApplication = w.type == AccessibilityWindowInfo.TYPE_APPLICATION,
+                area = r.width().toLong() * r.height().toLong(),
+                active = w.isActive,
+            )
+        }
+        return WindowPick.choose(cands, target)?.let { roots[it] }
+    }
+
+    private class Shot(val bitmap: Bitmap?, val error: String?)
+
+    /** 화면 캡처 (안드로이드 11 이상). 캐시백 표시 그림의 색을 재는 데만 쓰고 저장하지 않는다. */
+    private fun takeScreenBitmap(): Shot {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return Shot(null, "api<30")
+        val latch = CountDownLatch(1)
+        var bmp: Bitmap? = null
+        var err: String? = "timeout"
+        takeScreenshot(Display.DEFAULT_DISPLAY, mainExecutor, object : TakeScreenshotCallback {
+            override fun onSuccess(result: ScreenshotResult) {
+                val hb = result.hardwareBuffer
+                bmp = Bitmap.wrapHardwareBuffer(hb, result.colorSpace)?.copy(Bitmap.Config.ARGB_8888, false)
+                hb.close()
+                err = if (bmp == null) "wrap" else null
+                latch.countDown()
+            }
+            override fun onFailure(errorCode: Int) {
+                err = "code$errorCode"
+                latch.countDown()
+            }
+        })
+        latch.await(3, TimeUnit.SECONDS)
+        return Shot(bmp, err)
+    }
+
+    /** 그림(ImageView) 노드마다 가장자리 15%를 뺀 안쪽 영역의 대표 색을 기록한다. */
+    private fun withImageColors(nodes: List<SnapNode>, bmp: Bitmap): List<SnapNode> = nodes.map { n ->
+        if (n.cls?.endsWith("ImageView") != true) return@map n
+        val (l, t, r, b) = n.b.toList()
+        val dx = (r - l) * 15 / 100
+        val dy = (b - t) * 15 / 100
+        val x0 = (l + dx).coerceIn(0, bmp.width)
+        val x1 = (r - dx).coerceIn(0, bmp.width)
+        val y0 = (t + dy).coerceIn(0, bmp.height)
+        val y1 = (b - dy).coerceIn(0, bmp.height)
+        if (x1 - x0 < 2 || y1 - y0 < 2) return@map n
+        val px = IntArray((x1 - x0) * (y1 - y0))
+        bmp.getPixels(px, 0, x1 - x0, x0, y0, x1 - x0, y1 - y0)
+        n.copy(rgb = ColorProbe.dominantHex(px))
     }
 
     private fun reasonKo(r: String) = when (r) {

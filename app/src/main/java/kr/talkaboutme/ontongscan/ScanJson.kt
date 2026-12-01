@@ -11,6 +11,7 @@ object ScanJson {
         append(",\"finished_at\":").append(quote(scan.finishedAt))
         append(",\"end_reason\":").append(quote(scan.endReason))
         append(",\"screen\":{\"w\":").append(scan.screenW).append(",\"h\":").append(scan.screenH).append('}')
+        append(",\"log\":[").append(scan.log.joinToString(",") { quote(it) }).append(']')
         append(",\"pages\":[")
         scan.pages.forEachIndexed { pi, page ->
             if (pi > 0) append(',')
@@ -27,6 +28,7 @@ object ScanJson {
                 append(",\"b\":[").append(n.b.joinToString(",")).append(']')
                 append(",\"clk\":").append(n.clk)
                 append(",\"scr\":").append(n.scr)
+                append(",\"rgb\":").append(quote(n.rgb))
                 append('}')
             }
             append("]}")
