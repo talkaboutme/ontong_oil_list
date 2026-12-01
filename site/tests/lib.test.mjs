@@ -1,0 +1,94 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  distanceKm, sortStations, effectivePrice, formatPrice, formatDistance, orNone,
+  navLinks, installMode, shouldAsk,
+} from '../lib.js';
+
+const CITY_HALL = { lat: 36.3504, lng: 127.3845 };
+const STATION = { lat: 36.3324, lng: 127.4343 }; // 대전역 부근
+
+test('distanceKm: 대전시청–대전역 약 5km', () => {
+  const d = distanceKm(CITY_HALL, STATION);
+  assert.ok(d > 4.5 && d < 5.5, String(d));
+});
+
+const list = [
+  { name: '다', lat: 36.36, lng: 127.38, prices: { gasoline: 1700, diesel: null } },
+  { name: '가', lat: 36.40, lng: 127.40, prices: { gasoline: null, diesel: 1500 } },
+  { name: '나', lat: 36.351, lng: 127.385, prices: { gasoline: 1650, diesel: 1550 } },
+];
+
+test('sortStations: 거리순', () => {
+  assert.deepEqual(sortStations(list, 'distance', CITY_HALL).map((s) => s.name), ['나', '다', '가']);
+});
+
+test('sortStations: 위치 없으면 거리순은 이름순, 거리 값 없음', () => {
+  const out = sortStations(list, 'distance', null);
+  assert.deepEqual(out.map((s) => s.name), ['가', '나', '다']);
+  assert.equal(out[0].distance, null);
+});
+
+test('sortStations: 가격 없는 곳은 최저가 정렬에서 맨 뒤', () => {
+  assert.deepEqual(sortStations(list, 'gasoline', CITY_HALL).map((s) => s.name), ['나', '다', '가']);
+  assert.deepEqual(sortStations(list, 'diesel', CITY_HALL).map((s) => s.name), ['가', '나', '다']);
+});
+
+test('sortStations: 원본을 바꾸지 않음', () => {
+  const copy = JSON.stringify(list);
+  sortStations(list, 'gasoline', CITY_HALL);
+  assert.equal(JSON.stringify(list), copy);
+});
+
+test('effectivePrice / formatPrice / formatDistance / orNone', () => {
+  assert.equal(effectivePrice(1650, 13), 1436);
+  assert.equal(effectivePrice(null, 13), null);
+  assert.equal(formatPrice(1650), '1,650원');
+  assert.equal(formatPrice(null), '정보 없음');
+  assert.equal(formatDistance(0.42), '420m');
+  assert.equal(formatDistance(3.456), '3.5km');
+  assert.equal(formatDistance(null), '');
+  assert.equal(orNone(''), '없음');
+  assert.equal(orNone(null), '없음');
+  assert.equal(orNone(' 042-1 '), '042-1');
+});
+
+const st = { name: '가수원 주유소', lat: 36.30123, lng: 127.35456 };
+const page = 'https://talkaboutme.github.io/ontong_oil_list/';
+
+test('navLinks: 아이폰 등 — 앱 스킴 + 대체 주소', () => {
+  const l = navLinks(st, page, false);
+  assert.match(l.naver.primary, /^nmap:\/\/route\/car\?/);
+  assert.match(l.naver.primary, /dlat=36\.30123/);
+  assert.match(l.naver.primary, /dlng=127\.35456/);
+  assert.match(l.naver.primary, /appname=https%3A%2F%2Ftalkaboutme/);
+  assert.equal(l.kakao.fallback, `https://map.kakao.com/link/to/${encodeURIComponent(st.name)},36.30123,127.35456`);
+  assert.match(l.kakao.primary, /^kakaomap:\/\/route\?ep=36\.30123,127\.35456&by=CAR$/);
+  assert.match(l.tmap.primary, /rGoX=127\.35456/);
+  assert.match(l.tmap.primary, /rGoY=36\.30123/);
+  assert.match(l.tmap.fallback, /apps\.apple\.com/);
+});
+
+test('navLinks: 안드로이드 — intent URL에 패키지와 대체 주소', () => {
+  const l = navLinks(st, page, true);
+  assert.match(l.naver.primary, /^intent:\/\/route\/car\?.*#Intent;scheme=nmap;.*package=com\.nhn\.android\.nmap;S\.browser_fallback_url=.*;end$/);
+  assert.match(l.kakao.primary, /package=net\.daum\.android\.map/);
+  assert.match(l.tmap.primary, /package=com\.skt\.tmap\.ku/);
+  assert.match(l.tmap.fallback, /play\.google\.com/);
+});
+
+test('installMode', () => {
+  assert.equal(installMode('Mozilla/5.0 (Linux; Android 14) KAKAOTALK 10.0', false, false), 'inapp');
+  assert.equal(installMode('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Version/17.0 Mobile/15E148 Safari/604.1', false, false), 'ios');
+  assert.equal(installMode('Mozilla/5.0 (Linux; Android 14) Chrome/130 Mobile Safari/537.36', false, true), 'prompt');
+  assert.equal(installMode('Mozilla/5.0 (Linux; Android 14) Chrome/130 Mobile Safari/537.36', true, true), 'installed');
+  assert.equal(installMode('Mozilla/5.0 (X11; Linux x86_64) Chrome/130', false, false), 'none');
+});
+
+test('shouldAsk: 거절 후 7일 동안 묻지 않음', () => {
+  const day = 86400000;
+  const now = 1_800_000_000_000;
+  assert.equal(shouldAsk(null, now), true);
+  assert.equal(shouldAsk(now - 6 * day, now), false);
+  assert.equal(shouldAsk(now - 8 * day, now), true);
+});

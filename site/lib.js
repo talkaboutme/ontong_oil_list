@@ -1,0 +1,104 @@
+// 화면과 무관한 순수 로직 (node --test로 시험). 브라우저와 Node 모두에서 ES 모듈로 쓴다.
+
+const R = 6371.0088;
+const rad = (d) => (d * Math.PI) / 180;
+
+export function distanceKm(a, b) {
+  const dLat = rad(b.lat - a.lat);
+  const dLng = rad(b.lng - a.lng);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+const byName = (a, b) => a.name.localeCompare(b.name, 'ko');
+
+/** mode: 'distance' | 'gasoline' | 'diesel'. 가격이 없는 곳은 맨 뒤. 원본은 바꾸지 않는다. */
+export function sortStations(list, mode, origin) {
+  const rows = list.map((s) => ({ ...s, distance: origin ? distanceKm(origin, s) : null }));
+  const tie = (a, b) => (a.distance != null && b.distance != null ? a.distance - b.distance : byName(a, b));
+  if (mode === 'distance') {
+    return rows.sort(origin ? (a, b) => a.distance - b.distance : byName);
+  }
+  return rows.sort((a, b) => {
+    const pa = a.prices?.[mode] ?? null;
+    const pb = b.prices?.[mode] ?? null;
+    if (pa == null && pb == null) return tie(a, b);
+    if (pa == null) return 1;
+    if (pb == null) return -1;
+    return pa - pb || tie(a, b);
+  });
+}
+
+export function effectivePrice(price, ratePct) {
+  return price == null ? null : Math.round((price * (100 - ratePct)) / 100);
+}
+
+export function formatPrice(n) {
+  return n == null ? '정보 없음' : `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}원`;
+}
+
+export function formatDistance(km) {
+  if (km == null) return '';
+  return km < 1 ? `${Math.round(km * 1000)}m` : `${km.toFixed(1)}km`;
+}
+
+export function orNone(s) {
+  const t = s == null ? '' : String(s).trim();
+  return t || '없음';
+}
+
+const STORE = {
+  naver: { android: 'com.nhn.android.nmap', ios: 'https://apps.apple.com/app/id311867728' },
+  kakao: { android: 'net.daum.android.map', ios: null },
+  tmap: { android: 'com.skt.tmap.ku', ios: 'https://apps.apple.com/app/id431589174' },
+};
+
+function intent(schemeUrl, pkg, fallback) {
+  const [scheme, rest] = schemeUrl.split('://');
+  return `intent://${rest}#Intent;scheme=${scheme};action=android.intent.action.VIEW;`
+    + `category=android.intent.category.BROWSABLE;package=${pkg};`
+    + `S.browser_fallback_url=${encodeURIComponent(fallback)};end`;
+}
+
+/**
+ * 길찾기 앱 링크. primary를 먼저 열고, 앱이 없으면 fallback(웹 지도나 설치 화면)으로.
+ * 안드로이드는 intent URL이 앱이 없을 때 fallback으로 알아서 넘어간다.
+ */
+export function navLinks(st, pageUrl, isAndroid) {
+  const name = encodeURIComponent(st.name);
+  const { lat, lng } = st;
+  const kakaoWeb = `https://map.kakao.com/link/to/${name},${lat},${lng}`;
+  const naverWeb = `https://map.naver.com/p/search/${name}`;
+  const schemes = {
+    naver: [`nmap://route/car?dlat=${lat}&dlng=${lng}&dname=${name}&appname=${encodeURIComponent(pageUrl)}`, naverWeb],
+    kakao: [`kakaomap://route?ep=${lat},${lng}&by=CAR`, kakaoWeb],
+    tmap: [`tmap://route?rGoName=${name}&rGoX=${lng}&rGoY=${lat}`, null],
+  };
+  const out = {};
+  for (const [app, [scheme, web]] of Object.entries(schemes)) {
+    const store = isAndroid ? `https://play.google.com/store/apps/details?id=${STORE[app].android}` : STORE[app].ios;
+    const fallback = web || store;
+    out[app] = {
+      primary: isAndroid ? intent(scheme, STORE[app].android, fallback) : scheme,
+      fallback,
+    };
+  }
+  return out;
+}
+
+const IN_APP = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp/i;
+
+/** 'installed' | 'inapp' | 'ios' | 'prompt' | 'none' */
+export function installMode(ua, standalone, hasPrompt) {
+  if (standalone) return 'installed';
+  if (IN_APP.test(ua)) return 'inapp';
+  if (/iPhone|iPad|iPod/.test(ua)) return 'ios';
+  if (hasPrompt) return 'prompt';
+  return 'none';
+}
+
+const WEEK = 7 * 86400000;
+
+export function shouldAsk(lastDismissMs, nowMs) {
+  return !lastDismissMs || nowMs - lastDismissMs >= WEEK;
+}
