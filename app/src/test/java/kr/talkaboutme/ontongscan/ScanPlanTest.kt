@@ -27,8 +27,30 @@ class ScanPlanTest {
     fun waitGrowsWhileScreenUnchanged() {
         assertEquals(1000L, ScanPlan.waitMs(0))
         assertEquals(2000L, ScanPlan.waitMs(1))
-        assertEquals(4000L, ScanPlan.waitMs(2))
-        assertEquals(4000L, ScanPlan.waitMs(5))
+        assertEquals(3000L, ScanPlan.waitMs(2))
+        assertEquals(4000L, ScanPlan.waitMs(3))
+        assertEquals(5000L, ScanPlan.waitMs(4))
+        assertEquals(5000L, ScanPlan.waitMs(9))
+    }
+
+    /** 목록 끝에서 한 번 더 밀어야 다음 묶음이 몇 초 뒤에 나온다 → 끝으로 판단하기 전에 충분히 기다린다. */
+    @Test
+    fun patienceBeforeEndIsAtLeast15Seconds() {
+        assertEquals(6, ScanPlan.END_REPEATS)
+        val stuckWait = (1 until ScanPlan.END_REPEATS).sumOf { ScanPlan.waitMs(it) }
+        assertTrue("stuckWait=$stuckWait", stuckWait >= 15_000L)
+    }
+
+    /** 화면이 그대로일 때는 사람이 밀듯 빠르게 튕겨 '더 불러오기'를 일으킨다. 거리는 같다. */
+    @Test
+    fun pushSwipeIsFastWithSameDistance() {
+        val slow = ScanPlan.swipe(0, 723, 1080, 2270, screenH = 2400)
+        val push = ScanPlan.swipe(0, 723, 1080, 2270, screenH = 2400, push = true)
+        assertEquals(250L, push.durationMs)
+        assertEquals(slow.startY, push.startY)
+        assertEquals(slow.endY, push.endY)
+        assertTrue(push.release)
+        assertFalse(slow.release)
     }
 
     @Test
