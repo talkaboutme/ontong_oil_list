@@ -10,6 +10,7 @@ import os
 import pathlib
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -185,6 +186,8 @@ def _count(items):
 
 
 def kakao_geocoder(rest_key, cache):
+    stats = {"key": bool(rest_key), "ok": 0, "none": 0, "fail": 0, "error": ""}
+
     def geocode(address):
         if not address:
             return None
@@ -199,11 +202,19 @@ def kakao_geocoder(rest_key, cache):
                     docs = json.loads(r.read().decode("utf-8")).get("documents") or []
                 if docs:
                     pos = (float(docs[0]["y"]), float(docs[0]["x"]))
-            except Exception as e:  # noqa: BLE001
-                print(f"주소검색 실패: {type(e).__name__}", file=sys.stderr)
+            except urllib.error.HTTPError as e:
+                stats["fail"] += 1
+                body = e.read().decode("utf-8", "replace")[:160]
+                stats["error"] = f"HTTP {e.code} {body}".replace(rest_key, "***")
                 return None  # 실패는 캐시하지 않는다
+            except Exception as e:  # noqa: BLE001
+                stats["fail"] += 1
+                stats["error"] = type(e).__name__
+                return None
+            stats["ok" if pos else "none"] += 1
             cache[address] = list(pos) if pos else None
         return pos
+    geocode.stats = stats
     return geocode
 
 
@@ -254,8 +265,12 @@ def main():
           f"오늘 호출 {state['calls']}/{budget.cap}, 탐색 {len(disc.get('done', []))}/{2 * len(opinet.daejeon_grid())}, "
           f"상세 대기 {len(disc.get('pending', []))}, 상세 {len(details)}곳")
     stations = merge_last(stations, last)
-    out = build(partners["stations"], stations, details, kakao_geocoder(os.environ.get("KAKAO_REST_KEY"), cache),
+    geocode = kakao_geocoder(os.environ.get("KAKAO_REST_KEY"), cache)
+    out = build(partners["stations"], stations, details, geocode,
                 rate, state.get("prices_at"), partners.get("scanned_at"))
+    g = geocode.stats
+    print(f"::notice title=geocode::REST 키 {'있음' if g['key'] else '없음'}, 찾음 {g['ok']}, 결과 없음 {g['none']}, "
+          f"실패 {g['fail']} {g['error']}")
 
     report = out.pop("report")
     _save("site/data/stations.json", out)

@@ -45,7 +45,7 @@ function initMap(center) {
     return;
   }
   const { maps } = window.kakao;
-  state.map = new maps.Map($('map'), { center: new maps.LatLng(center.lat, center.lng), level: 6 });
+  state.map = new maps.Map($('map'), { center: new maps.LatLng(center.lat, center.lng), level: 7 });
   if (state.origin) {
     const me = document.createElement('div');
     me.className = 'me';
@@ -60,6 +60,11 @@ function initMap(center) {
     state.pins.set(s.id, el);
   }
   refreshPins();
+  if (!state.origin && state.stations.length && maps.LatLngBounds) {  // 내 위치를 모르면 대전 전체가 보이게
+    const bounds = new maps.LatLngBounds();
+    for (const s of state.stations) bounds.extend(new maps.LatLng(s.lat, s.lng));
+    state.map.setBounds(bounds);
+  }
 }
 
 function refreshPins() {
