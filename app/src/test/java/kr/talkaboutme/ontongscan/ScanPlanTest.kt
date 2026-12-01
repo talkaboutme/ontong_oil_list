@@ -41,6 +41,18 @@ class ScanPlanTest {
         assertTrue("stuckWait=$stuckWait", stuckWait >= 15_000L)
     }
 
+    /** 건너뛴 곳을 되찾을 때: 같은 거리를 반대로, 천천히 끌고 멈춘 뒤 뗀다(튕김 없음). */
+    @Test
+    fun backSwipeReversesSlowly() {
+        val fwd = ScanPlan.swipe(0, 723, 1080, 2270, screenH = 2400)
+        val back = ScanPlan.swipe(0, 723, 1080, 2270, screenH = 2400, back = true)
+        assertEquals(fwd.endY, back.startY)
+        assertEquals(fwd.startY, back.endY)
+        assertEquals(900L, back.durationMs)
+        assertFalse(back.release)
+        assertTrue(ScanPlan.MAX_BACKTRACKS >= 3)
+    }
+
     /** 로딩 창 등으로 목록 창을 잠시 못 찾아도 10초는 기다린 뒤에야 '온통대전을 벗어남'으로 본다. */
     @Test
     fun leftAppGraceIsAtLeast10Seconds() {

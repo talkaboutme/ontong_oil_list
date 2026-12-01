@@ -123,3 +123,8 @@ def test_classify_badge_color():
     assert parse_scan.classify_badge_color("#939393") is False   # 회색 = 미제공
     assert parse_scan.classify_badge_color("#b08080") is None    # 다른 색 = 확인 필요
     assert parse_scan.classify_badge_color(None) is None
+
+
+def test_classify_real_teal_from_device_screenshot():
+    # 0.2.0 앱이 실제 기기 캡처에서 잰 색 (2026-12-01 수집: 청록 130개, 회색 274개)
+    assert parse_scan.classify_badge_color("#3fa1a7") is True
