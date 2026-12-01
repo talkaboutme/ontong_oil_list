@@ -1,0 +1,77 @@
+name: 기름값 갱신과 웹 배포
+
+on:
+  schedule:
+    - cron: "7 19 * * *"   # 매일 04:07 KST
+    - cron: "7 2 * * *"    # 11:07 KST
+    - cron: "7 8 * * *"    # 17:07 KST
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "scripts/opinet.py"
+      - "scripts/build_stations.py"
+      - "scripts/inject_config.py"
+      - "config/**"
+      - "data/partners.json"
+      - ".github/workflows/site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 테스트
+        run: |
+          pip install -q pyproj pytest
+          python -m pytest tests -q
+          node --test site/tests/*.test.mjs
+      - name: 기름값 수집과 매칭
+        env:
+          OPINET_KEY: ${{ secrets.OPINET_KEY }}
+          KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
+        run: python scripts/build_stations.py
+      - name: 설정 넣기
+        env:
+          KAKAO_JS_KEY: ${{ vars.KAKAO_JS_KEY }}
+          ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
+          ADSENSE_SLOT: ${{ vars.ADSENSE_SLOT }}
+        run: python scripts/inject_config.py
+      - name: 캐시 저장 (오피넷 상세·좌표·직전 가격·매칭 보고서)
+        run: |
+          git add data/opinet_details.json data/geocode_cache.json data/last_prices.json data/match_report.json
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "오피넷 캐시 갱신"
+          git pull -q --rebase origin main && git push -q origin HEAD:main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
