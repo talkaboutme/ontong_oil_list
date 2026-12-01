@@ -122,6 +122,7 @@ def collect(fetch, details, grid=None, log=print):
     stations = {}
     failed = []
     counts = []
+    empty_sample = None
     for x, y in (grid if grid is not None else daejeon_grid()):
         for prodcd, key in PRODUCTS.items():
             try:
@@ -133,6 +134,8 @@ def collect(fetch, details, grid=None, log=print):
                 continue
             rows = parse_around(resp, prodcd)
             counts.append(len(rows))
+            if not rows and empty_sample is None:
+                empty_sample = json.dumps(resp, ensure_ascii=False)[:300]
             for row in rows:
                 st = stations.setdefault(row["uni_id"], {
                     "uni_id": row["uni_id"], "name": row["name"], "brand": row["brand"],
@@ -153,5 +156,5 @@ def collect(fetch, details, grid=None, log=print):
             d.pop("prices", None)  # 가격은 매번 반경 검색 값을 쓴다
             details[uni_id] = d
     log(f"오피넷: 주유소 {len(stations)}곳, 성공 호출 {len(counts)}건(호출당 최다 {max(counts, default=0)}곳), "
-        f"실패 {len(failed)}건 {failed[:12]}, 상세 캐시 {len(details)}곳")
+        f"실패 {len(failed)}건 {failed[:12]}, 빈 결과 {counts.count(0)}건 예: {empty_sample}, 상세 캐시 {len(details)}곳")
     return stations, details

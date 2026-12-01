@@ -194,6 +194,7 @@ def main():
     last = _load("data/last_prices.json", {})
 
     def log(msg):
+        msg = msg.replace(key, "***")
         print(("::notice title=opinet::" if msg.startswith("오피넷:") else "") + msg)
 
     stations, details = opinet.collect(opinet.make_fetch(key), details, log=log)
