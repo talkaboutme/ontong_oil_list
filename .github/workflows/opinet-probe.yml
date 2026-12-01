@@ -1,0 +1,34 @@
+name: 오피넷 접속 확인 (임시)
+on:
+  push:
+    branches: [probe-opinet]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 호출
+        env:
+          KEY: ${{ secrets.OPINET_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          key = os.environ.get("KEY", "")
+          print(f"::notice title=key::length={len(key)}")
+          def call(path):
+              url = f"https://www.opinet.co.kr/api/{path}&certkey={key}"
+              try:
+                  with urllib.request.urlopen(url, timeout=30) as r:
+                      body = r.read().decode("utf-8", "replace")
+                      return r.status, body
+              except Exception as e:
+                  return -1, repr(e)[:200]
+          s, b = call("avgSidoPrice.do?out=json&sido=17&prodcd=B027")
+          print(f"::notice title=avgSidoPrice::status={s} body={b[:300]}")
+          s, b = call("aroundAll.do?out=json&x=344951&y=416812&radius=5000&sort=2&prodcd=B027")
+          n = -1
+          try:
+              n = len(json.loads(b)["RESULT"]["OIL"])
+          except Exception:
+              pass
+          print(f"::notice title=aroundAll::status={s} count={n} head={b[:300]}")
+          PY
