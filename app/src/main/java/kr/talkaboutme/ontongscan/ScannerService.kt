@@ -194,7 +194,7 @@ class ScannerService : AccessibilityService() {
                         Thread.sleep(ScanPlan.waitMs(0))
                         continue
                     }
-                    log.add("s$step 이어지는 지점을 못 찾음 (되돌림 $backtracks회) — 계속")
+                    log.add("s$step 이어지는 지점을 못 찾음 (되돌림 ${backtracks}회) — 계속")
                 }
                 backtracks = 0
                 pages.add(page)
