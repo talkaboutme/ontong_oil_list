@@ -1,0 +1,1027 @@
+{
+ "schema": 1,
+ "app_version": "0.1.0",
+ "source_package": "kr.example.ontong",
+ "started_at": "2026-12-01T16:30:00+09:00",
+ "finished_at": "2026-12-01T16:32:10+09:00",
+ "end_reason": "no_change",
+ "screen": {
+  "w": 1080,
+  "h": 2400
+ },
+ "pages": [
+  {
+   "index": 0,
+   "nodes": [
+    {
+     "i": 0,
+     "p": -1,
+     "d": 0,
+     "cls": "android.widget.FrameLayout",
+     "text": null,
+     "desc": null,
+     "vid": null,
+     "b": [
+      0,
+      0,
+      1080,
+      2400
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 1,
+     "p": 0,
+     "d": 1,
+     "cls": "android.widget.TextView",
+     "text": "가맹점 찾기",
+     "desc": null,
+     "vid": null,
+     "b": [
+      400,
+      120,
+      680,
+      200
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 2,
+     "p": 0,
+     "d": 1,
+     "cls": "android.widget.EditText",
+     "text": "가맹점명을 입력해주세요.",
+     "desc": null,
+     "vid": null,
+     "b": [
+      60,
+      540,
+      920,
+      620
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 3,
+     "p": 0,
+     "d": 1,
+     "cls": "android.webkit.WebView",
+     "text": null,
+     "desc": null,
+     "vid": null,
+     "b": [
+      0,
+      723,
+      1080,
+      2270
+     ],
+     "clk": false,
+     "scr": true
+    },
+    {
+     "i": 4,
+     "p": 3,
+     "d": 2,
+     "cls": "android.view.View",
+     "text": null,
+     "desc": null,
+     "vid": null,
+     "b": [
+      0,
+      700,
+      1080,
+      1040
+     ],
+     "clk": true,
+     "scr": false
+    },
+    {
+     "i": 5,
+     "p": 4,
+     "d": 3,
+     "cls": "android.widget.TextView",
+     "text": "캐시백 미제공",
+     "desc": null,
+     "vid": null,
+     "b": [
+      20,
+      802,
+      155,
+      937
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 6,
+     "p": 4,
+     "d": 3,
+     "cls": "android.widget.TextView",
+     "text": "[주유소] (유)용명에너지 신대전셀프주유소",
+     "desc": null,
+     "vid": null,
+     "b": [
+      200,
+      750,
+      820,
+      805
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 7,
+     "p": 4,
+     "d": 3,
+     "cls": "android.widget.TextView",
+     "text": "042-0000-0000",
+     "desc": null,
+     "vid": null,
+     "b": [
+      200,
+      815,
+      420,
+      858
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 8,
+     "p": 4,
+     "d": 3,
+     "cls": "android.widget.TextView",
+     "text": "대전 서구 도산로213",
+     "desc": null,
+     "vid": null,
+     "b": [
+      200,
+      855,
+      650,
+      900
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 9,
+     "p": 4,
+     "d": 3,
+     "cls": "android.widget.Button",
+     "text": "일반 충전금",
+     "desc": null,
+     "vid": null,
+     "b": [
+      200,
+      925,
+      330,
+      980
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 10,
+     "p": 4,
+     "d": 3,
+     "cls": "android.widget.Button",
+     "text": "캐시백",
+     "desc": null,
+     "vid": null,
+     "b": [
+      343,
+      925,
+      473,
+      980
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 11,
+     "p": 4,
+     "d": 3,
+     "cls": "android.widget.Button",
+     "text": "정책수당",
+     "desc": null,
+     "vid": null,
+     "b": [
+      437,
+      925,
+      567,
+      980
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 12,
+     "p": 3,
+     "d": 2,
+     "cls": "android.view.View",
+     "text": null,
+     "desc": null,
+     "vid": null,
+     "b": [
+      0,
+      993,
+      1080,
+      1333
+     ],
+     "clk": true,
+     "scr": false
+    },
+    {
+     "i": 13,
+     "p": 12,
+     "d": 3,
+     "cls": "android.widget.TextView",
+     "text": "캐시백 제공",
+     "desc": null,
+     "vid": null,
+     "b": [
+      20,
+      1095,
+      155,
+      1230
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 14,
+     "p": 12,
+     "d": 3,
+     "cls": "android.widget.TextView",
+     "text": "[주유소] (자)유한가스",
+     "desc": null,
+     "vid": null,
+     "b": [
+      200,
+      1043,
+      820,
+      1098
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 15,
+     "p": 12,
+     "d": 3,
+     "cls": "android.widget.TextView",
+     "text": "042-222-2700",
+     "desc": null,
+     "vid": null,
+     "b": [
+      200,
+      1108,
+      420,
+      1151
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 16,
+     "p": 12,
+     "d": 3,
+     "cls": "android.widget.TextView",
+     "text": "대전 중구 중촌동198-1번지 198-2",
+     "desc": null,
+     "vid": null,
+     "b": [
+      200,
+      1148,
+      650,
+      1193
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 17,
+     "p": 12,
+     "d": 3,
+     "cls": "android.widget.Button",
+     "text": "일반 충전금",
+     "desc": null,
+     "vid": null,
+     "b": [
+      200,
+      1218,
+      330,
+      1273
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 18,
+     "p": 12,
+     "d": 3,
+     "cls": "android.widget.Button",
+     "text": "캐시백",
+     "desc": null,
+     "vid": null,
+     "b": [
+      343,
+      1218,
+      473,
+      1273
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 19,
+     "p": 12,
+     "d": 3,
+     "cls": "android.widget.Button",
+     "text": "정책수당",
+     "desc": null,
+     "vid": null,
+     "b": [
+      437,
+      1218,
+      567,
+      1273
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 20,
+     "p": 3,
+     "d": 2,
+     "cls": "android.view.View",
+     "text": null,
+     "desc": null,
+     "vid": null,
+     "b": [
+      0,
+      1286,
+      1080,
+      1626
+     ],
+     "clk": true,
+     "scr": false
+    },
+    {
+     "i": 21,
+     "p": 20,
+     "d": 3,
+     "cls": "android.widget.TextView",
+     "text": "캐시백 미제공",
+     "desc": null,
+     "vid": null,
+     "b": [
+      20,
+      1388,
+      155,
+      1523
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 22,
+     "p": 20,
+     "d": 3,
+     "cls": "android.widget.TextView",
+     "text": "[주유소] (주) 뉴월드에너지",
+     "desc": null,
+     "vid": null,
+     "b": [
+      200,
+      1336,
+      820,
+      1391
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 23,
+     "p": 20,
+     "d": 3,
+     "cls": "android.widget.TextView",
+     "text": "042-523-5199",
+     "desc": null,
+     "vid": null,
+     "b": [
+      200,
+      1401,
+      420,
+      1444
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 24,
+     "p": 20,
+     "d": 3,
+     "cls": "android.widget.TextView",
+     "text": "대전 서구 배재로205",
+     "desc": null,
+     "vid": null,
+     "b": [
+      200,
+      1441,
+      650,
+      1486
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 25,
+     "p": 20,
+     "d": 3,
+     "cls": "android.widget.Button",
+     "text": "일반 충전금",
+     "desc": null,
+     "vid": null,
+     "b": [
+      200,
+      1511,
+      330,
+      1566
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 26,
+     "p": 20,
+     "d": 3,
+     "cls": "android.widget.Button",
+     "text": "캐시백",
+     "desc": null,
+     "vid": null,
+     "b": [
+      343,
+      1511,
+      473,
+      1566
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 27,
+     "p": 20,
+     "d": 3,
+     "cls": "android.widget.Button",
+     "text": "정책수당",
+     "desc": null,
+     "vid": null,
+     "b": [
+      437,
+      1511,
+      567,
+      1566
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 28,
+     "p": 3,
+     "d": 2,
+     "cls": "android.view.View",
+     "text": null,
+     "desc": null,
+     "vid": null,
+     "b": [
+      0,
+      2140,
+      1080,
+      2270
+     ],
+     "clk": true,
+     "scr": false
+    },
+    {
+     "i": 29,
+     "p": 28,
+     "d": 3,
+     "cls": "android.widget.TextView",
+     "text": "[주유소] (주) 대성바이오",
+     "desc": null,
+     "vid": null,
+     "b": [
+      200,
+      2190,
+      820,
+      2245
+     ],
+     "clk": false,
+     "scr": false
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "nodes": [
+    {
+     "i": 0,
+     "p": -1,
+     "d": 0,
+     "cls": "android.widget.FrameLayout",
+     "text": null,
+     "desc": null,
+     "vid": null,
+     "b": [
+      0,
+      0,
+      1080,
+      2400
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 1,
+     "p": 0,
+     "d": 1,
+     "cls": "android.widget.TextView",
+     "text": "가맹점 찾기",
+     "desc": null,
+     "vid": null,
+     "b": [
+      400,
+      120,
+      680,
+      200
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 2,
+     "p": 0,
+     "d": 1,
+     "cls": "android.widget.EditText",
+     "text": "가맹점명을 입력해주세요.",
+     "desc": null,
+     "vid": null,
+     "b": [
+      60,
+      540,
+      920,
+      620
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 3,
+     "p": 0,
+     "d": 1,
+     "cls": "android.webkit.WebView",
+     "text": null,
+     "desc": null,
+     "vid": null,
+     "b": [
+      0,
+      723,
+      1080,
+      2270
+     ],
+     "clk": false,
+     "scr": true
+    },
+    {
+     "i": 4,
+     "p": 3,
+     "d": 2,
+     "cls": "android.widget.TextView",
+     "text": "대전 서구 배재로205",
+     "desc": null,
+     "vid": null,
+     "b": [
+      200,
+      740,
+      650,
+      785
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 5,
+     "p": 3,
+     "d": 2,
+     "cls": "android.widget.TextView",
+     "text": "정책수당",
+     "desc": null,
+     "vid": null,
+     "b": [
+      437,
+      810,
+      567,
+      865
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 6,
+     "p": 3,
+     "d": 2,
+     "cls": "android.view.View",
+     "text": null,
+     "desc": null,
+     "vid": null,
+     "b": [
+      0,
+      900,
+      1080,
+      1240
+     ],
+     "clk": true,
+     "scr": false
+    },
+    {
+     "i": 7,
+     "p": 6,
+     "d": 3,
+     "cls": "android.widget.Image",
+     "text": null,
+     "desc": "캐시백 제공",
+     "vid": null,
+     "b": [
+      20,
+      1002,
+      155,
+      1137
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 8,
+     "p": 6,
+     "d": 3,
+     "cls": "android.widget.TextView",
+     "text": "[주유소] (주) 대성바이오",
+     "desc": null,
+     "vid": null,
+     "b": [
+      200,
+      950,
+      820,
+      1005
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 9,
+     "p": 6,
+     "d": 3,
+     "cls": "android.widget.TextView",
+     "text": "042-1577-0000",
+     "desc": null,
+     "vid": null,
+     "b": [
+      200,
+      1015,
+      420,
+      1058
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 10,
+     "p": 6,
+     "d": 3,
+     "cls": "android.widget.TextView",
+     "text": "대전 대덕구 한밭대로1180",
+     "desc": null,
+     "vid": null,
+     "b": [
+      200,
+      1055,
+      650,
+      1100
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 11,
+     "p": 6,
+     "d": 3,
+     "cls": "android.widget.Button",
+     "text": "일반 충전금",
+     "desc": null,
+     "vid": null,
+     "b": [
+      200,
+      1125,
+      330,
+      1180
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 12,
+     "p": 6,
+     "d": 3,
+     "cls": "android.widget.Button",
+     "text": "캐시백",
+     "desc": null,
+     "vid": null,
+     "b": [
+      343,
+      1125,
+      473,
+      1180
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 13,
+     "p": 6,
+     "d": 3,
+     "cls": "android.widget.Button",
+     "text": "정책수당",
+     "desc": null,
+     "vid": null,
+     "b": [
+      437,
+      1125,
+      567,
+      1180
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 14,
+     "p": 3,
+     "d": 2,
+     "cls": "android.view.View",
+     "text": null,
+     "desc": null,
+     "vid": null,
+     "b": [
+      0,
+      1193,
+      1080,
+      1533
+     ],
+     "clk": true,
+     "scr": false
+    },
+    {
+     "i": 15,
+     "p": 14,
+     "d": 3,
+     "cls": "android.widget.TextView",
+     "text": "[주유소] (주) 차세대주유소",
+     "desc": null,
+     "vid": null,
+     "b": [
+      200,
+      1243,
+      820,
+      1298
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 16,
+     "p": 14,
+     "d": 3,
+     "cls": "android.widget.TextView",
+     "text": "042-626-5051",
+     "desc": null,
+     "vid": null,
+     "b": [
+      200,
+      1308,
+      420,
+      1351
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 17,
+     "p": 14,
+     "d": 3,
+     "cls": "android.widget.TextView",
+     "text": "대전 대덕구 아리랑로73",
+     "desc": null,
+     "vid": null,
+     "b": [
+      200,
+      1348,
+      650,
+      1393
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 18,
+     "p": 14,
+     "d": 3,
+     "cls": "android.widget.Button",
+     "text": "일반 충전금",
+     "desc": null,
+     "vid": null,
+     "b": [
+      200,
+      1418,
+      330,
+      1473
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 19,
+     "p": 14,
+     "d": 3,
+     "cls": "android.widget.Button",
+     "text": "캐시백",
+     "desc": null,
+     "vid": null,
+     "b": [
+      343,
+      1418,
+      473,
+      1473
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 20,
+     "p": 14,
+     "d": 3,
+     "cls": "android.widget.Button",
+     "text": "정책수당",
+     "desc": null,
+     "vid": null,
+     "b": [
+      437,
+      1418,
+      567,
+      1473
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 21,
+     "p": 3,
+     "d": 2,
+     "cls": "android.view.View",
+     "text": null,
+     "desc": null,
+     "vid": null,
+     "b": [
+      0,
+      1486,
+      1080,
+      1826
+     ],
+     "clk": true,
+     "scr": false
+    },
+    {
+     "i": 22,
+     "p": 21,
+     "d": 3,
+     "cls": "android.widget.TextView",
+     "text": "캐시백\n제공",
+     "desc": null,
+     "vid": null,
+     "b": [
+      20,
+      1588,
+      155,
+      1723
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 23,
+     "p": 21,
+     "d": 3,
+     "cls": "android.widget.TextView",
+     "text": "[주유소] (주)가수원주유소",
+     "desc": null,
+     "vid": null,
+     "b": [
+      200,
+      1536,
+      820,
+      1591
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 24,
+     "p": 21,
+     "d": 3,
+     "cls": "android.widget.TextView",
+     "text": "042-541-1234",
+     "desc": null,
+     "vid": null,
+     "b": [
+      200,
+      1601,
+      420,
+      1644
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 25,
+     "p": 21,
+     "d": 3,
+     "cls": "android.widget.TextView",
+     "text": "대전 서구 가수원로1",
+     "desc": null,
+     "vid": null,
+     "b": [
+      200,
+      1641,
+      650,
+      1686
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 26,
+     "p": 21,
+     "d": 3,
+     "cls": "android.widget.Button",
+     "text": "일반 충전금",
+     "desc": null,
+     "vid": null,
+     "b": [
+      200,
+      1711,
+      330,
+      1766
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 27,
+     "p": 21,
+     "d": 3,
+     "cls": "android.widget.Button",
+     "text": "캐시백",
+     "desc": null,
+     "vid": null,
+     "b": [
+      343,
+      1711,
+      473,
+      1766
+     ],
+     "clk": false,
+     "scr": false
+    },
+    {
+     "i": 28,
+     "p": 21,
+     "d": 3,
+     "cls": "android.widget.Button",
+     "text": "정책수당",
+     "desc": null,
+     "vid": null,
+     "b": [
+      437,
+      1711,
+      567,
+      1766
+     ],
+     "clk": false,
+     "scr": false
+    }
+   ]
+  }
+ ]
+}

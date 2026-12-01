@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">온통 주유소 수집</string>
+    <string name="service_description">온통대전 가맹점 목록 화면에서만 주유소 목록을 읽습니다. 계정·잔액·결제 정보는 읽지 않습니다. 온통대전 앱이 앞에 있을 때 오른쪽에 \'수집\' 버튼이 나타납니다.</string>
+</resources>

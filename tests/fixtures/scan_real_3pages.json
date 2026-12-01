@@ -1,0 +1,7229 @@
+{
+"schema": 1,
+"app_version": "0.1.0",
+"source_package": "kr.co.nmcs.daejeonpay",
+"started_at": "2026-12-01T16:58:26+09:00",
+"finished_at": "2026-12-01T16:58:36+09:00",
+"end_reason": "left_app",
+"screen": {
+"w": 1080,
+"h": 2400
+},
+"pages": [
+{
+"index": 0,
+"nodes": [
+{
+"i": 0,
+"p": -1,
+"d": 0,
+"cls": "android.widget.FrameLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+0,
+1080,
+2400
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 1,
+"p": 0,
+"d": 1,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+0,
+1080,
+2400
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 2,
+"p": 1,
+"d": 2,
+"cls": "android.widget.FrameLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+0,
+1080,
+2400
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 3,
+"p": 2,
+"d": 3,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/action_bar_root",
+"b": [
+0,
+0,
+1080,
+2400
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 4,
+"p": 3,
+"d": 4,
+"cls": "android.widget.FrameLayout",
+"text": null,
+"desc": null,
+"vid": "android:id/content",
+"b": [
+0,
+0,
+1080,
+2400
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 5,
+"p": 4,
+"d": 5,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+0,
+1080,
+2400
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 6,
+"p": 5,
+"d": 6,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rlTitle",
+"b": [
+0,
+80,
+1080,
+237
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 7,
+"p": 6,
+"d": 7,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivBack",
+"b": [
+34,
+121,
+109,
+196
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 8,
+"p": 6,
+"d": 7,
+"cls": "android.widget.TextView",
+"text": "가맹점 찾기",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvTitle",
+"b": [
+403,
+117,
+677,
+199
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 9,
+"p": 5,
+"d": 6,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+237,
+1080,
+372
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 10,
+"p": 9,
+"d": 7,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/llTab01",
+"b": [
+0,
+237,
+360,
+372
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 11,
+"p": 10,
+"d": 8,
+"cls": "android.widget.TextView",
+"text": "전체",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvTab01",
+"b": [
+0,
+237,
+360,
+372
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 12,
+"p": 9,
+"d": 7,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/llTab02",
+"b": [
+360,
+237,
+720,
+372
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 13,
+"p": 12,
+"d": 8,
+"cls": "android.widget.TextView",
+"text": "내 주변",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvTab02",
+"b": [
+360,
+237,
+720,
+372
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 14,
+"p": 9,
+"d": 7,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/llTab03",
+"b": [
+720,
+237,
+1080,
+372
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 15,
+"p": 14,
+"d": 8,
+"cls": "android.widget.TextView",
+"text": "혜택 가맹점",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvTab03",
+"b": [
+720,
+237,
+1080,
+372
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 16,
+"p": 5,
+"d": 6,
+"cls": "androidx.recyclerview.widget.RecyclerView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rvTag",
+"b": [
+0,
+372,
+1080,
+507
+],
+"clk": false,
+"scr": true,
+"rgb": null
+},
+{
+"i": 17,
+"p": 16,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rlMain",
+"b": [
+0,
+372,
+40,
+507
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 18,
+"p": 17,
+"d": 8,
+"cls": "android.widget.TextView",
+"text": "자동차/자전거",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvCategory",
+"b": [
+0,
+416,
+40,
+491
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 19,
+"p": 16,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rlMain",
+"b": [
+56,
+372,
+296,
+507
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 20,
+"p": 19,
+"d": 8,
+"cls": "android.widget.TextView",
+"text": "주유소",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvCategory",
+"b": [
+56,
+416,
+296,
+491
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 21,
+"p": 16,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rlMain",
+"b": [
+312,
+372,
+552,
+507
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 22,
+"p": 21,
+"d": 8,
+"cls": "android.widget.TextView",
+"text": "가전/통신",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvCategory",
+"b": [
+312,
+416,
+552,
+491
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 23,
+"p": 16,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rlMain",
+"b": [
+568,
+372,
+808,
+507
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 24,
+"p": 23,
+"d": 8,
+"cls": "android.widget.TextView",
+"text": "기타",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvCategory",
+"b": [
+568,
+416,
+808,
+491
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 25,
+"p": 16,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rlMain",
+"b": [
+824,
+372,
+1064,
+507
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 26,
+"p": 25,
+"d": 8,
+"cls": "android.widget.TextView",
+"text": "부동산",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvCategory",
+"b": [
+824,
+416,
+1064,
+491
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 27,
+"p": 5,
+"d": 6,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+507,
+1080,
+723
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 28,
+"p": 27,
+"d": 7,
+"cls": "android.widget.EditText",
+"text": "가맹점명을 입력해주세요.",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/etSearch",
+"b": [
+69,
+529,
+920,
+611
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 29,
+"p": 27,
+"d": 7,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivSearch",
+"b": [
+942,
+529,
+1024,
+611
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 30,
+"p": 27,
+"d": 7,
+"cls": "android.view.View",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/divider02",
+"b": [
+69,
+622,
+1024,
+625
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 31,
+"p": 27,
+"d": 7,
+"cls": "android.widget.TextView",
+"text": "검색되지 않은 업소는 온통대전 가맹점으로 등록되지 않은 업소입니다.",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel01",
+"b": [
+69,
+659,
+1002,
+701
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 32,
+"p": 5,
+"d": 6,
+"cls": "androidx.recyclerview.widget.RecyclerView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rvList",
+"b": [
+0,
+723,
+1080,
+2274
+],
+"clk": false,
+"scr": true,
+"rgb": null
+},
+{
+"i": 33,
+"p": 32,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+723,
+1080,
+1016
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 34,
+"p": 33,
+"d": 8,
+"cls": "android.widget.FrameLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/flImg",
+"b": [
+20,
+802,
+155,
+937
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 35,
+"p": 34,
+"d": 9,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivCard",
+"b": [
+20,
+802,
+155,
+937
+],
+"clk": false,
+"scr": false,
+"rgb": "#939393"
+},
+{
+"i": 36,
+"p": 34,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvDiscountRate",
+"b": [
+20,
+802,
+155,
+937
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 37,
+"p": 33,
+"d": 8,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+723,
+984,
+1016
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 38,
+"p": 37,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": "[주유소] (유)용명에너지 신대전셀프주유소",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvName",
+"b": [
+200,
+750,
+810,
+802
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 39,
+"p": 37,
+"d": 9,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+802,
+984,
+855
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 40,
+"p": 39,
+"d": 10,
+"cls": "android.widget.TextView",
+"text": "042-0000-0000",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvPhone",
+"b": [
+200,
+813,
+411,
+855
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 41,
+"p": 37,
+"d": 9,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+855,
+984,
+897
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 42,
+"p": 41,
+"d": 10,
+"cls": "android.widget.TextView",
+"text": "대전 서구 도산로213 ",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvAddress",
+"b": [
+200,
+855,
+454,
+897
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 43,
+"p": 37,
+"d": 9,
+"cls": "androidx.recyclerview.widget.RecyclerView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rvAvailableBalanceList",
+"b": [
+200,
+924,
+984,
+989
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 44,
+"p": 43,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+200,
+924,
+333,
+980
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 45,
+"p": 44,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "일반 충전금",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+200,
+924,
+333,
+980
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 46,
+"p": 43,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+342,
+924,
+427,
+980
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 47,
+"p": 46,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "캐시백",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+342,
+924,
+427,
+980
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 48,
+"p": 43,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+436,
+924,
+543,
+980
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 49,
+"p": 48,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "정책수당",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+436,
+924,
+543,
+980
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 50,
+"p": 33,
+"d": 8,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivNext",
+"b": [
+984,
+845,
+1033,
+894
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 51,
+"p": 32,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+1016,
+1080,
+1309
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 52,
+"p": 51,
+"d": 8,
+"cls": "android.widget.FrameLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/flImg",
+"b": [
+20,
+1095,
+155,
+1230
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 53,
+"p": 52,
+"d": 9,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivCard",
+"b": [
+20,
+1095,
+155,
+1230
+],
+"clk": false,
+"scr": false,
+"rgb": "#5b9da3"
+},
+{
+"i": 54,
+"p": 52,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvDiscountRate",
+"b": [
+20,
+1095,
+155,
+1230
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 55,
+"p": 51,
+"d": 8,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+1016,
+984,
+1309
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 56,
+"p": 55,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": "[주유소] (자)유한가스",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvName",
+"b": [
+200,
+1043,
+514,
+1095
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 57,
+"p": 55,
+"d": 9,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+1095,
+984,
+1148
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 58,
+"p": 57,
+"d": 10,
+"cls": "android.widget.TextView",
+"text": "042-222-2700",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvPhone",
+"b": [
+200,
+1106,
+394,
+1148
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 59,
+"p": 55,
+"d": 9,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+1148,
+984,
+1190
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 60,
+"p": 59,
+"d": 10,
+"cls": "android.widget.TextView",
+"text": "대전 중구 중촌동198-1번지 198-2 ",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvAddress",
+"b": [
+200,
+1148,
+622,
+1190
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 61,
+"p": 55,
+"d": 9,
+"cls": "androidx.recyclerview.widget.RecyclerView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rvAvailableBalanceList",
+"b": [
+200,
+1217,
+984,
+1282
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 62,
+"p": 61,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+200,
+1217,
+333,
+1273
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 63,
+"p": 62,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "일반 충전금",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+200,
+1217,
+333,
+1273
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 64,
+"p": 61,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+342,
+1217,
+427,
+1273
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 65,
+"p": 64,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "캐시백",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+342,
+1217,
+427,
+1273
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 66,
+"p": 61,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+436,
+1217,
+543,
+1273
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 67,
+"p": 66,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "정책수당",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+436,
+1217,
+543,
+1273
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 68,
+"p": 51,
+"d": 8,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivNext",
+"b": [
+984,
+1138,
+1033,
+1187
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 69,
+"p": 32,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+1309,
+1080,
+1602
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 70,
+"p": 69,
+"d": 8,
+"cls": "android.widget.FrameLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/flImg",
+"b": [
+20,
+1388,
+155,
+1523
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 71,
+"p": 70,
+"d": 9,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivCard",
+"b": [
+20,
+1388,
+155,
+1523
+],
+"clk": false,
+"scr": false,
+"rgb": "#939393"
+},
+{
+"i": 72,
+"p": 70,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvDiscountRate",
+"b": [
+20,
+1388,
+155,
+1523
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 73,
+"p": 69,
+"d": 8,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+1309,
+984,
+1602
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 74,
+"p": 73,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": "[주유소] (주) 뉴월드에너지",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvName",
+"b": [
+200,
+1336,
+586,
+1388
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 75,
+"p": 73,
+"d": 9,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+1388,
+984,
+1441
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 76,
+"p": 75,
+"d": 10,
+"cls": "android.widget.TextView",
+"text": "042-523-5199",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvPhone",
+"b": [
+200,
+1399,
+394,
+1441
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 77,
+"p": 73,
+"d": 9,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+1441,
+984,
+1483
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 78,
+"p": 77,
+"d": 10,
+"cls": "android.widget.TextView",
+"text": "대전 서구 배재로205 ",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvAddress",
+"b": [
+200,
+1441,
+454,
+1483
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 79,
+"p": 73,
+"d": 9,
+"cls": "androidx.recyclerview.widget.RecyclerView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rvAvailableBalanceList",
+"b": [
+200,
+1510,
+984,
+1575
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 80,
+"p": 79,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+200,
+1510,
+333,
+1566
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 81,
+"p": 80,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "일반 충전금",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+200,
+1510,
+333,
+1566
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 82,
+"p": 79,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+342,
+1510,
+427,
+1566
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 83,
+"p": 82,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "캐시백",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+342,
+1510,
+427,
+1566
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 84,
+"p": 79,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+436,
+1510,
+543,
+1566
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 85,
+"p": 84,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "정책수당",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+436,
+1510,
+543,
+1566
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 86,
+"p": 69,
+"d": 8,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivNext",
+"b": [
+984,
+1431,
+1033,
+1480
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 87,
+"p": 32,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+1602,
+1080,
+1895
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 88,
+"p": 87,
+"d": 8,
+"cls": "android.widget.FrameLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/flImg",
+"b": [
+20,
+1681,
+155,
+1816
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 89,
+"p": 88,
+"d": 9,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivCard",
+"b": [
+20,
+1681,
+155,
+1816
+],
+"clk": false,
+"scr": false,
+"rgb": "#5b9da3"
+},
+{
+"i": 90,
+"p": 88,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvDiscountRate",
+"b": [
+20,
+1681,
+155,
+1816
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 91,
+"p": 87,
+"d": 8,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+1602,
+984,
+1895
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 92,
+"p": 91,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": "[주유소] (주) 대성바이오",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvName",
+"b": [
+200,
+1629,
+554,
+1681
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 93,
+"p": 91,
+"d": 9,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+1681,
+984,
+1734
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 94,
+"p": 93,
+"d": 10,
+"cls": "android.widget.TextView",
+"text": "042-1577-0000",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvPhone",
+"b": [
+200,
+1692,
+411,
+1734
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 95,
+"p": 91,
+"d": 9,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+1734,
+984,
+1776
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 96,
+"p": 95,
+"d": 10,
+"cls": "android.widget.TextView",
+"text": "대전 대덕구 한밭대로1180 ",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvAddress",
+"b": [
+200,
+1734,
+523,
+1776
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 97,
+"p": 91,
+"d": 9,
+"cls": "androidx.recyclerview.widget.RecyclerView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rvAvailableBalanceList",
+"b": [
+200,
+1803,
+984,
+1868
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 98,
+"p": 97,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+200,
+1803,
+333,
+1859
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 99,
+"p": 98,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "일반 충전금",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+200,
+1803,
+333,
+1859
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 100,
+"p": 97,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+342,
+1803,
+427,
+1859
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 101,
+"p": 100,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "캐시백",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+342,
+1803,
+427,
+1859
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 102,
+"p": 97,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+436,
+1803,
+543,
+1859
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 103,
+"p": 102,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "정책수당",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+436,
+1803,
+543,
+1859
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 104,
+"p": 87,
+"d": 8,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivNext",
+"b": [
+984,
+1724,
+1033,
+1773
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 105,
+"p": 32,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+1895,
+1080,
+2188
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 106,
+"p": 105,
+"d": 8,
+"cls": "android.widget.FrameLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/flImg",
+"b": [
+20,
+1974,
+155,
+2109
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 107,
+"p": 106,
+"d": 9,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivCard",
+"b": [
+20,
+1974,
+155,
+2109
+],
+"clk": false,
+"scr": false,
+"rgb": "#5b9ea3"
+},
+{
+"i": 108,
+"p": 106,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvDiscountRate",
+"b": [
+20,
+1974,
+155,
+2109
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 109,
+"p": 105,
+"d": 8,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+1895,
+984,
+2188
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 110,
+"p": 109,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": "[주유소] (주) 차세대주유소",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvName",
+"b": [
+200,
+1922,
+586,
+1974
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 111,
+"p": 109,
+"d": 9,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+1974,
+984,
+2027
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 112,
+"p": 111,
+"d": 10,
+"cls": "android.widget.TextView",
+"text": "042-626-5051",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvPhone",
+"b": [
+200,
+1985,
+394,
+2027
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 113,
+"p": 109,
+"d": 9,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+2027,
+984,
+2069
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 114,
+"p": 113,
+"d": 10,
+"cls": "android.widget.TextView",
+"text": "대전 대덕구 아리랑로73 ",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvAddress",
+"b": [
+200,
+2027,
+489,
+2069
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 115,
+"p": 109,
+"d": 9,
+"cls": "androidx.recyclerview.widget.RecyclerView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rvAvailableBalanceList",
+"b": [
+200,
+2096,
+984,
+2161
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 116,
+"p": 115,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+200,
+2096,
+333,
+2152
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 117,
+"p": 116,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "일반 충전금",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+200,
+2096,
+333,
+2152
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 118,
+"p": 115,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+342,
+2096,
+427,
+2152
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 119,
+"p": 118,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "캐시백",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+342,
+2096,
+427,
+2152
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 120,
+"p": 115,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+436,
+2096,
+543,
+2152
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 121,
+"p": 120,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "정책수당",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+436,
+2096,
+543,
+2152
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 122,
+"p": 105,
+"d": 8,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivNext",
+"b": [
+984,
+2017,
+1033,
+2066
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 123,
+"p": 32,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+2188,
+1080,
+2274
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 124,
+"p": 123,
+"d": 8,
+"cls": "android.widget.FrameLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/flImg",
+"b": [
+20,
+2267,
+155,
+2274
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 125,
+"p": 124,
+"d": 9,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivCard",
+"b": [
+20,
+2267,
+155,
+2274
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 126,
+"p": 124,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvDiscountRate",
+"b": [
+20,
+2267,
+155,
+2274
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 127,
+"p": 123,
+"d": 8,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+2188,
+984,
+2274
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 128,
+"p": 127,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": "[주유소] (주)가수원주유소",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvName",
+"b": [
+200,
+2215,
+578,
+2267
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 129,
+"p": 127,
+"d": 9,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+2267,
+984,
+2274
+],
+"clk": false,
+"scr": false,
+"rgb": null
+}
+]
+},
+{
+"index": 1,
+"nodes": [
+{
+"i": 0,
+"p": -1,
+"d": 0,
+"cls": "android.widget.FrameLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+0,
+1080,
+2400
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 1,
+"p": 0,
+"d": 1,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+0,
+1080,
+2400
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 2,
+"p": 1,
+"d": 2,
+"cls": "android.widget.FrameLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+0,
+1080,
+2400
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 3,
+"p": 2,
+"d": 3,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/action_bar_root",
+"b": [
+0,
+0,
+1080,
+2400
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 4,
+"p": 3,
+"d": 4,
+"cls": "android.widget.FrameLayout",
+"text": null,
+"desc": null,
+"vid": "android:id/content",
+"b": [
+0,
+0,
+1080,
+2400
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 5,
+"p": 4,
+"d": 5,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+0,
+1080,
+2400
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 6,
+"p": 5,
+"d": 6,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rlTitle",
+"b": [
+0,
+80,
+1080,
+237
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 7,
+"p": 6,
+"d": 7,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivBack",
+"b": [
+34,
+121,
+109,
+196
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 8,
+"p": 6,
+"d": 7,
+"cls": "android.widget.TextView",
+"text": "가맹점 찾기",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvTitle",
+"b": [
+403,
+117,
+677,
+199
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 9,
+"p": 5,
+"d": 6,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+237,
+1080,
+372
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 10,
+"p": 9,
+"d": 7,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/llTab01",
+"b": [
+0,
+237,
+360,
+372
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 11,
+"p": 10,
+"d": 8,
+"cls": "android.widget.TextView",
+"text": "전체",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvTab01",
+"b": [
+0,
+237,
+360,
+372
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 12,
+"p": 9,
+"d": 7,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/llTab02",
+"b": [
+360,
+237,
+720,
+372
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 13,
+"p": 12,
+"d": 8,
+"cls": "android.widget.TextView",
+"text": "내 주변",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvTab02",
+"b": [
+360,
+237,
+720,
+372
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 14,
+"p": 9,
+"d": 7,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/llTab03",
+"b": [
+720,
+237,
+1080,
+372
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 15,
+"p": 14,
+"d": 8,
+"cls": "android.widget.TextView",
+"text": "혜택 가맹점",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvTab03",
+"b": [
+720,
+237,
+1080,
+372
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 16,
+"p": 5,
+"d": 6,
+"cls": "androidx.recyclerview.widget.RecyclerView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rvTag",
+"b": [
+0,
+372,
+1080,
+507
+],
+"clk": false,
+"scr": true,
+"rgb": null
+},
+{
+"i": 17,
+"p": 16,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rlMain",
+"b": [
+0,
+372,
+40,
+507
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 18,
+"p": 17,
+"d": 8,
+"cls": "android.widget.TextView",
+"text": "자동차/자전거",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvCategory",
+"b": [
+0,
+416,
+40,
+491
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 19,
+"p": 16,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rlMain",
+"b": [
+56,
+372,
+296,
+507
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 20,
+"p": 19,
+"d": 8,
+"cls": "android.widget.TextView",
+"text": "주유소",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvCategory",
+"b": [
+56,
+416,
+296,
+491
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 21,
+"p": 16,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rlMain",
+"b": [
+312,
+372,
+552,
+507
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 22,
+"p": 21,
+"d": 8,
+"cls": "android.widget.TextView",
+"text": "가전/통신",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvCategory",
+"b": [
+312,
+416,
+552,
+491
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 23,
+"p": 16,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rlMain",
+"b": [
+568,
+372,
+808,
+507
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 24,
+"p": 23,
+"d": 8,
+"cls": "android.widget.TextView",
+"text": "기타",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvCategory",
+"b": [
+568,
+416,
+808,
+491
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 25,
+"p": 16,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rlMain",
+"b": [
+824,
+372,
+1064,
+507
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 26,
+"p": 25,
+"d": 8,
+"cls": "android.widget.TextView",
+"text": "부동산",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvCategory",
+"b": [
+824,
+416,
+1064,
+491
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 27,
+"p": 5,
+"d": 6,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+507,
+1080,
+723
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 28,
+"p": 27,
+"d": 7,
+"cls": "android.widget.EditText",
+"text": "가맹점명을 입력해주세요.",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/etSearch",
+"b": [
+69,
+529,
+920,
+611
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 29,
+"p": 27,
+"d": 7,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivSearch",
+"b": [
+942,
+529,
+1024,
+611
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 30,
+"p": 27,
+"d": 7,
+"cls": "android.view.View",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/divider02",
+"b": [
+69,
+622,
+1024,
+625
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 31,
+"p": 27,
+"d": 7,
+"cls": "android.widget.TextView",
+"text": "검색되지 않은 업소는 온통대전 가맹점으로 등록되지 않은 업소입니다.",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel01",
+"b": [
+69,
+659,
+1002,
+701
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 32,
+"p": 5,
+"d": 6,
+"cls": "androidx.recyclerview.widget.RecyclerView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rvList",
+"b": [
+0,
+723,
+1080,
+2274
+],
+"clk": false,
+"scr": true,
+"rgb": null
+},
+{
+"i": 33,
+"p": 32,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+723,
+1080,
+781
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 34,
+"p": 33,
+"d": 8,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+723,
+984,
+781
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 35,
+"p": 34,
+"d": 9,
+"cls": "androidx.recyclerview.widget.RecyclerView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rvAvailableBalanceList",
+"b": [
+200,
+723,
+984,
+754
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 36,
+"p": 35,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+200,
+723,
+333,
+745
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 37,
+"p": 36,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "일반 충전금",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+200,
+723,
+333,
+745
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 38,
+"p": 35,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+342,
+723,
+427,
+745
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 39,
+"p": 38,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "캐시백",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+342,
+723,
+427,
+745
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 40,
+"p": 35,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+436,
+723,
+543,
+745
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 41,
+"p": 40,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "정책수당",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+436,
+723,
+543,
+745
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 42,
+"p": 32,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+781,
+1080,
+1074
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 43,
+"p": 42,
+"d": 8,
+"cls": "android.widget.FrameLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/flImg",
+"b": [
+20,
+860,
+155,
+995
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 44,
+"p": 43,
+"d": 9,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivCard",
+"b": [
+20,
+860,
+155,
+995
+],
+"clk": false,
+"scr": false,
+"rgb": "#5b9da3"
+},
+{
+"i": 45,
+"p": 43,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvDiscountRate",
+"b": [
+20,
+860,
+155,
+995
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 46,
+"p": 42,
+"d": 8,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+781,
+984,
+1074
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 47,
+"p": 46,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": "[주유소] (주) 대성바이오",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvName",
+"b": [
+200,
+808,
+554,
+860
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 48,
+"p": 46,
+"d": 9,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+860,
+984,
+913
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 49,
+"p": 48,
+"d": 10,
+"cls": "android.widget.TextView",
+"text": "042-1577-0000",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvPhone",
+"b": [
+200,
+871,
+411,
+913
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 50,
+"p": 46,
+"d": 9,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+913,
+984,
+955
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 51,
+"p": 50,
+"d": 10,
+"cls": "android.widget.TextView",
+"text": "대전 대덕구 한밭대로1180 ",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvAddress",
+"b": [
+200,
+913,
+523,
+955
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 52,
+"p": 46,
+"d": 9,
+"cls": "androidx.recyclerview.widget.RecyclerView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rvAvailableBalanceList",
+"b": [
+200,
+982,
+984,
+1047
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 53,
+"p": 52,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+200,
+982,
+333,
+1038
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 54,
+"p": 53,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "일반 충전금",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+200,
+982,
+333,
+1038
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 55,
+"p": 52,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+342,
+982,
+427,
+1038
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 56,
+"p": 55,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "캐시백",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+342,
+982,
+427,
+1038
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 57,
+"p": 52,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+436,
+982,
+543,
+1038
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 58,
+"p": 57,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "정책수당",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+436,
+982,
+543,
+1038
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 59,
+"p": 42,
+"d": 8,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivNext",
+"b": [
+984,
+903,
+1033,
+952
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 60,
+"p": 32,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+1074,
+1080,
+1367
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 61,
+"p": 60,
+"d": 8,
+"cls": "android.widget.FrameLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/flImg",
+"b": [
+20,
+1153,
+155,
+1288
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 62,
+"p": 61,
+"d": 9,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivCard",
+"b": [
+20,
+1153,
+155,
+1288
+],
+"clk": false,
+"scr": false,
+"rgb": "#5b9ea3"
+},
+{
+"i": 63,
+"p": 61,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvDiscountRate",
+"b": [
+20,
+1153,
+155,
+1288
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 64,
+"p": 60,
+"d": 8,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+1074,
+984,
+1367
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 65,
+"p": 64,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": "[주유소] (주) 차세대주유소",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvName",
+"b": [
+200,
+1101,
+586,
+1153
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 66,
+"p": 64,
+"d": 9,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+1153,
+984,
+1206
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 67,
+"p": 66,
+"d": 10,
+"cls": "android.widget.TextView",
+"text": "042-626-5051",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvPhone",
+"b": [
+200,
+1164,
+394,
+1206
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 68,
+"p": 64,
+"d": 9,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+1206,
+984,
+1248
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 69,
+"p": 68,
+"d": 10,
+"cls": "android.widget.TextView",
+"text": "대전 대덕구 아리랑로73 ",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvAddress",
+"b": [
+200,
+1206,
+489,
+1248
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 70,
+"p": 64,
+"d": 9,
+"cls": "androidx.recyclerview.widget.RecyclerView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rvAvailableBalanceList",
+"b": [
+200,
+1275,
+984,
+1340
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 71,
+"p": 70,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+200,
+1275,
+333,
+1331
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 72,
+"p": 71,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "일반 충전금",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+200,
+1275,
+333,
+1331
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 73,
+"p": 70,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+342,
+1275,
+427,
+1331
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 74,
+"p": 73,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "캐시백",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+342,
+1275,
+427,
+1331
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 75,
+"p": 70,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+436,
+1275,
+543,
+1331
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 76,
+"p": 75,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "정책수당",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+436,
+1275,
+543,
+1331
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 77,
+"p": 60,
+"d": 8,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivNext",
+"b": [
+984,
+1196,
+1033,
+1245
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 78,
+"p": 32,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+1367,
+1080,
+1660
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 79,
+"p": 78,
+"d": 8,
+"cls": "android.widget.FrameLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/flImg",
+"b": [
+20,
+1446,
+155,
+1581
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 80,
+"p": 79,
+"d": 9,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivCard",
+"b": [
+20,
+1446,
+155,
+1581
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 81,
+"p": 79,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvDiscountRate",
+"b": [
+20,
+1446,
+155,
+1581
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 82,
+"p": 78,
+"d": 8,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+1367,
+984,
+1660
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 83,
+"p": 82,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": "[주유소] (주)가수원주유소",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvName",
+"b": [
+200,
+1394,
+578,
+1446
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 84,
+"p": 82,
+"d": 9,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+1446,
+984,
+1499
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 85,
+"p": 84,
+"d": 10,
+"cls": "android.widget.TextView",
+"text": "042-543-5189",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvPhone",
+"b": [
+200,
+1457,
+394,
+1499
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 86,
+"p": 82,
+"d": 9,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+1499,
+984,
+1541
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 87,
+"p": 86,
+"d": 10,
+"cls": "android.widget.TextView",
+"text": "대전 서구 계백로1176 ",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvAddress",
+"b": [
+200,
+1499,
+471,
+1541
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 88,
+"p": 82,
+"d": 9,
+"cls": "androidx.recyclerview.widget.RecyclerView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rvAvailableBalanceList",
+"b": [
+200,
+1568,
+984,
+1633
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 89,
+"p": 88,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+200,
+1568,
+333,
+1624
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 90,
+"p": 89,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "일반 충전금",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+200,
+1568,
+333,
+1624
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 91,
+"p": 88,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+342,
+1568,
+427,
+1624
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 92,
+"p": 91,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "캐시백",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+342,
+1568,
+427,
+1624
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 93,
+"p": 88,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+436,
+1568,
+543,
+1624
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 94,
+"p": 93,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "정책수당",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+436,
+1568,
+543,
+1624
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 95,
+"p": 78,
+"d": 8,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivNext",
+"b": [
+984,
+1489,
+1033,
+1538
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 96,
+"p": 32,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+1660,
+1080,
+1953
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 97,
+"p": 96,
+"d": 8,
+"cls": "android.widget.FrameLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/flImg",
+"b": [
+20,
+1739,
+155,
+1874
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 98,
+"p": 97,
+"d": 9,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivCard",
+"b": [
+20,
+1739,
+155,
+1874
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 99,
+"p": 97,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvDiscountRate",
+"b": [
+20,
+1739,
+155,
+1874
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 100,
+"p": 96,
+"d": 8,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+1660,
+984,
+1953
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 101,
+"p": 100,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": "[주유소] (주)갑천에너지갑천주유소",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvName",
+"b": [
+200,
+1687,
+706,
+1739
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 102,
+"p": 100,
+"d": 9,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+1739,
+984,
+1792
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 103,
+"p": 102,
+"d": 10,
+"cls": "android.widget.TextView",
+"text": "042-635-4062",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvPhone",
+"b": [
+200,
+1750,
+394,
+1792
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 104,
+"p": 100,
+"d": 9,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+1792,
+984,
+1834
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 105,
+"p": 104,
+"d": 10,
+"cls": "android.widget.TextView",
+"text": "대전 대덕구 아리랑로55번길189 ",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvAddress",
+"b": [
+200,
+1792,
+592,
+1834
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 106,
+"p": 100,
+"d": 9,
+"cls": "androidx.recyclerview.widget.RecyclerView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rvAvailableBalanceList",
+"b": [
+200,
+1861,
+984,
+1926
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 107,
+"p": 106,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+200,
+1861,
+333,
+1917
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 108,
+"p": 107,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "일반 충전금",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+200,
+1861,
+333,
+1917
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 109,
+"p": 106,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+342,
+1861,
+427,
+1917
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 110,
+"p": 109,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "캐시백",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+342,
+1861,
+427,
+1917
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 111,
+"p": 106,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+436,
+1861,
+543,
+1917
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 112,
+"p": 111,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "정책수당",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+436,
+1861,
+543,
+1917
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 113,
+"p": 96,
+"d": 8,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivNext",
+"b": [
+984,
+1782,
+1033,
+1831
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 114,
+"p": 32,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+1953,
+1080,
+2246
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 115,
+"p": 114,
+"d": 8,
+"cls": "android.widget.FrameLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/flImg",
+"b": [
+20,
+2032,
+155,
+2167
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 116,
+"p": 115,
+"d": 9,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivCard",
+"b": [
+20,
+2032,
+155,
+2167
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 117,
+"p": 115,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvDiscountRate",
+"b": [
+20,
+2032,
+155,
+2167
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 118,
+"p": 114,
+"d": 8,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+1953,
+984,
+2246
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 119,
+"p": 118,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": "[주유소] (주)구암상사주유소",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvName",
+"b": [
+200,
+1980,
+610,
+2032
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 120,
+"p": 118,
+"d": 9,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+2032,
+984,
+2085
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 121,
+"p": 120,
+"d": 10,
+"cls": "android.widget.TextView",
+"text": "042-825-6162",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvPhone",
+"b": [
+200,
+2043,
+394,
+2085
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 122,
+"p": 118,
+"d": 9,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+2085,
+984,
+2127
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 123,
+"p": 122,
+"d": 10,
+"cls": "android.widget.TextView",
+"text": "대전 유성구 유성대로654번길32 ",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvAddress",
+"b": [
+200,
+2085,
+592,
+2127
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 124,
+"p": 118,
+"d": 9,
+"cls": "androidx.recyclerview.widget.RecyclerView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rvAvailableBalanceList",
+"b": [
+200,
+2154,
+984,
+2219
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 125,
+"p": 124,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+200,
+2154,
+333,
+2210
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 126,
+"p": 125,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "일반 충전금",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+200,
+2154,
+333,
+2210
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 127,
+"p": 124,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+342,
+2154,
+427,
+2210
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 128,
+"p": 127,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "캐시백",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+342,
+2154,
+427,
+2210
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 129,
+"p": 124,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+436,
+2154,
+543,
+2210
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 130,
+"p": 129,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "정책수당",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+436,
+2154,
+543,
+2210
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 131,
+"p": 114,
+"d": 8,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivNext",
+"b": [
+984,
+2075,
+1033,
+2124
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 132,
+"p": 32,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+2246,
+1080,
+2274
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 133,
+"p": 132,
+"d": 8,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+2246,
+984,
+2274
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 134,
+"p": 133,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": "[주유소] (주)김여사네 대전지점",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvName",
+"b": [
+200,
+2273,
+650,
+2274
+],
+"clk": false,
+"scr": false,
+"rgb": null
+}
+]
+},
+{
+"index": 2,
+"nodes": [
+{
+"i": 0,
+"p": -1,
+"d": 0,
+"cls": "android.widget.FrameLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+0,
+1080,
+2400
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 1,
+"p": 0,
+"d": 1,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+0,
+1080,
+2400
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 2,
+"p": 1,
+"d": 2,
+"cls": "android.widget.FrameLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+0,
+1080,
+2400
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 3,
+"p": 2,
+"d": 3,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/action_bar_root",
+"b": [
+0,
+0,
+1080,
+2400
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 4,
+"p": 3,
+"d": 4,
+"cls": "android.widget.FrameLayout",
+"text": null,
+"desc": null,
+"vid": "android:id/content",
+"b": [
+0,
+0,
+1080,
+2400
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 5,
+"p": 4,
+"d": 5,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+0,
+1080,
+2400
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 6,
+"p": 5,
+"d": 6,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rlTitle",
+"b": [
+0,
+80,
+1080,
+237
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 7,
+"p": 6,
+"d": 7,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivBack",
+"b": [
+34,
+121,
+109,
+196
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 8,
+"p": 6,
+"d": 7,
+"cls": "android.widget.TextView",
+"text": "가맹점 찾기",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvTitle",
+"b": [
+403,
+117,
+677,
+199
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 9,
+"p": 5,
+"d": 6,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+237,
+1080,
+372
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 10,
+"p": 9,
+"d": 7,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/llTab01",
+"b": [
+0,
+237,
+360,
+372
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 11,
+"p": 10,
+"d": 8,
+"cls": "android.widget.TextView",
+"text": "전체",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvTab01",
+"b": [
+0,
+237,
+360,
+372
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 12,
+"p": 9,
+"d": 7,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/llTab02",
+"b": [
+360,
+237,
+720,
+372
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 13,
+"p": 12,
+"d": 8,
+"cls": "android.widget.TextView",
+"text": "내 주변",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvTab02",
+"b": [
+360,
+237,
+720,
+372
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 14,
+"p": 9,
+"d": 7,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/llTab03",
+"b": [
+720,
+237,
+1080,
+372
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 15,
+"p": 14,
+"d": 8,
+"cls": "android.widget.TextView",
+"text": "혜택 가맹점",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvTab03",
+"b": [
+720,
+237,
+1080,
+372
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 16,
+"p": 5,
+"d": 6,
+"cls": "androidx.recyclerview.widget.RecyclerView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rvTag",
+"b": [
+0,
+372,
+1080,
+507
+],
+"clk": false,
+"scr": true,
+"rgb": null
+},
+{
+"i": 17,
+"p": 16,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rlMain",
+"b": [
+0,
+372,
+40,
+507
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 18,
+"p": 17,
+"d": 8,
+"cls": "android.widget.TextView",
+"text": "자동차/자전거",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvCategory",
+"b": [
+0,
+416,
+40,
+491
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 19,
+"p": 16,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rlMain",
+"b": [
+56,
+372,
+296,
+507
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 20,
+"p": 19,
+"d": 8,
+"cls": "android.widget.TextView",
+"text": "주유소",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvCategory",
+"b": [
+56,
+416,
+296,
+491
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 21,
+"p": 16,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rlMain",
+"b": [
+312,
+372,
+552,
+507
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 22,
+"p": 21,
+"d": 8,
+"cls": "android.widget.TextView",
+"text": "가전/통신",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvCategory",
+"b": [
+312,
+416,
+552,
+491
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 23,
+"p": 16,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rlMain",
+"b": [
+568,
+372,
+808,
+507
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 24,
+"p": 23,
+"d": 8,
+"cls": "android.widget.TextView",
+"text": "기타",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvCategory",
+"b": [
+568,
+416,
+808,
+491
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 25,
+"p": 16,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rlMain",
+"b": [
+824,
+372,
+1064,
+507
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 26,
+"p": 25,
+"d": 8,
+"cls": "android.widget.TextView",
+"text": "부동산",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvCategory",
+"b": [
+824,
+416,
+1064,
+491
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 27,
+"p": 5,
+"d": 6,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+507,
+1080,
+723
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 28,
+"p": 27,
+"d": 7,
+"cls": "android.widget.EditText",
+"text": "가맹점명을 입력해주세요.",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/etSearch",
+"b": [
+69,
+529,
+920,
+611
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 29,
+"p": 27,
+"d": 7,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivSearch",
+"b": [
+942,
+529,
+1024,
+611
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 30,
+"p": 27,
+"d": 7,
+"cls": "android.view.View",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/divider02",
+"b": [
+69,
+622,
+1024,
+625
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 31,
+"p": 27,
+"d": 7,
+"cls": "android.widget.TextView",
+"text": "검색되지 않은 업소는 온통대전 가맹점으로 등록되지 않은 업소입니다.",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel01",
+"b": [
+69,
+659,
+1002,
+701
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 32,
+"p": 5,
+"d": 6,
+"cls": "androidx.recyclerview.widget.RecyclerView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rvList",
+"b": [
+0,
+723,
+1080,
+2274
+],
+"clk": false,
+"scr": true,
+"rgb": null
+},
+{
+"i": 33,
+"p": 32,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+723,
+1080,
+812
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 34,
+"p": 33,
+"d": 8,
+"cls": "android.widget.FrameLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/flImg",
+"b": [
+20,
+723,
+155,
+733
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 35,
+"p": 34,
+"d": 9,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivCard",
+"b": [
+20,
+723,
+155,
+733
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 36,
+"p": 34,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvDiscountRate",
+"b": [
+20,
+723,
+155,
+733
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 37,
+"p": 33,
+"d": 8,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+723,
+984,
+812
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 38,
+"p": 37,
+"d": 9,
+"cls": "androidx.recyclerview.widget.RecyclerView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rvAvailableBalanceList",
+"b": [
+200,
+723,
+984,
+785
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 39,
+"p": 38,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+200,
+723,
+333,
+776
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 40,
+"p": 39,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "일반 충전금",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+200,
+723,
+333,
+776
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 41,
+"p": 38,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+342,
+723,
+427,
+776
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 42,
+"p": 41,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "캐시백",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+342,
+723,
+427,
+776
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 43,
+"p": 38,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+436,
+723,
+543,
+776
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 44,
+"p": 43,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "정책수당",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+436,
+723,
+543,
+776
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 45,
+"p": 32,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+812,
+1080,
+1105
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 46,
+"p": 45,
+"d": 8,
+"cls": "android.widget.FrameLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/flImg",
+"b": [
+20,
+891,
+155,
+1026
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 47,
+"p": 46,
+"d": 9,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivCard",
+"b": [
+20,
+891,
+155,
+1026
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 48,
+"p": 46,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvDiscountRate",
+"b": [
+20,
+891,
+155,
+1026
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 49,
+"p": 45,
+"d": 8,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+812,
+984,
+1105
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 50,
+"p": 49,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": "[주유소] (주)가수원주유소",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvName",
+"b": [
+200,
+839,
+578,
+891
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 51,
+"p": 49,
+"d": 9,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+891,
+984,
+944
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 52,
+"p": 51,
+"d": 10,
+"cls": "android.widget.TextView",
+"text": "042-543-5189",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvPhone",
+"b": [
+200,
+902,
+394,
+944
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 53,
+"p": 49,
+"d": 9,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+944,
+984,
+986
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 54,
+"p": 53,
+"d": 10,
+"cls": "android.widget.TextView",
+"text": "대전 서구 계백로1176 ",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvAddress",
+"b": [
+200,
+944,
+471,
+986
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 55,
+"p": 49,
+"d": 9,
+"cls": "androidx.recyclerview.widget.RecyclerView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rvAvailableBalanceList",
+"b": [
+200,
+1013,
+984,
+1078
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 56,
+"p": 55,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+200,
+1013,
+333,
+1069
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 57,
+"p": 56,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "일반 충전금",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+200,
+1013,
+333,
+1069
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 58,
+"p": 55,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+342,
+1013,
+427,
+1069
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 59,
+"p": 58,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "캐시백",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+342,
+1013,
+427,
+1069
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 60,
+"p": 55,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+436,
+1013,
+543,
+1069
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 61,
+"p": 60,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "정책수당",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+436,
+1013,
+543,
+1069
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 62,
+"p": 45,
+"d": 8,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivNext",
+"b": [
+984,
+934,
+1033,
+983
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 63,
+"p": 32,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+1105,
+1080,
+1398
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 64,
+"p": 63,
+"d": 8,
+"cls": "android.widget.FrameLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/flImg",
+"b": [
+20,
+1184,
+155,
+1319
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 65,
+"p": 64,
+"d": 9,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivCard",
+"b": [
+20,
+1184,
+155,
+1319
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 66,
+"p": 64,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvDiscountRate",
+"b": [
+20,
+1184,
+155,
+1319
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 67,
+"p": 63,
+"d": 8,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+1105,
+984,
+1398
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 68,
+"p": 67,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": "[주유소] (주)갑천에너지갑천주유소",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvName",
+"b": [
+200,
+1132,
+706,
+1184
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 69,
+"p": 67,
+"d": 9,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+1184,
+984,
+1237
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 70,
+"p": 69,
+"d": 10,
+"cls": "android.widget.TextView",
+"text": "042-635-4062",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvPhone",
+"b": [
+200,
+1195,
+394,
+1237
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 71,
+"p": 67,
+"d": 9,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+1237,
+984,
+1279
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 72,
+"p": 71,
+"d": 10,
+"cls": "android.widget.TextView",
+"text": "대전 대덕구 아리랑로55번길189 ",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvAddress",
+"b": [
+200,
+1237,
+592,
+1279
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 73,
+"p": 67,
+"d": 9,
+"cls": "androidx.recyclerview.widget.RecyclerView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rvAvailableBalanceList",
+"b": [
+200,
+1306,
+984,
+1371
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 74,
+"p": 73,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+200,
+1306,
+333,
+1362
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 75,
+"p": 74,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "일반 충전금",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+200,
+1306,
+333,
+1362
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 76,
+"p": 73,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+342,
+1306,
+427,
+1362
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 77,
+"p": 76,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "캐시백",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+342,
+1306,
+427,
+1362
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 78,
+"p": 73,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+436,
+1306,
+543,
+1362
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 79,
+"p": 78,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "정책수당",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+436,
+1306,
+543,
+1362
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 80,
+"p": 63,
+"d": 8,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivNext",
+"b": [
+984,
+1227,
+1033,
+1276
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 81,
+"p": 32,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+1398,
+1080,
+1691
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 82,
+"p": 81,
+"d": 8,
+"cls": "android.widget.FrameLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/flImg",
+"b": [
+20,
+1477,
+155,
+1612
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 83,
+"p": 82,
+"d": 9,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivCard",
+"b": [
+20,
+1477,
+155,
+1612
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 84,
+"p": 82,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvDiscountRate",
+"b": [
+20,
+1477,
+155,
+1612
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 85,
+"p": 81,
+"d": 8,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+1398,
+984,
+1691
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 86,
+"p": 85,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": "[주유소] (주)구암상사주유소",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvName",
+"b": [
+200,
+1425,
+610,
+1477
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 87,
+"p": 85,
+"d": 9,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+1477,
+984,
+1530
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 88,
+"p": 87,
+"d": 10,
+"cls": "android.widget.TextView",
+"text": "042-825-6162",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvPhone",
+"b": [
+200,
+1488,
+394,
+1530
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 89,
+"p": 85,
+"d": 9,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+1530,
+984,
+1572
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 90,
+"p": 89,
+"d": 10,
+"cls": "android.widget.TextView",
+"text": "대전 유성구 유성대로654번길32 ",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvAddress",
+"b": [
+200,
+1530,
+592,
+1572
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 91,
+"p": 85,
+"d": 9,
+"cls": "androidx.recyclerview.widget.RecyclerView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rvAvailableBalanceList",
+"b": [
+200,
+1599,
+984,
+1664
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 92,
+"p": 91,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+200,
+1599,
+333,
+1655
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 93,
+"p": 92,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "일반 충전금",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+200,
+1599,
+333,
+1655
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 94,
+"p": 91,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+342,
+1599,
+427,
+1655
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 95,
+"p": 94,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "캐시백",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+342,
+1599,
+427,
+1655
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 96,
+"p": 91,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+436,
+1599,
+543,
+1655
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 97,
+"p": 96,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "정책수당",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+436,
+1599,
+543,
+1655
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 98,
+"p": 81,
+"d": 8,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivNext",
+"b": [
+984,
+1520,
+1033,
+1569
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 99,
+"p": 32,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+1691,
+1080,
+1984
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 100,
+"p": 99,
+"d": 8,
+"cls": "android.widget.FrameLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/flImg",
+"b": [
+20,
+1770,
+155,
+1905
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 101,
+"p": 100,
+"d": 9,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivCard",
+"b": [
+20,
+1770,
+155,
+1905
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 102,
+"p": 100,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvDiscountRate",
+"b": [
+20,
+1770,
+155,
+1905
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 103,
+"p": 99,
+"d": 8,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+1691,
+984,
+1984
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 104,
+"p": 103,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": "[주유소] (주)김여사네 대전지점",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvName",
+"b": [
+200,
+1718,
+650,
+1770
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 105,
+"p": 103,
+"d": 9,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+1770,
+984,
+1823
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 106,
+"p": 105,
+"d": 10,
+"cls": "android.widget.TextView",
+"text": "042-254-5189",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvPhone",
+"b": [
+200,
+1781,
+394,
+1823
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 107,
+"p": 103,
+"d": 9,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+1823,
+984,
+1865
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 108,
+"p": 107,
+"d": 10,
+"cls": "android.widget.TextView",
+"text": "대전 중구 대종로558 ",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvAddress",
+"b": [
+200,
+1823,
+454,
+1865
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 109,
+"p": 103,
+"d": 9,
+"cls": "androidx.recyclerview.widget.RecyclerView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rvAvailableBalanceList",
+"b": [
+200,
+1892,
+984,
+1957
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 110,
+"p": 109,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+200,
+1892,
+333,
+1948
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 111,
+"p": 110,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "일반 충전금",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+200,
+1892,
+333,
+1948
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 112,
+"p": 109,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+342,
+1892,
+427,
+1948
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 113,
+"p": 112,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "캐시백",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+342,
+1892,
+427,
+1948
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 114,
+"p": 109,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+436,
+1892,
+543,
+1948
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 115,
+"p": 114,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "정책수당",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+436,
+1892,
+543,
+1948
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 116,
+"p": 99,
+"d": 8,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivNext",
+"b": [
+984,
+1813,
+1033,
+1862
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 117,
+"p": 32,
+"d": 7,
+"cls": "android.widget.RelativeLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+0,
+1984,
+1080,
+2274
+],
+"clk": true,
+"scr": false,
+"rgb": null
+},
+{
+"i": 118,
+"p": 117,
+"d": 8,
+"cls": "android.widget.FrameLayout",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/flImg",
+"b": [
+20,
+2063,
+155,
+2198
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 119,
+"p": 118,
+"d": 9,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivCard",
+"b": [
+20,
+2063,
+155,
+2198
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 120,
+"p": 118,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvDiscountRate",
+"b": [
+20,
+2063,
+155,
+2198
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 121,
+"p": 117,
+"d": 8,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+1984,
+984,
+2274
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 122,
+"p": 121,
+"d": 9,
+"cls": "android.widget.TextView",
+"text": "[주유소] (주)남강 중앙로셀프주유소",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvName",
+"b": [
+200,
+2011,
+714,
+2063
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 123,
+"p": 121,
+"d": 9,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+2063,
+984,
+2116
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 124,
+"p": 123,
+"d": 10,
+"cls": "android.widget.TextView",
+"text": "042-256-0238",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvPhone",
+"b": [
+200,
+2074,
+394,
+2116
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 125,
+"p": 121,
+"d": 9,
+"cls": "android.widget.LinearLayout",
+"text": null,
+"desc": null,
+"vid": null,
+"b": [
+200,
+2116,
+984,
+2158
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 126,
+"p": 125,
+"d": 10,
+"cls": "android.widget.TextView",
+"text": "대전 중구 중앙로64 ",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvAddress",
+"b": [
+200,
+2116,
+437,
+2158
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 127,
+"p": 121,
+"d": 9,
+"cls": "androidx.recyclerview.widget.RecyclerView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/rvAvailableBalanceList",
+"b": [
+200,
+2185,
+984,
+2250
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 128,
+"p": 127,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+200,
+2185,
+333,
+2241
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 129,
+"p": 128,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "일반 충전금",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+200,
+2185,
+333,
+2241
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 130,
+"p": 127,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+342,
+2185,
+427,
+2241
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 131,
+"p": 130,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "캐시백",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+342,
+2185,
+427,
+2241
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 132,
+"p": 127,
+"d": 10,
+"cls": "androidx.cardview.widget.CardView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/clRoot",
+"b": [
+436,
+2185,
+543,
+2241
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 133,
+"p": 132,
+"d": 11,
+"cls": "android.widget.TextView",
+"text": "정책수당",
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/tvLabel",
+"b": [
+436,
+2185,
+543,
+2241
+],
+"clk": false,
+"scr": false,
+"rgb": null
+},
+{
+"i": 134,
+"p": 117,
+"d": 8,
+"cls": "android.widget.ImageView",
+"text": null,
+"desc": null,
+"vid": "kr.co.nmcs.daejeonpay:id/ivNext",
+"b": [
+984,
+2106,
+1033,
+2155
+],
+"clk": false,
+"scr": false,
+"rgb": null
+}
+]
+}
+]
+}
