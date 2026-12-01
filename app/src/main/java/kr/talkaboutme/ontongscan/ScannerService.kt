@@ -145,7 +145,7 @@ class ScannerService : AccessibilityService() {
         val target = store.targetPackage ?: return
         val startedMs = System.currentTimeMillis()
         val pages = ArrayList<ScanPage>()
-        val detector = ScanEndDetector(repeatLimit = 3)
+        val detector = ScanEndDetector(repeatLimit = ScanPlan.END_REPEATS)
         var sameStreak = 0
         var reason = "max_pages"
 
@@ -160,7 +160,8 @@ class ScannerService : AccessibilityService() {
             if (same) sameStreak++ else { sameStreak = 0; pages.add(page) }
             setButtonText("중지\n${pages.size}쪽")
 
-            if (!scrollOnce(root)) { reason = "scroll_failed"; break }
+            // 화면이 그대로면 목록 끝에서 다음 묶음을 불러오도록 빠르게 한 번 더 민다.
+            if (!scrollOnce(root, push = sameStreak > 0)) { reason = "scroll_failed"; break }
             Thread.sleep(ScanPlan.waitMs(sameStreak))
         }
 
@@ -193,15 +194,22 @@ class ScannerService : AccessibilityService() {
         else -> r
     }
 
-    /** 천천히 끌고 끝에서 잠깐 멈춰(관성 없이) 손을 뗀다. 제스처가 안 되면 스크롤 동작으로 대체. */
-    private fun scrollOnce(root: AccessibilityNodeInfo): Boolean {
+    /**
+     * 평소: 천천히 끌고 끝에서 잠깐 멈춰(관성 없이) 손을 뗀다.
+     * push: 빠르게 튕긴다(목록 끝에서 다음 묶음 불러오기용). 제스처가 안 되면 스크롤 동작으로 대체.
+     */
+    private fun scrollOnce(root: AccessibilityNodeInfo, push: Boolean): Boolean {
         val list = NodeSnapshot.largestScrollable(root)
         val r = Rect()
         val dm = resources.displayMetrics
         if (list != null) list.getBoundsInScreen(r) else r.set(0, 0, dm.widthPixels, dm.heightPixels)
-        val s = ScanPlan.swipe(r.left, r.top, r.right, r.bottom, screenH = dm.heightPixels)
+        val s = ScanPlan.swipe(r.left, r.top, r.right, r.bottom, screenH = dm.heightPixels, push = push)
 
         val move = Path().apply { moveTo(s.x.toFloat(), s.startY.toFloat()); lineTo(s.x.toFloat(), s.endY.toFloat()) }
+        if (s.release) {
+            if (dispatchAndWait(GestureDescription.StrokeDescription(move, 0, s.durationMs, false))) return true
+            return list?.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD) ?: false
+        }
         val stroke = GestureDescription.StrokeDescription(move, 0, s.durationMs, true)
         if (dispatchAndWait(stroke)) {
             val hold = Path().apply { moveTo(s.x.toFloat(), s.endY.toFloat()); lineTo(s.x.toFloat(), s.endY + 1f) }
