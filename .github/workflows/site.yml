@@ -53,9 +53,9 @@ jobs:
           ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
           ADSENSE_SLOT: ${{ vars.ADSENSE_SLOT }}
         run: python scripts/inject_config.py
-      - name: 캐시 저장 (오피넷 상세·좌표·직전 가격·매칭 보고서)
+      - name: 캐시 저장 (오피넷 상세·좌표·직전 가격·호출 예산·매칭 보고서)
         run: |
-          git add data/opinet_details.json data/geocode_cache.json data/last_prices.json data/match_report.json
+          git add data/opinet_details.json data/geocode_cache.json data/last_prices.json data/match_report.json data/opinet_state.json
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -106,3 +106,33 @@ def test_merge_last_keeps_previous_prices_for_missing_stations():
     assert merged["A"]["prices"]["gasoline"] == 1600          # 이번 값 우선
     assert merged["A"]["prices"]["diesel"] == 1500            # 이번에 빠진 값은 직전 값
     assert merged["B"]["prices"]["gasoline"] == 1700          # 이번에 못 받은 주유소도 유지
+
+
+def test_price_targets_are_matched_cashback_positions_and_lpg_sellers():
+    details = {
+        "A": {"uni_id": "A", "name": "가", "road_addr": "대전 서구 도산로 213", "x": 1.0, "y": 2.0, "lpg_yn": "N"},
+        "B": {"uni_id": "B", "name": "나", "road_addr": "대전 중구 계룡로 10", "x": 3.0, "y": 4.0, "lpg_yn": "Y"},
+        "C": {"uni_id": "C", "name": "다", "road_addr": "대전 동구 대전로 5", "x": 5.0, "y": 6.0, "lpg_yn": "C"},
+    }
+    partners = [
+        {"name": "가", "address": "대전 서구 도산로213", "cashback": True},
+        {"name": "나", "address": "대전 중구 계룡로10", "cashback": True},
+        {"name": "다", "address": "대전 동구 대전로5", "cashback": False},
+        {"name": "라", "address": "대전 유성구 없는로1", "cashback": True},
+    ]
+    pts, lpg = bs.price_targets(partners, details)
+    assert sorted(pts) == [(1.0, 2.0), (3.0, 4.0)]
+    assert lpg == [(3.0, 4.0)]
+
+
+def test_partners_registered_twice_for_one_station_become_one_pin():
+    details = {"R1": detail("R1", road="대전광역시 서구 도산로 213", name="가수원셀프주유소")}
+    partners = [
+        partner("(주)갑에너지", "대전 서구 도산로213"),
+        partner("가수원주유소", "대전 서구 도산로 213"),
+        partner("좌표만", "대전 유성구 구암동505-1"),
+        partner("좌표만(주)", "대전 유성구 구암동 505-1"),
+    ]
+    out = bs.build(partners, {}, details, lambda a: (36.36, 127.33), rate=13, prices_at="t", scanned_at="s")
+    assert [s["name"] for s in out["stations"]] == ["가수원셀프주유소", "좌표만"]
+    assert out["report"]["merged"] == 2

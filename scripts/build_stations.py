@@ -5,6 +5,7 @@
 """
 import difflib
 import json
+import math
 import os
 import pathlib
 import re
@@ -21,6 +22,7 @@ JIBUN = re.compile(GU + r"([가-힣0-9]+?(?:동|가|리))산?(\d+(?:-\d+)?)")
 CORP = re.compile(r"\(주\)|㈜|\(유\)|\(자\)|\(합\)|주식회사|유한회사|합자회사|\s")
 GENERIC = re.compile(r"주유소|충전소|셀프")
 KST = timezone(timedelta(hours=9))
+RESERVE = 70  # 새 주유소 찾기는 오늘 남은 두 회차의 가격 호출 몫을 남기고 쓴다
 
 
 def _clean(addr):
@@ -84,6 +86,29 @@ class Index:
         return None, None
 
 
+def price_targets(partners, details):
+    """가격을 받아야 할 자리: 매칭된 캐시백 주유소 좌표, 그 가운데 LPG 파는 곳(Y·C) 좌표."""
+    idx = Index(details)
+    pts, lpg = [], []
+    for p in partners:
+        if p.get("cashback") is not True:
+            continue
+        uid, _ = idx.match(p)
+        d = details.get(uid) if uid else None
+        if not d or d.get("x") is None or d.get("y") is None:
+            continue
+        pt = (d["x"], d["y"])
+        if pt not in pts:
+            pts.append(pt)
+            if d.get("lpg_yn") in ("Y", "C"):
+                lpg.append(pt)
+    return pts, lpg
+
+
+def _uncovered(points, centers, radius=4800):
+    return [p for p in points if all(math.dist(p, c) > radius for c in centers)]
+
+
 def merge_last(stations, last):
     merged = {uid: {**st, "prices": dict(st["prices"])} for uid, st in stations.items()}
     for uid, prices in (last or {}).items():
@@ -96,13 +121,22 @@ def merge_last(stations, last):
 
 def build(partners, stations, details, geocode, rate, prices_at, scanned_at):
     idx = Index(details)
-    out, dropped = [], []
+    out, dropped, pos_of, merged = [], [], {}, 0
     empty = {k: None for k in opinet.PRODUCTS.values()}
     for p in partners:
         if p.get("cashback") is not True:
             continue
         uid, reason = idx.match(p)
         phone = p.get("phone") if phone_key(p.get("phone")) else None
+        compact = re.sub(r"\s+", "", p.get("address") or "")
+        key = uid or (("addr:" + compact) if compact else None)
+        if key and key in pos_of:  # 한 주유소에 가맹점 등록이 둘 이상 (법인명·옛 상호) → 핀 하나, 오피넷 상호로
+            merged += 1
+            st = out[pos_of[key]]
+            if uid and details[uid].get("name"):
+                st["name"] = details[uid]["name"]
+            st["phone"] = st["phone"] or phone
+            continue
         if uid:
             d = details[uid]
             lng, lat = opinet.to_wgs84(d["x"], d["y"])
@@ -116,6 +150,8 @@ def build(partners, stations, details, geocode, rate, prices_at, scanned_at):
                 continue
             lat, lng = pos
             prices, brand, reason, uid = dict(empty), None, "geocode", None
+        if key:
+            pos_of[key] = len(out)
         out.append({
             "id": uid or "p" + str(abs(hash(p.get("address"))) % 10**8),
             "name": p.get("name"),
@@ -137,7 +173,7 @@ def build(partners, stations, details, geocode, rate, prices_at, scanned_at):
             "source_partners": "온통대전 앱 가맹점 찾기",
         },
         "stations": out,
-        "report": {"dropped": dropped, "by_match": _count(s["match"] for s in out)},
+        "report": {"dropped": dropped, "merged": merged, "by_match": _count(s["match"] for s in out)},
     }
 
 
@@ -193,15 +229,33 @@ def main():
     cache = _load("data/geocode_cache.json", {})
     last = _load("data/last_prices.json", {})
 
-    def log(msg):
-        msg = msg.replace(key, "***")
-        print(("::notice title=opinet::" if msg.startswith("오피넷:") else "") + msg)
+    state = _load("data/opinet_state.json", {})
+    started = datetime.now(KST).replace(microsecond=0)
+    now = started.isoformat()
+    budget = opinet.Budget(state, started.date().isoformat())
+    fetch = opinet.make_fetch(key)
 
-    stations, details = opinet.collect(opinet.make_fetch(key), details, log=log)
+    pts, lpg = price_targets(partners["stations"], details)
+    centers, lpg_centers = opinet.cover_centers(pts), opinet.cover_centers(lpg)
+    stations, ok = opinet.fetch_prices(fetch, centers, lpg_centers, budget)
+    disc = state.setdefault("discovery", {})
+    if ok:
+        known = len(details)
+        details = opinet.discover(fetch, details, disc, budget, reserve=RESERVE, now=now)
+        if len(details) > known:  # 새로 찾은 주유소가 캐시백 가맹점이면 이번에 바로 가격까지
+            pts2, lpg2 = price_targets(partners["stations"], details)
+            more, _ = opinet.fetch_prices(fetch, opinet.cover_centers(_uncovered(pts2, centers)),
+                                            opinet.cover_centers(_uncovered(lpg2, lpg_centers)), budget)
+            for uid, st in more.items():
+                stations.setdefault(uid, st)
+    if stations:
+        state["prices_at"] = now
+    print(f"::notice title=opinet::가격 {len(stations)}곳 ({'정상' if ok else '한도 소진 또는 오류로 중단, 직전 가격 유지'}), "
+          f"오늘 호출 {state['calls']}/{budget.cap}, 탐색 {len(disc.get('done', []))}/{2 * len(opinet.daejeon_grid())}, "
+          f"상세 대기 {len(disc.get('pending', []))}, 상세 {len(details)}곳")
     stations = merge_last(stations, last)
-    now = datetime.now(KST).replace(microsecond=0).isoformat()
     out = build(partners["stations"], stations, details, kakao_geocoder(os.environ.get("KAKAO_REST_KEY"), cache),
-                rate, now, partners.get("scanned_at"))
+                rate, state.get("prices_at"), partners.get("scanned_at"))
 
     report = out.pop("report")
     _save("site/data/stations.json", out)
@@ -209,6 +263,7 @@ def main():
     _save("data/opinet_details.json", details)
     _save("data/geocode_cache.json", cache)
     _save("data/last_prices.json", {uid: st["prices"] for uid, st in stations.items()})
+    _save("data/opinet_state.json", state)
     with_price = sum(1 for s in out["stations"] if s["prices"]["gasoline"] or s["prices"]["diesel"] or s["prices"]["lpg"])
     print(f"::notice title=stations::캐시백 주유소 {out['meta']['count']}곳 (가격 있음 {with_price}), "
           f"매칭 {report['by_match']}, 빠짐 {len(report['dropped'])}")

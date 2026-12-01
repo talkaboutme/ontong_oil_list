@@ -73,35 +73,3 @@ def test_parse_detail():
     assert d["phone"] == "042-111-2222"
     assert d["prices"] == {"gasoline": 1650, "diesel": 1550, "lpg": None}
     assert d["lpg_yn"] == "N"
-
-
-def test_collect_merges_products_and_fetches_unknown_details_once():
-    calls = []
-
-    def fake_fetch(api, params):
-        calls.append((api, params.get("prodcd") or params.get("id")))
-        if api == "aroundAll.do":
-            if params["prodcd"] == "B027":
-                return AROUND
-            if params["prodcd"] == "D047":
-                return {"RESULT": {"OIL": [dict(AROUND["RESULT"]["OIL"][0], PRICE=1550)]}}
-            return {"RESULT": {"OIL": []}}
-        return DETAIL if params["id"] == "A0001" else {"RESULT": {"OIL": [dict(DETAIL["RESULT"]["OIL"][0], UNI_ID="A0002")]}}
-
-    stations, details = opinet.collect(fake_fetch, details={"A0002": {"uni_id": "A0002"}}, grid=[(0, 0), (1, 1)])
-    assert stations["A0001"]["prices"] == {"gasoline": 1650, "diesel": 1550, "lpg": None}
-    assert stations["A0002"]["prices"]["gasoline"] == 1702
-    assert [c for c in calls if c[0] == "detailById.do"] == [("detailById.do", "A0001")]  # A0002는 캐시에 있음
-    assert "A0001" in details
-
-
-def test_collect_skips_failed_grid_points():
-    def flaky(api, params):
-        if api == "aroundAll.do" and params["x"] == 0:
-            raise OSError("timeout")
-        if api == "aroundAll.do":
-            return AROUND if params["prodcd"] == "B027" else {"RESULT": {"OIL": []}}
-        return DETAIL
-
-    stations, _ = opinet.collect(flaky, details={}, grid=[(0, 0), (1, 1)])
-    assert "A0001" in stations

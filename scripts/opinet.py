@@ -2,12 +2,14 @@
 
 - aroundAll.do: 기준점(KATEC) 반경 5000m 이내 주유소와 제품별 가격
 - detailById.do: 주유소 주소(도로명·지번)·전화 (처음 보는 주유소만 호출해 캐시)
+- 무료키는 일반 API 하루 300건 → Budget으로 하루 호출 수를 지킨다
 """
 import json
 import math
 import time
 import urllib.parse
 import urllib.request
+from datetime import datetime
 
 from pyproj import Transformer
 
@@ -117,44 +119,144 @@ def make_fetch(key, retries=3, pause=1.0):
     return fetch
 
 
-def collect(fetch, details, grid=None, log=print):
-    """격자마다 제품별 반경 검색 → 주유소별 좌표·가격. 처음 보는 주유소만 상세조회."""
-    stations = {}
-    failed = []
-    counts = []
-    empty_sample = None
-    for x, y in (grid if grid is not None else daejeon_grid()):
-        for prodcd, key in PRODUCTS.items():
-            try:
-                resp = fetch("aroundAll.do", {"x": x, "y": y, "radius": RADIUS, "sort": 2, "prodcd": prodcd})
-            except OSError as e:
-                lng, lat = to_wgs84(x, y)
-                failed.append(f"{lat:.3f},{lng:.3f} {prodcd}")
-                log(f"격자 ({x:.0f},{y:.0f}) {prodcd} 건너뜀: {e}")
-                continue
-            rows = parse_around(resp, prodcd)
-            counts.append(len(rows))
-            if not rows and empty_sample is None:
-                empty_sample = json.dumps(resp, ensure_ascii=False)[:300]
-            for row in rows:
-                st = stations.setdefault(row["uni_id"], {
-                    "uni_id": row["uni_id"], "name": row["name"], "brand": row["brand"],
-                    "x": row["x"], "y": row["y"], "prices": {v: None for v in PRODUCTS.values()},
-                })
-                if row["price"] is not None:
-                    st["prices"][key] = row["price"]
+DAILY_CAP = 280         # 무료키 일반 API 하루 300건 — 진단·재시도 여유 20건
+REDISCOVER_DAYS = 30    # 전체 탐색을 마친 뒤 새 주유소를 다시 찾는 주기
+DISCOVER_PRODUCTS = ("B027", "K015")  # 휘발유 파는 곳 + LPG 충전소
+
+
+class Budget:
+    """하루(KST 날짜) 호출 수를 state에 적어 두고 상한을 넘지 않게 한다."""
+
+    def __init__(self, state, today, cap=DAILY_CAP):
+        if state.get("day") != today:
+            state["day"], state["calls"] = today, 0
+        self.state, self.cap = state, cap
+
+    def left(self):
+        return max(0, self.cap - self.state.get("calls", 0))
+
+    def take(self):
+        if self.left() <= 0:
+            return False
+        self.state["calls"] = self.state.get("calls", 0) + 1
+        return True
+
+
+def cover_centers(points, radius=4800):
+    """모든 점이 어느 중심에서 radius 안에 들도록 점들 가운데 중심을 고른다 (탐욕법)."""
+    left, centers = list(points), []
+    while left:
+        best = max(left, key=lambda c: sum(1 for p in left if math.dist(c, p) <= radius))
+        centers.append(best)
+        left = [p for p in left if math.dist(best, p) > radius]
+    return centers
+
+
+def _add(stations, rows):
+    for row in rows:
+        st = stations.setdefault(row["uni_id"], {
+            "uni_id": row["uni_id"], "name": row["name"], "brand": row["brand"],
+            "x": row["x"], "y": row["y"], "prices": {v: None for v in PRODUCTS.values()},
+        })
+        if row["price"] is not None:
+            st["prices"][PRODUCTS[row["prodcd"]]] = row["price"]
+
+
+def fetch_prices(fetch, centers, lpg_centers, budget):
+    """중심점마다 휘발유·경유(LPG 중심은 LPG) 반경검색. 0건이면 한도 소진으로 보고 멈춘다.
+
+    반환: (주유소별 가격, 끝까지 받았는지)
+    """
+    stations, ok = {}, True
+    jobs = [(c, p) for c in centers for p in ("B027", "D047")] + [(c, "K015") for c in lpg_centers]
+    for (x, y), prodcd in jobs:
+        if not budget.take():
+            return stations, False
+        try:
+            resp = fetch("aroundAll.do", {"x": x, "y": y, "radius": RADIUS, "sort": 2, "prodcd": prodcd})
+        except OSError:
+            ok = False
+            continue
+        rows = parse_around(resp, prodcd)
+        if not rows:  # 중심이 주유소 자리라 진짜 0건일 수 없다
+            return stations, False
+        _add(stations, rows)
+    return stations, ok
+
+
+def _days_between(a, b):
+    try:
+        return (datetime.fromisoformat(b) - datetime.fromisoformat(a)).days
+    except (TypeError, ValueError):
+        return 0
+
+
+def discover(fetch, details, disc, budget, grid=None, reserve=0, now=None):
+    """대전 전체 격자를 회차를 넘겨 이어 훑어 새 주유소를 찾고 상세(주소·전화)를 받는다.
+
+    disc(상태, 제자리 갱신): done 끝난 "격자번호:제품", pending 상세를 아직 못 받은 주유소, completed_at.
+    0건 응답은 같은 회차 뒤 호출이 응답했을 때만 끝난 것으로 친다(한도 소진과 구분).
+    예산은 reserve만큼 남기고 쓴다. 반환: 새 상세가 더해진 details.
+    """
+    grid = grid if grid is not None else daejeon_grid()
+    if disc.get("completed_at") and now and _days_between(disc["completed_at"], now) >= REDISCOVER_DAYS:
+        disc["done"], disc["completed_at"] = [], None
+    done, pending = set(disc.get("done", [])), list(disc.get("pending", []))
     details = dict(details)
-    for uni_id in stations:
-        if uni_id in details:
+    if not disc.get("completed_at"):
+        unconfirmed, stop = [], False
+        for i, (x, y) in enumerate(grid):
+            for prodcd in DISCOVER_PRODUCTS:
+                key = f"{i}:{prodcd}"
+                if key in done:
+                    continue
+                if budget.left() <= reserve or not budget.take():
+                    stop = True
+                    break
+                try:
+                    resp = fetch("aroundAll.do", {"x": x, "y": y, "radius": RADIUS, "sort": 2, "prodcd": prodcd})
+                except OSError:
+                    continue
+                rows = parse_around(resp, prodcd)
+                if not rows:
+                    unconfirmed.append(key)
+                    continue
+                done.add(key)
+                done.update(unconfirmed)
+                unconfirmed = []
+                for r in rows:
+                    if r["uni_id"] not in details and r["uni_id"] not in pending:
+                        pending.append(r["uni_id"])
+            if stop:
+                break
+        good = next((k for k in sorted(done) if k.endswith(":B027")), None)
+        if unconfirmed and good and budget.left() > reserve and budget.take():
+            gx, gy = grid[int(good.split(":")[0])]  # 응답이 있던 자리를 다시 물어 살아 있으면 0건을 믿는다
+            try:
+                if parse_around(fetch("aroundAll.do", {"x": gx, "y": gy, "radius": RADIUS, "sort": 2,
+                                                       "prodcd": "B027"}), "B027"):
+                    done.update(unconfirmed)
+            except OSError:
+                pass
+        if all(f"{i}:{p}" in done for i in range(len(grid)) for p in DISCOVER_PRODUCTS):
+            disc["completed_at"] = now
+    still, blocked = [], False
+    for uid in pending:
+        if uid in details:
+            continue
+        if blocked or budget.left() <= reserve or not budget.take():
+            still.append(uid)
             continue
         try:
-            d = parse_detail(fetch("detailById.do", {"id": uni_id}))
-        except OSError as e:
-            log(f"상세 {uni_id} 실패: {e}")
+            d = parse_detail(fetch("detailById.do", {"id": uid}))
+        except OSError:
+            still.append(uid)
             continue
-        if d:
-            d.pop("prices", None)  # 가격은 매번 반경 검색 값을 쓴다
-            details[uni_id] = d
-    log(f"오피넷: 주유소 {len(stations)}곳, 성공 호출 {len(counts)}건(호출당 최다 {max(counts, default=0)}곳), "
-        f"실패 {len(failed)}건 {failed[:12]}, 빈 결과 {counts.count(0)}건 예: {empty_sample}, 상세 캐시 {len(details)}곳")
-    return stations, details
+        if not d:  # 있는 주유소의 상세가 비면 한도 소진
+            blocked = True
+            still.append(uid)
+            continue
+        d.pop("prices", None)  # 가격은 반경검색 값을 쓴다
+        details[uid] = d
+    disc["done"], disc["pending"] = sorted(done), still
+    return details
