@@ -19,19 +19,24 @@ object ScanPlan {
     /** 목록 창을 못 찾으면 이 간격으로 이 횟수만큼 다시 찾은 뒤에야 '온통대전을 벗어남'으로 본다. */
     const val LEFT_APP_GRACE_STEPS = 10
     const val LEFT_APP_RETRY_MS = 1000L
+
+    /** 겹침 없이 건너뛴 화면을 만나면 이만큼까지 천천히 되돌려 이어지는 지점을 찾는다. */
+    const val MAX_BACKTRACKS = 4
     private val KST: TimeZone = TimeZone.getTimeZone("Asia/Seoul")
 
     /**
      * 목록 영역 높이의 80% 지점에서 55%만큼 위로 끈다 → 앞뒤 화면이 겹친다.
      * 평소에는 천천히 끌고 멈춘 뒤 떼고(관성 없음), [push]면 빠르게 튕겨 '더 불러오기'를 일으킨다.
      */
-    fun swipe(l: Int, t: Int, r: Int, b: Int, screenH: Int, push: Boolean = false): Swipe {
+    fun swipe(l: Int, t: Int, r: Int, b: Int, screenH: Int, push: Boolean = false, back: Boolean = false): Swipe {
         val top = t.coerceAtLeast(0)
         val bottom = b.coerceAtMost(screenH)
         val h = bottom - top
         val start = top + (h * 0.8).toInt()
+        val end = start - (h * 0.55).toInt()
+        if (back) return Swipe(x = (l + r) / 2, startY = end, endY = start, durationMs = 900, release = false)
         return Swipe(
-            x = (l + r) / 2, startY = start, endY = start - (h * 0.55).toInt(),
+            x = (l + r) / 2, startY = start, endY = end,
             durationMs = if (push) 250 else 900, release = push,
         )
     }

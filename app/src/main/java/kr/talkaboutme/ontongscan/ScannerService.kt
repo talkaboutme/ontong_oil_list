@@ -153,6 +153,7 @@ class ScannerService : AccessibilityService() {
         val detector = ScanEndDetector(repeatLimit = ScanPlan.END_REPEATS)
         var sameStreak = 0
         var missing = 0
+        var backtracks = 0
         var reason = "max_pages"
 
         for (step in 0 until ScanPlan.MAX_PAGES * 3) {
@@ -179,7 +180,25 @@ class ScannerService : AccessibilityService() {
             val end = detector.isEnd(page)
             log.add("s$step win=${root.packageName} nodes=${nodes.size} same=$same streak=$sameStreak shot=${shot.error ?: "ok"}")
             if (end) { reason = "no_change"; break }
-            if (same) sameStreak++ else { sameStreak = 0; pages.add(page) }
+            if (same) {
+                sameStreak++
+            } else {
+                sameStreak = 0
+                val prev = pages.lastOrNull()
+                if (prev != null && !Continuity.overlaps(prev, page)) {
+                    if (backtracks < ScanPlan.MAX_BACKTRACKS) {
+                        // 튕겨서 건너뛰었다: 이 화면은 버리고 천천히 되돌려 이어지는 지점을 다시 찾는다.
+                        backtracks++
+                        log.add("s$step 건너뜀 → 되돌림 $backtracks")
+                        if (!scrollOnce(root, push = false, back = true)) { reason = "scroll_failed"; break }
+                        Thread.sleep(ScanPlan.waitMs(0))
+                        continue
+                    }
+                    log.add("s$step 이어지는 지점을 못 찾음 (되돌림 $backtracks회) — 계속")
+                }
+                backtracks = 0
+                pages.add(page)
+            }
             setButtonText("중지\n${pages.size}쪽")
 
             // 화면이 그대로면 목록 끝에서 다음 묶음을 불러오도록 빠르게 한 번 더 민다.
@@ -284,24 +303,25 @@ class ScannerService : AccessibilityService() {
      * 평소: 천천히 끌고 끝에서 잠깐 멈춰(관성 없이) 손을 뗀다.
      * push: 빠르게 튕긴다(목록 끝에서 다음 묶음 불러오기용). 제스처가 안 되면 스크롤 동작으로 대체.
      */
-    private fun scrollOnce(root: AccessibilityNodeInfo, push: Boolean): Boolean {
+    private fun scrollOnce(root: AccessibilityNodeInfo, push: Boolean, back: Boolean = false): Boolean {
         val list = NodeSnapshot.largestScrollable(root)
         val r = Rect()
         val dm = resources.displayMetrics
         if (list != null) list.getBoundsInScreen(r) else r.set(0, 0, dm.widthPixels, dm.heightPixels)
-        val s = ScanPlan.swipe(r.left, r.top, r.right, r.bottom, screenH = dm.heightPixels, push = push)
+        val s = ScanPlan.swipe(r.left, r.top, r.right, r.bottom, screenH = dm.heightPixels, push = push, back = back)
+        val fallback = if (back) AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD else AccessibilityNodeInfo.ACTION_SCROLL_FORWARD
 
         val move = Path().apply { moveTo(s.x.toFloat(), s.startY.toFloat()); lineTo(s.x.toFloat(), s.endY.toFloat()) }
         if (s.release) {
             if (dispatchAndWait(GestureDescription.StrokeDescription(move, 0, s.durationMs, false))) return true
-            return list?.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD) ?: false
+            return list?.performAction(fallback) ?: false
         }
         val stroke = GestureDescription.StrokeDescription(move, 0, s.durationMs, true)
         if (dispatchAndWait(stroke)) {
             val hold = Path().apply { moveTo(s.x.toFloat(), s.endY.toFloat()); lineTo(s.x.toFloat(), s.endY + 1f) }
             if (dispatchAndWait(stroke.continueStroke(hold, 0, ScanPlan.HOLD_MS, false))) return true
         }
-        return list?.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD) ?: false
+        return list?.performAction(fallback) ?: false
     }
 
     private fun dispatchAndWait(stroke: GestureDescription.StrokeDescription): Boolean {

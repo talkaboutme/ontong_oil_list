@@ -11,8 +11,8 @@ android {
         applicationId = "kr.talkaboutme.ontongscan"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
     }
 
     // 개인용 앱: 업데이트 설치가 되도록 고정 서명 키를 저장소에 둔다 (설계 5.2).
