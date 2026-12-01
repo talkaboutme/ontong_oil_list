@@ -31,7 +31,14 @@ jobs:
         run: |
           chmod +x gradlew
           set -o pipefail
-          if ! ./gradlew --console=plain testDebugUnitTest assembleRelease 2>&1 | tee build.log; then
+          ok=0
+          for attempt in 1 2 3; do
+            if ./gradlew --console=plain testDebugUnitTest assembleRelease 2>&1 | tee build.log; then ok=1; break; fi
+            # Maven 저장소가 잠시 막힐 때(429)만 잠깐 쉬고 다시 시도
+            grep -q "status code 429" build.log || break
+            echo "429 — 60초 후 다시 시도 ($attempt)"; sleep 60
+          done
+          if [ "$ok" != 1 ]; then
             msg="$(grep -E '^e: |error:|FAILED|What went wrong|Exception|expected' -A2 build.log | head -n 60; echo '----'; tail -n 30 build.log)"
             msg="${msg//'%'/'%25'}"; msg="${msg//$'\r'/'%0D'}"; msg="${msg//$'\n'/'%0A'}"
             echo "::error title=gradle::${msg}"

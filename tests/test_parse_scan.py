@@ -84,3 +84,42 @@ def test_build_partners_schema():
     assert out["source"] == "data/raw/scan-20261201-163000.json"
     assert out["scanned_at"] == "2026-12-01T16:32:10+09:00"
     assert set(out["stations"][0]) == {"name", "phone", "address", "cashback"}
+
+
+# ---- 실제 온통대전 화면에서 수집한 3쪽 (2026-12-01). 캐시백 표시는 그림이라 글자가 없고 색(rgb)으로만 구분된다.
+REAL = ROOT / "tests" / "fixtures" / "scan_real_3pages.json"
+
+
+def load_real():
+    return json.loads(REAL.read_text(encoding="utf-8"))
+
+
+def test_real_scan_ten_stations_in_order():
+    names = [s["name"] for s in parse_scan.parse_scan(load_real())]
+    assert names == [
+        "(유)용명에너지 신대전셀프주유소", "(자)유한가스", "(주) 뉴월드에너지", "(주) 대성바이오",
+        "(주) 차세대주유소", "(주)가수원주유소", "(주)갑천에너지갑천주유소", "(주)구암상사주유소",
+        "(주)김여사네 대전지점", "(주)남강 중앙로셀프주유소",
+    ]
+
+
+def test_real_scan_cashback_from_badge_color():
+    st = parse_scan.parse_scan(load_real())
+    assert by_name(st, "(유)용명에너지 신대전셀프주유소")["cashback"] is False
+    assert by_name(st, "(자)유한가스")["cashback"] is True
+    assert by_name(st, "(주) 뉴월드에너지")["cashback"] is False
+    assert by_name(st, "(주) 대성바이오")["cashback"] is True
+    assert by_name(st, "(주) 차세대주유소")["cashback"] is True
+    assert by_name(st, "(주)갑천에너지갑천주유소")["cashback"] is None  # 색 정보 없음 → 확인 필요
+
+
+def test_real_address_trailing_space_stripped():
+    st = parse_scan.parse_scan(load_real())
+    assert by_name(st, "(유)용명에너지 신대전셀프주유소")["address"] == "대전 서구 도산로213"
+
+
+def test_classify_badge_color():
+    assert parse_scan.classify_badge_color("#5b9da3") is True    # 청록 = 캐시백 제공
+    assert parse_scan.classify_badge_color("#939393") is False   # 회색 = 미제공
+    assert parse_scan.classify_badge_color("#b08080") is None    # 다른 색 = 확인 필요
+    assert parse_scan.classify_badge_color(None) is None

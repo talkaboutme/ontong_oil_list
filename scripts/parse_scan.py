@@ -17,6 +17,34 @@ NO_CASHBACK = re.compile(r"캐시백\s*미제공")
 CASHBACK = re.compile(r"캐시백\s*제공")
 
 
+def classify_badge_color(rgb):
+    """캐시백 표시 그림의 대표 색 → 청록이면 제공(True), 회색이면 미제공(False), 그 밖은 확인 필요(None)."""
+    if not rgb or not re.fullmatch(r"#[0-9a-fA-F]{6}", rgb):
+        return None
+    r, g, b = (int(rgb[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    mx, mn = max(r, g, b), min(r, g, b)
+    sat = (mx - mn) / mx if mx else 0.0
+    if sat <= 0.12:
+        return False
+    if sat < 0.25:
+        return None
+    d = mx - mn
+    if mx == r:
+        hue = 60 * (((g - b) / d) % 6)
+    elif mx == g:
+        hue = 60 * (((b - r) / d) + 2)
+    else:
+        hue = 60 * (((r - g) / d) + 4)
+    return True if 150 <= hue <= 210 else None
+
+
+def _is_badge_image(node, anchor):
+    """상호 왼쪽에 있는 그림(온통대전 앱의 ivCard)."""
+    vid = node.get("vid") or ""
+    cls = node.get("cls") or ""
+    return (vid.endswith("/ivCard") or cls.endswith("ImageView")) and node["b"][2] <= anchor["b"][0]
+
+
 def _labels(node):
     return [s for s in (node.get("text"), node.get("desc")) if s]
 
@@ -44,9 +72,12 @@ def extract_items(page):
         start = region_start(anchor)
         end = region_start(anchors[idx + 1]) if idx + 1 < len(anchors) else page_bottom + 1
         phone = address = cashback = None
+        color_cashback = None
         for node in nodes:
             if node is anchor or not (start <= _center_y(node) < end):
                 continue
+            if node.get("rgb") and _is_badge_image(node, anchor):
+                color_cashback = classify_badge_color(node["rgb"])
             for label in _labels(node):
                 flat = re.sub(r"\s+", " ", label).strip()
                 if NO_CASHBACK.search(flat):
@@ -57,6 +88,8 @@ def extract_items(page):
                     phone = None if PLACEHOLDER_PHONE.fullmatch(flat) else flat
                 elif address is None and ADDRESS.match(flat):
                     address = flat
+        if cashback is None:
+            cashback = color_cashback
         items.append({
             "name": ANCHOR.sub("", anchor["text"]).strip(),
             "phone": phone,
