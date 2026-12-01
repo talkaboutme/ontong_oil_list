@@ -43,6 +43,7 @@
 3. 항목 아래 태그 칩 "캐시백"(단독) → 제공 표시로 읽지 않는다. "캐시백 제공"/"캐시백 미제공"(줄바꿈 포함)만 인정.
 4. 자리표시 전화 `042-0000-0000` → `phone: null`.
 5. 수집 중 사용자가 온통대전을 벗어나거나 팝업이 뜸 → `end_reason: left_app`으로 멈추고, 주유소 항목이 없는 쪽은 파서가 무시한다.
+6. 목록 추가분이 늦게 로딩됨(네트워크 느림) → 화면이 잠깐 안 바뀌어도 끝으로 판단하지 않는다. 대기를 늘려 세 번 연속 같을 때만 종료.
 
 ---
 
@@ -83,13 +84,13 @@ def test_build_partners_schema():       # schema 1, count 6, source 문자열 �
   - `data class ScanPage(index: Int, nodes: List<SnapNode>)`
   - `data class Scan(appVersion: String, sourcePackage: String, startedAt: String, finishedAt: String, endReason: String, screenW: Int, screenH: Int, pages: List<ScanPage>)`
   - `object ScanJson { fun encode(scan: Scan): String }` — 손으로 쓴 JSON(따옴표·역슬래시·줄바꿈·제어문자 이스케이프, null 그대로), 계약의 키 이름 그대로.
-  - `class ScanEndDetector(repeatLimit: Int = 2) { fun fingerprint(page: ScanPage): String; fun isEnd(page: ScanPage): Boolean }` — 텍스트·desc 목록의 결합 문자열을 지문으로, 연속 `repeatLimit`번 같으면 true.
+  - `class ScanEndDetector(repeatLimit: Int = 3) { fun fingerprint(page: ScanPage): String; fun isEnd(page: ScanPage): Boolean; fun sameAsLast(page: ScanPage): Boolean }` — 텍스트·desc 목록의 결합 문자열을 지문으로, 같은 지문이 연속 `repeatLimit`번이면 `isEnd` true. `sameAsLast`는 대기 시간을 늘릴지 판단용.
   - `object GitHubUploader { fun buildRequest(repo: String, path: String, token: String, body: ByteArray, message: String): UploadRequest; fun send(req: UploadRequest): UploadResult }` — `UploadRequest(url, method="PUT", headers, json)`; url `https://api.github.com/repos/{repo}/contents/{path}`, 헤더 `Authorization: Bearer {token}`, `Accept: application/vnd.github+json`, `X-GitHub-Api-Version: 2022-11-28`; json `{"message":…,"content":<base64 NO_WRAP>,"branch":"main"}`. `UploadResult(ok: Boolean, code: Int, error: String?)`.
 
 - [ ] **Step 1: 실패하는 테스트 작성**
 ```kotlin
 // ScanJsonTest: encode 결과에 "\"schema\":1", "\"end_reason\":\"no_change\"", "\"text\":null", "\"b\":[0,0,1080,2400]" 포함; text "가\"나\\다\n" → "가\\\"나\\\\다\\n"
-// ScanEndDetectorTest: 같은 페이지 2번 → 두 번째 isEnd true; 다른 페이지 사이에 끼면 false로 리셋
+// ScanEndDetectorTest: 같은 페이지 3번 → 2번째 isEnd false·sameAsLast true, 3번째 isEnd true; 다른 페이지가 끼면 카운트 리셋
 // GitHubUploaderTest: url ".../repos/talkaboutme/ontong_oil_list/contents/data/raw/scan-20261201-163000.json", method "PUT", Authorization "Bearer t", json의 content == Base64("abc") == "YWJj", branch "main"
 ```
 - [ ] **Step 2: 빌드 워크플로 작성** — `build-apk.yml`: push(paths `app/**`, `*.gradle.kts`, `gradle/**`, 이 파일) + `workflow_dispatch`; `permissions: contents: write`; temurin 17; `gradle/actions/setup-gradle@v4`; `./gradlew --console=plain testDebugUnitTest assembleRelease 2>&1 | tee build.log`; 실패 시 `tail -n 60 build.log`를 `%0A`로 이어 `::error title=gradle::…` 출력 후 exit 1; 성공 시 APK를 `ontong-scan.apk`로 복사, `gh release delete latest -y --cleanup-tag || true`, `gh release create latest ontong-scan.apk --title "수집 앱 (최신)" --notes "<커밋 SHA>"` (`GH_TOKEN: ${{ github.token }}`).
@@ -110,7 +111,7 @@ def test_build_partners_schema():       # schema 1, count 6, source 문자열 �
 
 - [ ] **Step 1: 서비스 설정** — `scanner_service.xml`: 이벤트 `typeWindowStateChanged|typeWindowContentChanged`, `canRetrieveWindowContent=true`, `canPerformGestures=true`, 설명 문자열 "온통대전 가맹점 목록 화면에서만 주유소 목록을 읽습니다."
 - [ ] **Step 2: 수집 버튼** — `TYPE_ACCESSIBILITY_OVERLAY` 둥근 버튼(오른쪽 가장자리 세로 중앙), 전경 패키지가 `target_package`일 때만 표시. 누르면 수집 시작, 수집 중에는 "중지 n쪽" 표시·누르면 `cancelled`.
-- [ ] **Step 3: 수집 루프** — 반복: `capture(rootInActiveWindow)` → 페이지 추가 → `isEnd`면 `no_change` 종료 → 가장 큰 `isScrollable` 노드에 `ACTION_SCROLL_FORWARD`, 실패하면 화면 가로 중앙에서 75%→35% 높이로 400ms 스와이프(`dispatchGesture`), 둘 다 실패하면 `scroll_failed` → 800ms 대기. 전경 패키지가 바뀌면 `left_app`, 150쪽이면 `max_pages`. 종료 시 `ScanJson.encode` → `saveScan` → 백그라운드 스레드에서 업로드, 결과를 토스트와 `last_result`에 기록.
+- [ ] **Step 3: 수집 루프** — 반복: `capture(rootInActiveWindow)` → 페이지 추가 → `isEnd`면 `no_change` 종료 → 스크롤 → 대기. 스크롤은 **천천히 끄는 제스처**가 기본: 가장 큰 `isScrollable` 노드 영역(없으면 화면)의 가로 중앙에서, 영역 높이의 55%만큼 아래→위로 900ms 동안 드래그(`dispatchGesture`, 관성 튕김 없이). 한 번에 화면보다 적게 움직여 앞뒤 쪽이 겹치게 하려는 것(경계에서 잘린 항목이 다음 쪽에서 온전히 보임). 제스처가 거부되면 `ACTION_SCROLL_FORWARD`로 대체, 둘 다 실패하면 `scroll_failed`. 대기: 기본 1000ms; 지문이 직전과 같으면 로딩 중일 수 있으므로 2000ms, 4000ms로 늘려 다시 확인한 뒤에야 `no_change`(= `ScanEndDetector(repeatLimit = 3)`). 전경 패키지가 바뀌면 `left_app`, 300쪽이면 `max_pages`. 종료 시 `ScanJson.encode` → `saveScan` → 백그라운드 스레드에서 업로드, 결과를 토스트와 `last_result`에 기록.
 - [ ] **Step 4: 설정 화면** — 코드로 만든 단순 화면: 토큰 입력(가림), 저장소 입력(기본값), 감지된 온통대전 패키지 표시, "접근성 설정 열기", "업로드 다시 시도"(pendingUpload), 마지막 결과 표시.
 - [ ] **Step 5: CI 확인** — 푸시 → 빌드 성공, 새 APK Release.
 - [ ] **Step 6: 기기 검증 (사용자)** — APK 설치 → 접근성 켜기 → 토큰 입력 → 온통대전 주유소 목록에서 수집 → `data/raw/`에 파일 생성, 파싱 워크플로가 `data/partners.json` 생성. Claude가 원본을 보고 파서를 실제 구조에 맞게 보정(Task 1 fixture를 실제 데이터 일부로 교체해 테스트 유지).
