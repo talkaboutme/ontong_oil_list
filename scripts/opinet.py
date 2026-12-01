@@ -120,16 +120,20 @@ def make_fetch(key, retries=3, pause=1.0):
 def collect(fetch, details, grid=None, log=print):
     """격자마다 제품별 반경 검색 → 주유소별 좌표·가격. 처음 보는 주유소만 상세조회."""
     stations = {}
-    failed = 0
+    failed = []
+    counts = []
     for x, y in (grid if grid is not None else daejeon_grid()):
         for prodcd, key in PRODUCTS.items():
             try:
                 resp = fetch("aroundAll.do", {"x": x, "y": y, "radius": RADIUS, "sort": 2, "prodcd": prodcd})
             except OSError as e:
-                failed += 1
+                lng, lat = to_wgs84(x, y)
+                failed.append(f"{lat:.3f},{lng:.3f} {prodcd}")
                 log(f"격자 ({x:.0f},{y:.0f}) {prodcd} 건너뜀: {e}")
                 continue
-            for row in parse_around(resp, prodcd):
+            rows = parse_around(resp, prodcd)
+            counts.append(len(rows))
+            for row in rows:
                 st = stations.setdefault(row["uni_id"], {
                     "uni_id": row["uni_id"], "name": row["name"], "brand": row["brand"],
                     "x": row["x"], "y": row["y"], "prices": {v: None for v in PRODUCTS.values()},
@@ -148,5 +152,6 @@ def collect(fetch, details, grid=None, log=print):
         if d:
             d.pop("prices", None)  # 가격은 매번 반경 검색 값을 쓴다
             details[uni_id] = d
-    log(f"오피넷: 주유소 {len(stations)}곳, 실패한 격자 호출 {failed}건, 상세 캐시 {len(details)}곳")
+    log(f"오피넷: 주유소 {len(stations)}곳, 성공 호출 {len(counts)}건(호출당 최다 {max(counts, default=0)}곳), "
+        f"실패 {len(failed)}건 {failed[:12]}, 상세 캐시 {len(details)}곳")
     return stations, details

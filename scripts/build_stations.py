@@ -193,7 +193,10 @@ def main():
     cache = _load("data/geocode_cache.json", {})
     last = _load("data/last_prices.json", {})
 
-    stations, details = opinet.collect(opinet.make_fetch(key), details)
+    def log(msg):
+        print(("::notice title=opinet::" if msg.startswith("오피넷:") else "") + msg)
+
+    stations, details = opinet.collect(opinet.make_fetch(key), details, log=log)
     stations = merge_last(stations, last)
     now = datetime.now(KST).replace(microsecond=0).isoformat()
     out = build(partners["stations"], stations, details, kakao_geocoder(os.environ.get("KAKAO_REST_KEY"), cache),
