@@ -1,0 +1,1766 @@
+{
+  "schema": 1,
+  "scanned_at": "2026-12-01T17:57:02+09:00",
+  "source": "data/raw/scan-20261201-173817.json",
+  "count": 293,
+  "stations": [
+    {
+      "name": "(유)용명에너지 신대전셀프주유소",
+      "phone": null,
+      "address": "대전 서구 도산로213",
+      "cashback": false
+    },
+    {
+      "name": "(자)유한가스",
+      "phone": "042-222-2700",
+      "address": "대전 중구 중촌동198-1번지 198-2",
+      "cashback": true
+    },
+    {
+      "name": "(주) 뉴월드에너지",
+      "phone": "042-523-5199",
+      "address": "대전 서구 배재로205",
+      "cashback": false
+    },
+    {
+      "name": "(주) 대성바이오",
+      "phone": "042-1577-0000",
+      "address": "대전 대덕구 한밭대로1180",
+      "cashback": true
+    },
+    {
+      "name": "(주) 차세대주유소",
+      "phone": "042-626-5051",
+      "address": "대전 대덕구 아리랑로73",
+      "cashback": true
+    },
+    {
+      "name": "(주)가수원주유소",
+      "phone": "042-543-5189",
+      "address": "대전 서구 계백로1176",
+      "cashback": true
+    },
+    {
+      "name": "(주)갑천에너지갑천주유소",
+      "phone": "042-635-4062",
+      "address": "대전 대덕구 아리랑로55번길189",
+      "cashback": false
+    },
+    {
+      "name": "(주)구암상사주유소",
+      "phone": "042-825-6162",
+      "address": "대전 유성구 유성대로654번길32",
+      "cashback": true
+    },
+    {
+      "name": "(주)김여사네 대전지점",
+      "phone": "042-254-5189",
+      "address": "대전 중구 대종로558",
+      "cashback": false
+    },
+    {
+      "name": "(주)남강 중앙로셀프주유소",
+      "phone": "042-256-0238",
+      "address": "대전 중구 중앙로64",
+      "cashback": false
+    },
+    {
+      "name": "(주)남강OK주유소",
+      "phone": "042-633-8757",
+      "address": "대전 대덕구 대전로1312",
+      "cashback": false
+    },
+    {
+      "name": "(주)대동현대셀프",
+      "phone": "042-283-5189",
+      "address": "대전 동구 계족로126",
+      "cashback": true
+    },
+    {
+      "name": "(주)대림주유소",
+      "phone": "042-586-5102",
+      "address": "대전 서구 계백로1290",
+      "cashback": false
+    },
+    {
+      "name": "(주)대전개인택시 동대전충전소",
+      "phone": "042-626-6460",
+      "address": "대전 대덕구 대전로1108",
+      "cashback": false
+    },
+    {
+      "name": "(주)대전개인택시충전소",
+      "phone": "042-586-6460",
+      "address": "대전 중구 대둔산로130",
+      "cashback": false
+    },
+    {
+      "name": "(주)대전개인택시충전소월평점",
+      "phone": "042-537-6460",
+      "address": "대전 서구 월드컵대로484번길82-59",
+      "cashback": false
+    },
+    {
+      "name": "(주)더유에너지",
+      "phone": null,
+      "address": "대전 동구 대전로264",
+      "cashback": true
+    },
+    {
+      "name": "(주)더유에너지 동원주유소",
+      "phone": "042-282-5155",
+      "address": "대전 동구 옥천로355-3",
+      "cashback": true
+    },
+    {
+      "name": "(주)동건에너지",
+      "phone": "042-525-6643",
+      "address": "대전 서구 계룡로202",
+      "cashback": true
+    },
+    {
+      "name": "(주)동서로",
+      "phone": "042-628-5185",
+      "address": "대전 대덕구 동서대로1787",
+      "cashback": true
+    },
+    {
+      "name": "(주)메이저플러스",
+      "phone": "042-628-5185",
+      "address": "대전 대덕구 동서대로1787",
+      "cashback": false
+    },
+    {
+      "name": "(주)방동주유소",
+      "phone": "042-825-5007",
+      "address": "대전 유성구 계백로139",
+      "cashback": true
+    },
+    {
+      "name": "(주)상익유성주유소",
+      "phone": "042-825-2452",
+      "address": "대전 유성구 현충원로342",
+      "cashback": false
+    },
+    {
+      "name": "(주)서대전 IC self 주유소",
+      "phone": "042-544-8811",
+      "address": "대전 유성구 계백로476",
+      "cashback": false
+    },
+    {
+      "name": "(주)석교주유소",
+      "phone": "042-273-7755",
+      "address": "대전 중구 대종로207",
+      "cashback": false
+    },
+    {
+      "name": "(주)선인에너지쌍용주유소",
+      "phone": "042-628-0088",
+      "address": "대전 대덕구 신탄진로83",
+      "cashback": false
+    },
+    {
+      "name": "(주)선일장대주유소",
+      "phone": "042-825-6696",
+      "address": "대전 유성구 유성대로768",
+      "cashback": false
+    },
+    {
+      "name": "(주)신영에너지",
+      "phone": "042-623-5289",
+      "address": "대전 동구 동대전로253",
+      "cashback": true
+    },
+    {
+      "name": "(주)에너비즈 명품주유소",
+      "phone": "042-521-0051",
+      "address": "대전 서구 배재로218",
+      "cashback": false
+    },
+    {
+      "name": "(주)에너비즈둔산주유소",
+      "phone": "042-487-7090",
+      "address": "대전 서구 유등로667",
+      "cashback": false
+    },
+    {
+      "name": "(주)에너비즈삼성주유소",
+      "phone": "042-537-5189",
+      "address": "대전 중구 계룡로778",
+      "cashback": false
+    },
+    {
+      "name": "(주)에스에이치에너지세종주",
+      "phone": "042-934-5189",
+      "address": "대전 대덕구 대덕대로1494",
+      "cashback": false
+    },
+    {
+      "name": "(주)에스에이치에너지와동셀프주유소",
+      "phone": "042-710-0609",
+      "address": "대전 대덕구 신탄진로386",
+      "cashback": true
+    },
+    {
+      "name": "(주)에스엘 성림주유소",
+      "phone": "042-638-9219",
+      "address": "대전 유성구 유성대로752번길2",
+      "cashback": false
+    },
+    {
+      "name": "(주)에스엠넷 대전이데아주유소",
+      "phone": "042-633-7186",
+      "address": "대전 대덕구 한밭대로1145",
+      "cashback": false
+    },
+    {
+      "name": "(주)용운주유소",
+      "phone": "042-286-3673",
+      "address": "대전 동구 백룡로77",
+      "cashback": false
+    },
+    {
+      "name": "(주)유성하나로주유소",
+      "phone": "042-825-5149",
+      "address": "대전 유성구 한밭대로295",
+      "cashback": false
+    },
+    {
+      "name": "(주)이선",
+      "phone": "042-583-5151",
+      "address": "대전 중구 대둔산로359",
+      "cashback": false
+    },
+    {
+      "name": "(주)이선 광장셀프주유소",
+      "phone": "042-623-2368",
+      "address": "대전 동구 계족로305",
+      "cashback": false
+    },
+    {
+      "name": "(주)이화에너지(남세종IC충전소)",
+      "phone": "042-713-9393",
+      "address": "대전 유성구 북유성대로444",
+      "cashback": true
+    },
+    {
+      "name": "(주)제이에이치대성신연금지점",
+      "phone": null,
+      "address": "대전 유성구 북유성대로155",
+      "cashback": false
+    },
+    {
+      "name": "(주)제트에너지서대전주유소",
+      "phone": "042-825-5123",
+      "address": "대전 유성구 계백로212",
+      "cashback": false
+    },
+    {
+      "name": "(주)중앙그린에너지2호점",
+      "phone": "042-931-0771",
+      "address": "대전 대덕구 신탄진로485",
+      "cashback": false
+    },
+    {
+      "name": "(주)태석",
+      "phone": "042-673-1230",
+      "address": "대전 대덕구 한밭대로1180",
+      "cashback": true
+    },
+    {
+      "name": "(주)퍼스트오일(현대)",
+      "phone": "042-823-2146",
+      "address": "대전 유성구 현충원로213",
+      "cashback": false
+    },
+    {
+      "name": "(주)퍼스트오일현충원주유소",
+      "phone": null,
+      "address": "대전 유성구 현충원로213",
+      "cashback": false
+    },
+    {
+      "name": "(주)하나주유소",
+      "phone": "042-867-5151",
+      "address": "대전 유성구 유성대로1127",
+      "cashback": false
+    },
+    {
+      "name": "(주)하늘셀프주유소",
+      "phone": "042-283-5151",
+      "address": "대전 동구 대전로541",
+      "cashback": false
+    },
+    {
+      "name": "(주)학하 목상셀프주유소",
+      "phone": "070-7722-5153",
+      "address": "대전 대덕구 대덕대로1500",
+      "cashback": false
+    },
+    {
+      "name": "(주)학하 학하셀프주유소",
+      "phone": "070-4187-4546",
+      "address": "대전 유성구 학하로189",
+      "cashback": false
+    },
+    {
+      "name": "(주)학하삼성셀프주유소",
+      "phone": "042-637-5566",
+      "address": "대전 동구 대전로908",
+      "cashback": false
+    },
+    {
+      "name": "(주)한양페트로",
+      "phone": "042-632-5289",
+      "address": "대전 동구 동대전로253",
+      "cashback": true
+    },
+    {
+      "name": "(주)행복가득셀프",
+      "phone": "042-862-5148",
+      "address": "대전 유성구 대덕대로887",
+      "cashback": false
+    },
+    {
+      "name": "(주)혜천셀프주유소",
+      "phone": "042-587-5189",
+      "address": "대전 서구 혜천로28",
+      "cashback": false
+    },
+    {
+      "name": "(주)황제주유소",
+      "phone": "042-861-5558",
+      "address": "대전 유성구 대덕대로934",
+      "cashback": false
+    },
+    {
+      "name": "(주)황제충전소",
+      "phone": "042-862-6464",
+      "address": "대전 유성구 대덕대로1021",
+      "cashback": true
+    },
+    {
+      "name": "(주)회덕아이씨주유소충전소",
+      "phone": "042-672-5151",
+      "address": "대전 대덕구 갑천도시고속도로1084",
+      "cashback": true
+    },
+    {
+      "name": "(주)회덕아이씨충전소",
+      "phone": "042-672-5151",
+      "address": "대전 대덕구 갑천도시고속도로1084",
+      "cashback": true
+    },
+    {
+      "name": "KH에너지(주)직영 둔산주유소",
+      "phone": "042-484-5531",
+      "address": "대전 서구 둔산로139",
+      "cashback": false
+    },
+    {
+      "name": "KH에너지(주)직영 하이웨이주유소",
+      "phone": "042-822-5100",
+      "address": "대전 유성구 현충원로531",
+      "cashback": false
+    },
+    {
+      "name": "SK네트웍스(주)",
+      "phone": "042-5233-4240",
+      "address": "대전 서구 계룡로202",
+      "cashback": false
+    },
+    {
+      "name": "SK네트웍스(주) 진잠주유소",
+      "phone": "042-545-5151",
+      "address": "대전 유성구 계백로899",
+      "cashback": false
+    },
+    {
+      "name": "SK네트웍스(주)SK스마트주",
+      "phone": "042-862-2631",
+      "address": "대전 유성구 엑스포로222",
+      "cashback": false
+    },
+    {
+      "name": "SK네트웍스(주)SK온천",
+      "phone": "042-823-2814",
+      "address": "대전 유성구 구암동505-1",
+      "cashback": false
+    },
+    {
+      "name": "SK네트웍스(주)노은",
+      "phone": "042-477-5182",
+      "address": "대전 유성구 노은동로79",
+      "cashback": false
+    },
+    {
+      "name": "SK네트웍스(주)대원셀프주유",
+      "phone": "042-625-1690",
+      "address": "대전 대덕구 동서대로1772",
+      "cashback": false
+    },
+    {
+      "name": "SK네트웍스(주)대전4공단",
+      "phone": "042-935-6051",
+      "address": "대전 대덕구 대덕대로1412",
+      "cashback": false
+    },
+    {
+      "name": "SK네트웍스(주)대전OKSK",
+      "phone": "042-633-8757",
+      "address": "대전 대덕구 대전로1312",
+      "cashback": false
+    },
+    {
+      "name": "SK네트웍스(주)대전청사",
+      "phone": "042-486-6222",
+      "address": "대전 서구 대덕대로188",
+      "cashback": false
+    },
+    {
+      "name": "SK네트웍스(주)대전흥국",
+      "phone": "042-252-7841",
+      "address": "대전 중구 중앙로64",
+      "cashback": false
+    },
+    {
+      "name": "SK네트웍스(주)동남주유소",
+      "phone": "042-931-0050",
+      "address": "대전 대덕구 신탄진로470",
+      "cashback": false
+    },
+    {
+      "name": "SK네트웍스(주)동원주유소",
+      "phone": "042-282-5155",
+      "address": "대전 동구 삼정동95",
+      "cashback": false
+    },
+    {
+      "name": "SK네트웍스(주)럭키",
+      "phone": "042-623-9800",
+      "address": "대전 대덕구 한밭대로1007",
+      "cashback": false
+    },
+    {
+      "name": "SK네트웍스(주)만년교주유소",
+      "phone": "042-523-3424",
+      "address": "대전 서구 계룡로202",
+      "cashback": false
+    },
+    {
+      "name": "SK네트웍스(주)산내행복주유소",
+      "phone": "042-286-9505",
+      "address": "대전 동구 대전로292",
+      "cashback": false
+    },
+    {
+      "name": "SK네트웍스(주)세종주유소",
+      "phone": "042-826-8109",
+      "address": "대전 유성구 북유성대로288",
+      "cashback": false
+    },
+    {
+      "name": "SK네트웍스(주)셀프스토리",
+      "phone": "042-632-6688",
+      "address": "대전 동구 홍도로8-16",
+      "cashback": false
+    },
+    {
+      "name": "SK네트웍스(주)엑스포주유소",
+      "phone": "042-863-6692",
+      "address": "대전 유성구 대덕대로542",
+      "cashback": false
+    },
+    {
+      "name": "SK네트웍스(주)중촌",
+      "phone": "042-253-8820",
+      "address": "대전 중구 동서대로1434",
+      "cashback": false
+    },
+    {
+      "name": "SK네트웍스(주)첨단주유소",
+      "phone": "042-861-6708",
+      "address": "대전 유성구 가정로27",
+      "cashback": false
+    },
+    {
+      "name": "SK에너지(주) 엑스포주유소",
+      "phone": "042-863-6692",
+      "address": "대전 유성구 대덕대로542",
+      "cashback": false
+    },
+    {
+      "name": "SK에너지(주) 예성주유소",
+      "phone": "042-822-6556",
+      "address": "대전 유성구 도안동로488",
+      "cashback": false
+    },
+    {
+      "name": "SK에너지(주)SK대전선경",
+      "phone": "042-862-2631",
+      "address": "대전 유성구 전민동571번지",
+      "cashback": false
+    },
+    {
+      "name": "SK에너지(주)SK둔산",
+      "phone": "042-484-5531",
+      "address": "대전 서구 둔산로139",
+      "cashback": false
+    },
+    {
+      "name": "SK에너지(주)유공셀프주유소",
+      "phone": "042-825-1658",
+      "address": "대전 유성구 유성대로614",
+      "cashback": false
+    },
+    {
+      "name": "SK자운셀프주유소",
+      "phone": null,
+      "address": "대전 유성구 자운로157번길122",
+      "cashback": false
+    },
+    {
+      "name": "SK청정주유소",
+      "phone": "042-536-5151",
+      "address": "대전 중구 계룡로756",
+      "cashback": true
+    },
+    {
+      "name": "㈜농협유통 하나로주유소",
+      "phone": "042-580-5026",
+      "address": "대전 중구 대둔산로199번길43",
+      "cashback": false
+    },
+    {
+      "name": "가양셀프주유소",
+      "phone": "042-6323-8356",
+      "address": "대전 동구 우암로365",
+      "cashback": true
+    },
+    {
+      "name": "가양주유소",
+      "phone": "042-632-3838",
+      "address": "대전 동구 우암로365",
+      "cashback": true
+    },
+    {
+      "name": "갈마주유소",
+      "phone": "042-526-0890",
+      "address": "대전 서구 신갈마로130",
+      "cashback": false
+    },
+    {
+      "name": "갑천(상)LPG충전소",
+      "phone": "042-628-5145",
+      "address": "대전 대덕구 신대동426",
+      "cashback": false
+    },
+    {
+      "name": "개나리주유소",
+      "phone": "042-631-4466",
+      "address": "대전 대덕구 오정로53",
+      "cashback": true
+    },
+    {
+      "name": "거북이주유소",
+      "phone": "042-584-8251",
+      "address": "대전 중구 문화로35",
+      "cashback": true
+    },
+    {
+      "name": "계룡주유소",
+      "phone": "042-822-5111",
+      "address": "대전 유성구 현충원로177",
+      "cashback": true
+    },
+    {
+      "name": "고속가스충전소",
+      "phone": "042-634-0002",
+      "address": "대전 동구 동서대로1660",
+      "cashback": false
+    },
+    {
+      "name": "고향주유소",
+      "phone": "042-273-1997",
+      "address": "대전 동구 산내로562",
+      "cashback": true
+    },
+    {
+      "name": "공단LPG충전소",
+      "phone": "042-935-1365",
+      "address": "대전 대덕구 대덕대로1408",
+      "cashback": false
+    },
+    {
+      "name": "공단주유소",
+      "phone": "042-628-3645",
+      "address": "대전 대덕구 대전로1285",
+      "cashback": false
+    },
+    {
+      "name": "관저주유소",
+      "phone": "042-541-4202",
+      "address": "대전 유성구 계백로975",
+      "cashback": false
+    },
+    {
+      "name": "괴정주유소",
+      "phone": "042-533-7142",
+      "address": "대전 서구 괴정로113",
+      "cashback": true
+    },
+    {
+      "name": "구도일주유소 스마일",
+      "phone": "042-933-0907",
+      "address": "대전 대덕구 신탄진로622",
+      "cashback": false
+    },
+    {
+      "name": "구도일태전주유소",
+      "phone": "042-863-5104",
+      "address": "대전 유성구 엑스포로259",
+      "cashback": false
+    },
+    {
+      "name": "구봉산셀프주유소-세차장",
+      "phone": "042-256-8333",
+      "address": "대전 서구 구봉로208",
+      "cashback": true
+    },
+    {
+      "name": "굿모닝주유소",
+      "phone": "042-583-5182",
+      "address": "대전 서구 계백로1376",
+      "cashback": false
+    },
+    {
+      "name": "그린주유소(주)",
+      "phone": "042-534-5301",
+      "address": "대전 서구 동서대로953",
+      "cashback": false
+    },
+    {
+      "name": "극동유화(주)한밭주유소",
+      "phone": "042-471-5189",
+      "address": "대전 서구 문정로3",
+      "cashback": false
+    },
+    {
+      "name": "금강주유소",
+      "phone": null,
+      "address": "대전 대덕구 신탄진로536",
+      "cashback": false
+    },
+    {
+      "name": "금성주유소",
+      "phone": "042-525-1883",
+      "address": "대전 중구 동서대로1183",
+      "cashback": true
+    },
+    {
+      "name": "기성농업협동조합(주유소)",
+      "phone": "042-581-4615",
+      "address": "대전 서구 세점길7",
+      "cashback": false
+    },
+    {
+      "name": "남대전IC LPG충전소",
+      "phone": "042-271-0046",
+      "address": "대전 동구 대전로242",
+      "cashback": false
+    },
+    {
+      "name": "남선석유(주)계백셀프주유소",
+      "phone": "042-534-5032",
+      "address": "대전 서구 계백로1327",
+      "cashback": false
+    },
+    {
+      "name": "내트럭(주)남대전사업소",
+      "phone": "070-7006-5673",
+      "address": "대전 동구 대전로1",
+      "cashback": false
+    },
+    {
+      "name": "당산주유소",
+      "phone": "042-622-2133",
+      "address": "대전 대덕구 아리랑로135",
+      "cashback": true
+    },
+    {
+      "name": "대광주유소",
+      "phone": "042-935-6667",
+      "address": "대전 유성구 금남구즉로1355",
+      "cashback": false
+    },
+    {
+      "name": "대덕밸리LPG충전소",
+      "phone": "042-933-8090",
+      "address": "대전 대덕구 신탄진로650",
+      "cashback": false
+    },
+    {
+      "name": "대덕주유소",
+      "phone": "042-931-0050",
+      "address": "대전 대덕구 신탄진로470",
+      "cashback": false
+    },
+    {
+      "name": "대도주유소",
+      "phone": "042-933-2068",
+      "address": "대전 대덕구 신탄진로756번길2",
+      "cashback": true
+    },
+    {
+      "name": "대림석유(주)신탄진주유소",
+      "phone": "042-671-5151",
+      "address": "대전 대덕구 신탄진로681번길22",
+      "cashback": false
+    },
+    {
+      "name": "대명가스충전소",
+      "phone": "042-525-9002",
+      "address": "대전 중구 오류로95",
+      "cashback": false
+    },
+    {
+      "name": "대성셀프주유소",
+      "phone": "042-111-1111",
+      "address": "대전 동구 대전로292",
+      "cashback": true
+    },
+    {
+      "name": "대성주유소",
+      "phone": "042-628-5180",
+      "address": "대전 대덕구 덕암로219",
+      "cashback": false
+    },
+    {
+      "name": "대성주유소",
+      "phone": "042-864-5155",
+      "address": "대전 유성구 아리랑로12",
+      "cashback": false
+    },
+    {
+      "name": "대양가스충전소",
+      "phone": "042-342-0017",
+      "address": "대전 동구 동대전로312",
+      "cashback": false
+    },
+    {
+      "name": "대양석유(주)내동주유소",
+      "phone": "042-533-2838",
+      "address": "대전 서구 동서대로1081",
+      "cashback": true
+    },
+    {
+      "name": "대양석유(주)대덕주유소",
+      "phone": null,
+      "address": "대전 대덕구 동서대로1811",
+      "cashback": true
+    },
+    {
+      "name": "대양석유(주)덕성셀프주유소",
+      "phone": "042-286-5151",
+      "address": "대전 동구 대전로287",
+      "cashback": true
+    },
+    {
+      "name": "대양석유(주)엑스포주유소",
+      "phone": "042-863-6692",
+      "address": "대전 유성구 대덕대로542",
+      "cashback": false
+    },
+    {
+      "name": "대양석유(주)중리주유소",
+      "phone": null,
+      "address": "대전 대덕구 한밭대로1186",
+      "cashback": true
+    },
+    {
+      "name": "대전IC주유소 삼승유화(주) 직영1호점",
+      "phone": "02-0000-1111",
+      "address": "대전 대덕구 동서대로1787",
+      "cashback": true
+    },
+    {
+      "name": "대전LPG충전소",
+      "phone": "042-627-6333",
+      "address": "대전 대덕구 대화로50번길90",
+      "cashback": false
+    },
+    {
+      "name": "대전북부새마을금고주유소",
+      "phone": "042-933-5182",
+      "address": "대전 대덕구 신탄진로792",
+      "cashback": false
+    },
+    {
+      "name": "대전알찬주유소",
+      "phone": "042-623-7350",
+      "address": "대전 동구 우암로316",
+      "cashback": true
+    },
+    {
+      "name": "대화공단LPG충전소",
+      "phone": "042-638-0671",
+      "address": "대전 대덕구 아리랑로63",
+      "cashback": true
+    },
+    {
+      "name": "도마진실주유소",
+      "phone": null,
+      "address": "대전 서구 도산로123",
+      "cashback": false
+    },
+    {
+      "name": "도서관셀프주유소",
+      "phone": "042-581-2148",
+      "address": "대전 중구 보문산로353",
+      "cashback": true
+    },
+    {
+      "name": "동광장셀프주유소",
+      "phone": null,
+      "address": "대전 동구 중앙로280",
+      "cashback": true
+    },
+    {
+      "name": "동물원주유소",
+      "phone": "042-587-5151",
+      "address": "대전 중구 대둔산로270",
+      "cashback": false
+    },
+    {
+      "name": "동성주유소",
+      "phone": "041-572-8730",
+      "address": "대전 중구 문화로97",
+      "cashback": true
+    },
+    {
+      "name": "동아주유소",
+      "phone": "042-622-3333",
+      "address": "대전 동구 동대전로118",
+      "cashback": true
+    },
+    {
+      "name": "동일석유 (주) 대전주유소",
+      "phone": "042-673-8880",
+      "address": "대전 동구 계족로436",
+      "cashback": false
+    },
+    {
+      "name": "동일석유(주)삼영충전소",
+      "phone": "042-252-6873",
+      "address": "대전 중구 대전천서로749-1",
+      "cashback": false
+    },
+    {
+      "name": "동일석유(주)테크노밸리",
+      "phone": "042-936-5189",
+      "address": "대전 유성구 테크노중앙로139",
+      "cashback": true
+    },
+    {
+      "name": "동학사LPG충전소",
+      "phone": "042-822-5172",
+      "address": "대전 유성구 현충원로137",
+      "cashback": true
+    },
+    {
+      "name": "두바이주유소 도안씨티(주)",
+      "phone": "042-242-5250",
+      "address": "대전 중구 보문로117",
+      "cashback": true
+    },
+    {
+      "name": "디에스 주유소",
+      "phone": "042-0000-1111",
+      "address": "대전 서구 배재로210",
+      "cashback": true
+    },
+    {
+      "name": "라자로주유소",
+      "phone": "042-632-5151",
+      "address": "대전 대덕구 대전로1390",
+      "cashback": false
+    },
+    {
+      "name": "리치주유소",
+      "phone": null,
+      "address": "대전 중구 보문로117",
+      "cashback": true
+    },
+    {
+      "name": "맘모스주유소",
+      "phone": null,
+      "address": "대전 대덕구 동서대로1756",
+      "cashback": false
+    },
+    {
+      "name": "매봉주유소",
+      "phone": "042-636-6086",
+      "address": "대전 동구 우암로247",
+      "cashback": true
+    },
+    {
+      "name": "방동LPG충전소",
+      "phone": "042-545-7117",
+      "address": "대전 유성구 계백로473",
+      "cashback": true
+    },
+    {
+      "name": "방동제일주유소",
+      "phone": "042-825-0020",
+      "address": "대전 유성구 계백로324",
+      "cashback": true
+    },
+    {
+      "name": "배재로주유소(주)",
+      "phone": "042-528-8908",
+      "address": "대전 서구 배재로210",
+      "cashback": true
+    },
+    {
+      "name": "배재주유소",
+      "phone": "043-532-5700",
+      "address": "대전 서구 도솔5길5",
+      "cashback": true
+    },
+    {
+      "name": "백산주유소",
+      "phone": "042-534-4678",
+      "address": "대전 서구 동서대로1068",
+      "cashback": true
+    },
+    {
+      "name": "북대전주유소",
+      "phone": "042-864-2207",
+      "address": "대전 유성구 유성대로1495",
+      "cashback": true
+    },
+    {
+      "name": "비전운수(주)산업단지주유소",
+      "phone": "042-935-5111",
+      "address": "대전 대덕구 산업단지로107",
+      "cashback": true
+    },
+    {
+      "name": "빙그레에너지",
+      "phone": "042-823-7373",
+      "address": "대전 유성구 월드컵대로289번길42",
+      "cashback": true
+    },
+    {
+      "name": "산내제일주유소",
+      "phone": "042-282-5189",
+      "address": "대전 동구 대전로269",
+      "cashback": false
+    },
+    {
+      "name": "삼경가스(주)",
+      "phone": "042-583-0089",
+      "address": "대전 중구 문화로8",
+      "cashback": false
+    },
+    {
+      "name": "삼경가스(주) 충전소",
+      "phone": "043-582-0091",
+      "address": "대전 중구 문화로8",
+      "cashback": false
+    },
+    {
+      "name": "삼육주유소",
+      "phone": "042-257-3636",
+      "address": "대전 중구 대전천서로757",
+      "cashback": true
+    },
+    {
+      "name": "삼정주유소",
+      "phone": "042-488-3326",
+      "address": "대전 서구 대덕대로384",
+      "cashback": true
+    },
+    {
+      "name": "상서주유소",
+      "phone": "042-931-8097",
+      "address": "대전 대덕구 신탄진로519",
+      "cashback": true
+    },
+    {
+      "name": "상서충전소",
+      "phone": "042-932-6460",
+      "address": "대전 대덕구 신탄진로484",
+      "cashback": true
+    },
+    {
+      "name": "상서현대셀프",
+      "phone": "042-931-8097",
+      "address": "대전 대덕구 신탄진로519",
+      "cashback": true
+    },
+    {
+      "name": "서남부주유소",
+      "phone": "042-542-5189",
+      "address": "대전 유성구 유성대로40",
+      "cashback": false
+    },
+    {
+      "name": "서대전IC충전소",
+      "phone": "042-545-5820",
+      "address": "대전 유성구 진잠로9",
+      "cashback": false
+    },
+    {
+      "name": "서대전농협주유소",
+      "phone": "042-535-9251",
+      "address": "대전 중구 계백로1555",
+      "cashback": false
+    },
+    {
+      "name": "서정엘피지충전소",
+      "phone": "042-582-8131",
+      "address": "대전 서구 계백로1332",
+      "cashback": false
+    },
+    {
+      "name": "선인에너지(주) 강변주유소",
+      "phone": "042-862-5778",
+      "address": "대전 유성구 엑스포로293",
+      "cashback": false
+    },
+    {
+      "name": "성찬셀프주유소",
+      "phone": "042-536-6217",
+      "address": "대전 대덕구 신탄진로764",
+      "cashback": false
+    },
+    {
+      "name": "세일가스-LPG충전소",
+      "phone": "042-271-2271",
+      "address": "대전 중구 대종로117",
+      "cashback": true
+    },
+    {
+      "name": "소망주유소",
+      "phone": "042-584-0413",
+      "address": "대전 중구 보문산로307",
+      "cashback": false
+    },
+    {
+      "name": "소태산주유소",
+      "phone": "042-636-4438",
+      "address": "대전 대덕구 신탄진로163",
+      "cashback": false
+    },
+    {
+      "name": "송정가스",
+      "phone": "042-586-2220",
+      "address": "대전 유성구 계백로34",
+      "cashback": true
+    },
+    {
+      "name": "순우리주유소",
+      "phone": "042-931-5181",
+      "address": "대전 대덕구 신탄진로533",
+      "cashback": true
+    },
+    {
+      "name": "시온가스충전소",
+      "phone": "042-936-6568",
+      "address": "대전 대덕구 신탄진로737",
+      "cashback": false
+    },
+    {
+      "name": "신가오주유소",
+      "phone": "042-255-5135",
+      "address": "대전 동구 은어송로38",
+      "cashback": true
+    },
+    {
+      "name": "신고개주유소",
+      "phone": "042-285-6700",
+      "address": "대전 동구 새울로38",
+      "cashback": true
+    },
+    {
+      "name": "신성주유소",
+      "phone": "042-861-0896",
+      "address": "대전 유성구 가정북로163",
+      "cashback": false
+    },
+    {
+      "name": "신일주유소",
+      "phone": "042-936-5145",
+      "address": "대전 대덕구 산업단지로112",
+      "cashback": true
+    },
+    {
+      "name": "신탄진(상)휴게소 주유소 재향군인회",
+      "phone": "042-934-2445",
+      "address": "대전 대덕구 산업단지로27",
+      "cashback": false
+    },
+    {
+      "name": "신탄진IC주유소",
+      "phone": "042-932-7888",
+      "address": "대전 대덕구 신탄진로665",
+      "cashback": false
+    },
+    {
+      "name": "신탄진농협 주유소",
+      "phone": "042-932-5736",
+      "address": "대전 대덕구 덕암로164",
+      "cashback": false
+    },
+    {
+      "name": "신탄진충전소",
+      "phone": "042-934-1051",
+      "address": "대전 대덕구 신탄진로520",
+      "cashback": false
+    },
+    {
+      "name": "싱글벙글LPG충전소",
+      "phone": "042-584-2006",
+      "address": "대전 서구 계백로1249번길27",
+      "cashback": true
+    },
+    {
+      "name": "싱글벙글엘피지충전소(주)",
+      "phone": "042-584-2006",
+      "address": "대전 서구 계백로1249번길27",
+      "cashback": true
+    },
+    {
+      "name": "씨앤에스유통(주) 호수공원주유소",
+      "phone": "042-534-5189",
+      "address": "대전 서구 계백로1259",
+      "cashback": false
+    },
+    {
+      "name": "씨앤에스유통(주)구도일주유소 도",
+      "phone": "042-545-2227",
+      "address": "대전 서구 도안동로277",
+      "cashback": false
+    },
+    {
+      "name": "씨앤에스유통(주)회덕아이씨주유소",
+      "phone": "031-269-5101",
+      "address": "대전 대덕구 갑천도시고속도로1084",
+      "cashback": false
+    },
+    {
+      "name": "씨엔씨티에너지 주식회사_CNG차량",
+      "phone": "042-1666-0009",
+      "address": "대전 중구 유등천동로762",
+      "cashback": false
+    },
+    {
+      "name": "씨엔씨티에너지 주식회사_방문납부",
+      "phone": "02-1666-0009",
+      "address": "대전 중구 유등천동로762",
+      "cashback": false
+    },
+    {
+      "name": "씨제이대한통운(주)대전주유",
+      "phone": "042-717-1133",
+      "address": "대전 대덕구 신탄진로1",
+      "cashback": false
+    },
+    {
+      "name": "아원주유소",
+      "phone": "042-625-2928",
+      "address": "대전 동구 계족로326",
+      "cashback": false
+    },
+    {
+      "name": "안영IC주유소",
+      "phone": "042-584-5145",
+      "address": "대전 중구 대둔산로188",
+      "cashback": false
+    },
+    {
+      "name": "안영셀프주유소",
+      "phone": "042-586-5146",
+      "address": "대전 중구 대둔산로241",
+      "cashback": false
+    },
+    {
+      "name": "알파앤에너지(주)대화LPG충전소",
+      "phone": "042-625-0344",
+      "address": "대전 대덕구 대전로1238",
+      "cashback": false
+    },
+    {
+      "name": "에스케이 유성충전소",
+      "phone": "042-825-0405",
+      "address": "대전 유성구 현충원로168",
+      "cashback": false
+    },
+    {
+      "name": "에스케이(SK)대동주유소",
+      "phone": "042-283-5333",
+      "address": "대전 동구 계족로140번길73",
+      "cashback": false
+    },
+    {
+      "name": "에스케이가스 대진충전소",
+      "phone": "042-255-5764",
+      "address": "대전 중구 대전천서로755",
+      "cashback": false
+    },
+    {
+      "name": "에스케이주홍셀프주유소",
+      "phone": "042-621-5185",
+      "address": "대전 대덕구 신탄진로383",
+      "cashback": true
+    },
+    {
+      "name": "에이스주유소",
+      "phone": "042-632-5289",
+      "address": "대전 동구 동대전로253",
+      "cashback": false
+    },
+    {
+      "name": "영풍에너지(주)",
+      "phone": "042-934-5151",
+      "address": "대전 대덕구 신탄진로584",
+      "cashback": false
+    },
+    {
+      "name": "오광인쇄(주)",
+      "phone": "042-226-3374",
+      "address": "대전 중구 동서대로1385",
+      "cashback": true
+    },
+    {
+      "name": "오월드주유소",
+      "phone": null,
+      "address": "대전 중구 대둔산로359",
+      "cashback": false
+    },
+    {
+      "name": "오정동SM셀프주유소",
+      "phone": null,
+      "address": "대전 대덕구 오정로123",
+      "cashback": false
+    },
+    {
+      "name": "옥계주유소",
+      "phone": "042-285-1297",
+      "address": "대전 중구 대종로103",
+      "cashback": true
+    },
+    {
+      "name": "와동주유소",
+      "phone": "042-826-0601",
+      "address": "대전 대덕구 신탄진로386",
+      "cashback": true
+    },
+    {
+      "name": "용은주유소",
+      "phone": "042-936-0068",
+      "address": "대전 대덕구 신탄진로559",
+      "cashback": false
+    },
+    {
+      "name": "용전셀프주유소",
+      "phone": null,
+      "address": "대전 동구 동서대로1627",
+      "cashback": true
+    },
+    {
+      "name": "우리셋셀프주유소",
+      "phone": "042-581-0678",
+      "address": "대전 중구 대둔산로150",
+      "cashback": false
+    },
+    {
+      "name": "우리원 셀프주유소",
+      "phone": null,
+      "address": "대전 대덕구 신탄진로383",
+      "cashback": true
+    },
+    {
+      "name": "우리하나에너지(주)우리셀프주유소",
+      "phone": null,
+      "address": "대전 서구 동서대로1120",
+      "cashback": false
+    },
+    {
+      "name": "우정주유소",
+      "phone": "042-284-0235",
+      "address": "대전 동구 삼정로418",
+      "cashback": true
+    },
+    {
+      "name": "우진에너지(주)오토주유소",
+      "phone": null,
+      "address": "대전 유성구 유성대로403",
+      "cashback": true
+    },
+    {
+      "name": "우진주유소",
+      "phone": "042-823-9606",
+      "address": "대전 유성구 유성대로654번길1",
+      "cashback": true
+    },
+    {
+      "name": "원촌주유소",
+      "phone": "042-633-6330",
+      "address": "대전 대덕구 아리랑로55",
+      "cashback": false
+    },
+    {
+      "name": "위성주유소",
+      "phone": "042-825-5145",
+      "address": "대전 유성구 현충원로489",
+      "cashback": false
+    },
+    {
+      "name": "유성IC (메가허브점)",
+      "phone": "042-825-3351",
+      "address": "대전 유성구 현충원로545",
+      "cashback": false
+    },
+    {
+      "name": "유성IC충전소",
+      "phone": "042-824-7176",
+      "address": "대전 유성구 현충원로509",
+      "cashback": false
+    },
+    {
+      "name": "유성학하충전소",
+      "phone": "042-825-8998",
+      "address": "대전 유성구 진잠옛로135번길76",
+      "cashback": true
+    },
+    {
+      "name": "유원주유소",
+      "phone": "042-672-3613",
+      "address": "대전 동구 계족로513",
+      "cashback": false
+    },
+    {
+      "name": "으뜸회덕주유소",
+      "phone": "042-628-1496",
+      "address": "대전 대덕구 신탄진로222",
+      "cashback": false
+    },
+    {
+      "name": "은빛주유소",
+      "phone": "042-631-5104",
+      "address": "대전 대덕구 아리랑로70",
+      "cashback": false
+    },
+    {
+      "name": "이화주유소",
+      "phone": "042-274-5189",
+      "address": "대전 중구 대종로166",
+      "cashback": true
+    },
+    {
+      "name": "일등주유소",
+      "phone": "042-822-2307",
+      "address": "대전 대덕구 신탄진로636",
+      "cashback": false
+    },
+    {
+      "name": "장터주유소",
+      "phone": "042-632-3351",
+      "address": "대전 대덕구 아리랑로152",
+      "cashback": true
+    },
+    {
+      "name": "재하주유소",
+      "phone": "042-626-6626",
+      "address": "대전 동구 동서대로1664",
+      "cashback": true
+    },
+    {
+      "name": "정림가스충전소",
+      "phone": "042-523-8235",
+      "address": "대전 서구 계백로1275",
+      "cashback": true
+    },
+    {
+      "name": "정민가스(주)",
+      "phone": "042-623-0487",
+      "address": "대전 대덕구 대전로1020번길47",
+      "cashback": true
+    },
+    {
+      "name": "제이에너지(주)대덕밸리주유소",
+      "phone": "070-4288-5151",
+      "address": "대전 유성구 대덕대로938",
+      "cashback": true
+    },
+    {
+      "name": "제일주유소",
+      "phone": "042-638-4255",
+      "address": "대전 대덕구 동서대로1750",
+      "cashback": false
+    },
+    {
+      "name": "주식회사연정(농수산주유소)",
+      "phone": "042-635-1588",
+      "address": "대전 대덕구 한밭대로1014",
+      "cashback": false
+    },
+    {
+      "name": "주식회사제트에너지동서로점",
+      "phone": "043-532-5050",
+      "address": "대전 중구 동서대로1293",
+      "cashback": false
+    },
+    {
+      "name": "주홍셀프",
+      "phone": null,
+      "address": "대전 서구 도산로475",
+      "cashback": false
+    },
+    {
+      "name": "중도가스(주) 대전충전소",
+      "phone": "042-282-2312",
+      "address": "대전 동구 대전로295",
+      "cashback": false
+    },
+    {
+      "name": "중도가스(주) 서대전충전소",
+      "phone": "042-531-1721",
+      "address": "대전 중구 오류로63",
+      "cashback": false
+    },
+    {
+      "name": "중도석유(주)대덕주유소",
+      "phone": "042-482-3890",
+      "address": "대전 서구 월평북로84",
+      "cashback": false
+    },
+    {
+      "name": "중도석유(주)오정동주유소",
+      "phone": "042-672-4843",
+      "address": "대전 대덕구 대전로1144",
+      "cashback": false
+    },
+    {
+      "name": "중도석유도마동주유소",
+      "phone": "042-523-0589",
+      "address": "대전 서구 계백로1371",
+      "cashback": false
+    },
+    {
+      "name": "중도석유주식회사월드컵주유소",
+      "phone": "042-483-5760",
+      "address": "대전 서구 문정로12",
+      "cashback": false
+    },
+    {
+      "name": "중동주유소",
+      "phone": "042-533-7088",
+      "address": "대전 서구 계룡로344",
+      "cashback": true
+    },
+    {
+      "name": "지에스칼텍스(주)21세기주유소",
+      "phone": "02-2005-1875",
+      "address": "대전 유성구 유성대로845",
+      "cashback": false
+    },
+    {
+      "name": "지에스칼텍스(주)GS사이언스주유소",
+      "phone": "042-861-7766",
+      "address": "대전 유성구 대덕대로539",
+      "cashback": false
+    },
+    {
+      "name": "지에스칼텍스(주)구봉산셀프주유소",
+      "phone": "042-256-8333",
+      "address": "대전 서구 구봉로208",
+      "cashback": false
+    },
+    {
+      "name": "지에스칼텍스(주)덕명주유소",
+      "phone": "02-2005-1875",
+      "address": "대전 유성구 현충원로283",
+      "cashback": false
+    },
+    {
+      "name": "지에스칼텍스(주)북유성IC주유소",
+      "phone": "042-823-5150",
+      "address": "대전 유성구 북유성대로408",
+      "cashback": false
+    },
+    {
+      "name": "지에스칼텍스(주)정다운주유소",
+      "phone": "02-2005-1874",
+      "address": "대전 유성구 북유성대로51",
+      "cashback": false
+    },
+    {
+      "name": "지에스칼텍스(주)충대앞주유소",
+      "phone": "042-823-5066",
+      "address": "대전 유성구 대학로85",
+      "cashback": false
+    },
+    {
+      "name": "지에스칼텍스(주)톨게이트주유소",
+      "phone": "042-672-4131",
+      "address": "대전 대덕구 동서대로1762",
+      "cashback": false
+    },
+    {
+      "name": "지에스칼텍스(주)현암주유소",
+      "phone": "042-634-3151",
+      "address": "대전 동구 동서대로1494",
+      "cashback": false
+    },
+    {
+      "name": "진성주유소",
+      "phone": null,
+      "address": "대전 중구 대종로122",
+      "cashback": true
+    },
+    {
+      "name": "진잠유통단지LPG충전소",
+      "phone": "042-544-1555",
+      "address": "대전 유성구 교촌동331-1",
+      "cashback": true
+    },
+    {
+      "name": "창대석유",
+      "phone": "042-284-8141",
+      "address": "대전 동구 새울로22",
+      "cashback": true
+    },
+    {
+      "name": "창성가스",
+      "phone": "042-537-6460",
+      "address": "대전 서구 갈마로335",
+      "cashback": false
+    },
+    {
+      "name": "천지인주유소",
+      "phone": "042-272-6100",
+      "address": "대전 중구 대종로44",
+      "cashback": false
+    },
+    {
+      "name": "첨단셀프주유소",
+      "phone": "042-861-6708",
+      "address": "대전 유성구 가정로27",
+      "cashback": false
+    },
+    {
+      "name": "충남주유소",
+      "phone": "042-256-0101",
+      "address": "대전 중구 대흥로80",
+      "cashback": true
+    },
+    {
+      "name": "케이에이치(KH)에너지(주)직영태양주유소",
+      "phone": "042-624-5122",
+      "address": "대전 동구 한밭대로1258",
+      "cashback": false
+    },
+    {
+      "name": "케이케이(주) 대전중앙주유소",
+      "phone": "042-862-2631",
+      "address": "대전 유성구 유성대로1647",
+      "cashback": true
+    },
+    {
+      "name": "케이피에스 서대전아이씨 롯데마트 주유소",
+      "phone": null,
+      "address": "대전 유성구 유성대로26-37",
+      "cashback": false
+    },
+    {
+      "name": "코끼리셀프주유소",
+      "phone": null,
+      "address": "대전 서구 도산로446",
+      "cashback": false
+    },
+    {
+      "name": "탄방주유소",
+      "phone": "042-487-9005",
+      "address": "대전 서구 유등로659",
+      "cashback": true
+    },
+    {
+      "name": "태성주유소",
+      "phone": "042-252-5189",
+      "address": "대전 중구 동서대로1459",
+      "cashback": false
+    },
+    {
+      "name": "판암IC LPG충전소",
+      "phone": "042-271-4550",
+      "address": "대전 동구 옥천로309",
+      "cashback": false
+    },
+    {
+      "name": "판암하늘셀프주유소",
+      "phone": "042-286-5189",
+      "address": "대전 동구 옥천로81",
+      "cashback": false
+    },
+    {
+      "name": "필승주유소",
+      "phone": "042-0000-1111",
+      "address": "대전 유성구 현충원로201",
+      "cashback": true
+    },
+    {
+      "name": "하나로주유소",
+      "phone": "042-581-5189",
+      "address": "대전 중구 안영동673-1번지 673-2",
+      "cashback": false
+    },
+    {
+      "name": "하이오일(주)신탄진알뜰주유소",
+      "phone": "042-932-3000",
+      "address": "대전 대덕구 대덕대로1527번길374",
+      "cashback": false
+    },
+    {
+      "name": "한밭대로주유소",
+      "phone": "042-823-5152",
+      "address": "대전 유성구 장대동38-1",
+      "cashback": false
+    },
+    {
+      "name": "한밭대로주유소",
+      "phone": "042-823-5152",
+      "address": "대전 유성구 한밭대로305",
+      "cashback": false
+    },
+    {
+      "name": "한밭대앞Self주유소",
+      "phone": "042-525-5151",
+      "address": "대전 유성구 학하서로111",
+      "cashback": true
+    },
+    {
+      "name": "한솔주유소",
+      "phone": "042-622-6680",
+      "address": "대전 대덕구 한밭대로1036",
+      "cashback": true
+    },
+    {
+      "name": "햇빛주유소",
+      "phone": "042-825-6266",
+      "address": "대전 유성구 계백로87",
+      "cashback": true
+    },
+    {
+      "name": "행복가득주유소",
+      "phone": "042-586-5188",
+      "address": "대전 중구 보문산로86",
+      "cashback": true
+    },
+    {
+      "name": "행복에너지충전소",
+      "phone": "042-636-7788",
+      "address": "대전 대덕구 신탄진로71",
+      "cashback": false
+    },
+    {
+      "name": "현대셀프주유소",
+      "phone": "042-535-0885",
+      "address": "대전 서구 변동로114",
+      "cashback": true
+    },
+    {
+      "name": "현대오일뱅크 (주)직영 대덕산단주유소",
+      "phone": "042-933-0115",
+      "address": "대전 대덕구 문평동로2",
+      "cashback": false
+    },
+    {
+      "name": "현대오일뱅크(주)송강주유소",
+      "phone": "042-935-4064",
+      "address": "대전 유성구 대덕대로1131",
+      "cashback": false
+    },
+    {
+      "name": "현대오일뱅크(주)직영 4공단주유소",
+      "phone": "042-935-6051",
+      "address": "대전 대덕구 대덕대로1412",
+      "cashback": false
+    },
+    {
+      "name": "현대오일뱅크(주)직영 노은주유소",
+      "phone": "042-477-5182",
+      "address": "대전 유성구 노은동로79",
+      "cashback": false
+    },
+    {
+      "name": "현대오일뱅크(주)직영 대덕주유소",
+      "phone": "042-931-0050",
+      "address": "대전 대덕구 신탄진로470",
+      "cashback": false
+    },
+    {
+      "name": "현대오일뱅크(주)직영 동원주유소",
+      "phone": "042-273-5189",
+      "address": "대전 동구 옥천로355-3",
+      "cashback": false
+    },
+    {
+      "name": "현대오일뱅크(주)직영 럭키셀프주",
+      "phone": "042-623-9800",
+      "address": "대전 대덕구 한밭대로1007",
+      "cashback": false
+    },
+    {
+      "name": "현대오일뱅크(주)직영 만년교셀프",
+      "phone": "042-523-3424",
+      "address": "대전 서구 계룡로202",
+      "cashback": false
+    },
+    {
+      "name": "현대오일뱅크(주)직영 스마트셀프",
+      "phone": "042-862-5189",
+      "address": "대전 유성구 엑스포로222",
+      "cashback": false
+    },
+    {
+      "name": "현대오일뱅크(주)직영산내셀프주유",
+      "phone": "042-286-9505",
+      "address": "대전 동구 대전로292",
+      "cashback": false
+    },
+    {
+      "name": "현대오일뱅크(주)직영세종관문셀프",
+      "phone": "042-826-5191",
+      "address": "대전 유성구 북유성대로288",
+      "cashback": false
+    },
+    {
+      "name": "현대오일뱅크(주)직영중촌셀프주유",
+      "phone": "042-253-8820",
+      "address": "대전 중구 동서대로1434",
+      "cashback": false
+    },
+    {
+      "name": "현대정유(주)충무주유소",
+      "phone": "042-221-8787",
+      "address": "대전 중구 충무로141",
+      "cashback": false
+    },
+    {
+      "name": "호원주유소",
+      "phone": "042-267-2954",
+      "address": "대전 동구 한밭대로1315",
+      "cashback": false
+    },
+    {
+      "name": "화암동셀프주유소",
+      "phone": "042-863-6643",
+      "address": "대전 유성구 대덕대로804",
+      "cashback": false
+    }
+  ]
+}
