@@ -28,6 +28,17 @@ class ScanJsonTest {
     }
 
     @Test
+    fun encodesBadgeColorAndLog() {
+        val img = SnapNode(1, 0, 1, "android.widget.ImageView", null, null, "x:id/ivCard",
+            intArrayOf(20, 802, 155, 937), false, false, rgb = "#5b9da3")
+        val scan = scanOf(node(0, -1, null, intArrayOf(0, 0, 1080, 2400)), img).copy(log = listOf("s0 win=t", "끝 \"이유\""))
+        val json = ScanJson.encode(scan)
+        assertTrue(json, json.contains("\"rgb\":\"#5b9da3\""))
+        assertTrue(json, json.contains("\"rgb\":null"))
+        assertTrue(json, json.contains("\"log\":[\"s0 win=t\",\"끝 \\\"이유\\\"\"]"))
+    }
+
+    @Test
     fun escapesText() {
         val json = ScanJson.encode(scanOf(node(0, -1, "가\"나\\다\n", intArrayOf(0, 0, 1, 1))))
         assertTrue(json, json.contains("\"text\":\"가\\\"나\\\\다\\n\""))

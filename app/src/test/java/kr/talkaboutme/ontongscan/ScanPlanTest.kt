@@ -41,6 +41,12 @@ class ScanPlanTest {
         assertTrue("stuckWait=$stuckWait", stuckWait >= 15_000L)
     }
 
+    /** 로딩 창 등으로 목록 창을 잠시 못 찾아도 10초는 기다린 뒤에야 '온통대전을 벗어남'으로 본다. */
+    @Test
+    fun leftAppGraceIsAtLeast10Seconds() {
+        assertTrue(ScanPlan.LEFT_APP_GRACE_STEPS * ScanPlan.LEFT_APP_RETRY_MS >= 10_000L)
+    }
+
     /** 화면이 그대로일 때는 사람이 밀듯 빠르게 튕겨 '더 불러오기'를 일으킨다. 거리는 같다. */
     @Test
     fun pushSwipeIsFastWithSameDistance() {
