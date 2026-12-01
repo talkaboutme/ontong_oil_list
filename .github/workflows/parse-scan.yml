@@ -1,0 +1,40 @@
+name: 수집 원본 파싱
+
+on:
+  push:
+    branches: [main]
+    paths: ["data/raw/**", "scripts/parse_scan.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: parse-scan
+  cancel-in-progress: false
+
+jobs:
+  parse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 테스트
+        run: |
+          pip install -r requirements-dev.txt
+          python -m pytest tests -q
+      - name: 파싱
+        run: python scripts/parse_scan.py -o data/partners.json
+      - name: 결과 커밋
+        run: |
+          if git diff --quiet -- data/partners.json && git ls-files --error-unmatch data/partners.json >/dev/null 2>&1; then
+            echo "변경 없음"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/partners.json
+          git commit -m "제휴 주유소 목록 갱신"
+          git pull --rebase origin main
+          git push origin HEAD:main
