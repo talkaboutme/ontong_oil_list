@@ -6,3 +6,5 @@ build/
 local.properties
 *.iml
 .idea/
+site/data/
+_site/

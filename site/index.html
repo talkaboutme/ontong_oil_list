@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>온통대전 캐시백 주유소</title>
+  <meta name="description" content="대전 지역화폐 온통대전 캐시백이 되는 주유소를 지도와 기름값으로 찾아보세요.">
+  <meta name="theme-color" content="#1F7A6E">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="온통주유">
+  <meta property="og:title" content="온통대전 캐시백 주유소">
+  <meta property="og:description" content="온통대전 캐시백 되는 주유소, 가까운 순·최저가 순으로">
+  <link rel="stylesheet" href="style.css">
+  <!--ADSENSE_HEAD-->
+</head>
+<body>
+  <div id="ad" class="ad" aria-label="광고"><!--ADSENSE_SLOT--></div>
+
+  <header class="bar">
+    <h1 class="title"><img src="icons/icon-192.png" alt="" width="28" height="28">온통대전 캐시백 주유소</h1>
+    <button id="share" class="icon-btn" type="button" aria-label="공유">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1Z" fill="currentColor"/></svg>
+      <span>공유</span>
+    </button>
+  </header>
+
+  <main>
+    <div id="map" class="map" role="region" aria-label="지도"></div>
+
+    <nav class="chips" aria-label="정렬">
+      <button type="button" data-mode="distance">거리순</button>
+      <button type="button" data-mode="gasoline">휘발유 최저가</button>
+      <button type="button" data-mode="diesel">경유 최저가</button>
+    </nav>
+
+    <p id="notice" class="notice" hidden></p>
+    <ul id="list" class="list" aria-live="polite"></ul>
+
+    <footer class="foot">
+      <p id="source"></p>
+      <p>정확한 가맹·캐시백 여부는 온통대전 앱에서 확인해 주세요.</p>
+      <p><a href="about.html">이용 안내</a> · <a href="privacy.html">개인정보처리방침</a></p>
+    </footer>
+  </main>
+
+  <div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-name" hidden>
+    <div class="sheet-card">
+      <button id="sheet-close" class="sheet-close" type="button" aria-label="닫기">×</button>
+      <h2 id="sheet-name"></h2>
+      <p id="sheet-badge" class="badge"></p>
+      <table class="prices" id="sheet-prices"></table>
+      <dl class="info">
+        <dt>주소</dt><dd id="sheet-address"></dd>
+        <dt>전화</dt><dd id="sheet-phone"></dd>
+      </dl>
+      <p class="nav-label">길안내 앱으로 보내기</p>
+      <div class="nav">
+        <a id="nav-naver" class="nav-btn naver" href="#">네이버지도</a>
+        <a id="nav-kakao" class="nav-btn kakao" href="#">카카오맵</a>
+        <a id="nav-tmap" class="nav-btn tmap" href="#">티맵</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="install" class="install" role="dialog" aria-live="polite" hidden>
+    <p class="install-q">해당 페이지를 홈 화면에 추가할까요?</p>
+    <p id="install-hint" class="install-hint"></p>
+    <div class="install-actions">
+      <button id="install-later" type="button" class="ghost">다음에</button>
+      <button id="install-ok" type="button">추가</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=%%KAKAO_JS_KEY%%&autoload=false"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

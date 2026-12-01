@@ -1,0 +1,122 @@
+:root {
+  --teal: #1f7a6e;
+  --teal-soft: #e6f2f0;
+  --ink: #1d2327;
+  --muted: #69737a;
+  --line: #e3e7ea;
+  --bg: #f6f8f9;
+  --ad-h: 0px;
+  --bar-h: 52px;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); padding-top: calc(var(--ad-h) + var(--bar-h)); }
+body[data-ad="1"] { --ad-h: 60px; }
+button { font: inherit; cursor: pointer; }
+
+/* 상단 고정 배너 광고: 높이를 미리 잡아 화면이 밀리지 않게, 지도·버튼과 겹치지 않게 */
+.ad { display: none; }
+body[data-ad="1"] .ad {
+  display: flex; align-items: center; justify-content: center;
+  position: fixed; top: 0; left: 0; right: 0; height: var(--ad-h); z-index: 30;
+  background: #fff; border-bottom: 1px solid var(--line); overflow: hidden;
+}
+
+.bar {
+  position: fixed; top: var(--ad-h); left: 0; right: 0; height: var(--bar-h); z-index: 25;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 0 12px; background: var(--teal); color: #fff;
+}
+.title { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 17px; font-weight: 700; }
+.title img { border-radius: 7px; background: #fff; }
+.icon-btn {
+  display: flex; align-items: center; gap: 4px; padding: 6px 10px; border: 0; border-radius: 999px;
+  background: rgba(255, 255, 255, .16); color: #fff; font-size: 14px;
+}
+
+main { max-width: 720px; margin: 0 auto; }
+.map { height: 45vh; min-height: 260px; background: #dde5e3; }
+
+.chips {
+  position: sticky; top: calc(var(--ad-h) + var(--bar-h)); z-index: 10;
+  display: flex; gap: 8px; padding: 10px 12px; background: var(--bg); overflow-x: auto;
+}
+.chips button {
+  flex: 0 0 auto; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px;
+  background: #fff; color: var(--ink); font-size: 14px;
+}
+.chips button[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #fff; font-weight: 600; }
+
+.notice { margin: 0 12px 8px; padding: 10px 12px; border-radius: 10px; background: #fff7e0; color: #6b5200; font-size: 13px; }
+
+.list { list-style: none; margin: 0; padding: 0 12px 8px; }
+.item {
+  display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center;
+  margin-bottom: 8px; padding: 12px 14px; border-radius: 12px; background: #fff;
+  border: 1px solid var(--line); cursor: pointer;
+}
+.item:active { background: var(--teal-soft); }
+.item .name { font-weight: 600; font-size: 15px; }
+.item .dist { color: var(--muted); font-size: 13px; text-align: right; }
+.item .meta { grid-column: 1 / -1; color: var(--muted); font-size: 13px; }
+.item .price { color: var(--ink); font-weight: 600; }
+.item .cb { color: var(--teal); }
+.empty { padding: 24px; text-align: center; color: var(--muted); }
+
+.foot { padding: 16px 16px 40px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.foot p { margin: 0 0 4px; }
+.foot a { color: var(--muted); }
+
+/* 지도 표시 */
+.pin {
+  transform: translateY(-50%); padding: 3px 7px; border-radius: 10px; background: var(--teal); color: #fff;
+  font-size: 12px; font-weight: 700; white-space: nowrap; box-shadow: 0 1px 4px rgba(0, 0, 0, .3); cursor: pointer;
+}
+.pin.none { background: #8a9499; }
+.pin.on { background: #e8590c; z-index: 2; }
+.me { width: 16px; height: 16px; border-radius: 50%; background: #1971c2; border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(25, 113, 194, .25); }
+
+/* 상세 시트 */
+.sheet { position: fixed; inset: 0; z-index: 40; display: flex; align-items: flex-end; justify-content: center; background: rgba(0, 0, 0, .35); }
+.sheet[hidden] { display: none; }
+.sheet-card {
+  position: relative; width: 100%; max-width: 720px; max-height: 85vh; overflow: auto;
+  padding: 20px 18px calc(18px + env(safe-area-inset-bottom)); border-radius: 18px 18px 0 0; background: #fff;
+}
+.sheet-close { position: absolute; top: 8px; right: 10px; border: 0; background: none; font-size: 28px; color: var(--muted); }
+.sheet h2 { margin: 0 32px 6px 0; font-size: 19px; }
+.badge { display: inline-block; margin: 0 0 12px; padding: 3px 8px; border-radius: 6px; background: var(--teal-soft); color: var(--teal); font-size: 12px; font-weight: 700; }
+.prices { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 14px; }
+.prices th { text-align: left; font-weight: 400; color: var(--muted); padding: 6px 0; }
+.prices td { text-align: right; padding: 6px 0; }
+.prices td.cb { color: var(--teal); }
+.info { display: grid; grid-template-columns: 48px 1fr; gap: 6px 8px; margin: 0 0 14px; font-size: 14px; }
+.info dt { color: var(--muted); }
+.info dd { margin: 0; }
+.info a { color: var(--teal); }
+.nav-label { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+.nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.nav-btn { padding: 12px 0; border-radius: 10px; text-align: center; text-decoration: none; font-weight: 700; font-size: 14px; }
+.nav-btn.naver { background: #03c75a; color: #fff; }
+.nav-btn.kakao { background: #fee500; color: #191919; }
+.nav-btn.tmap { background: #3b5bdb; color: #fff; }
+
+/* 홈 화면 추가 안내 */
+.install {
+  position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 35;
+  max-width: 696px; margin: 0 auto; padding: 14px 16px; border-radius: 14px; background: #fff;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .2);
+}
+.install-q { margin: 0 0 4px; font-weight: 700; }
+.install-hint { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
+.install-hint:empty { display: none; }
+.install-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.install-actions button { padding: 8px 16px; border-radius: 8px; border: 0; background: var(--teal); color: #fff; font-weight: 600; }
+.install-actions .ghost { background: none; color: var(--muted); }
+
+.toast {
+  position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); z-index: 50;
+  padding: 10px 16px; border-radius: 999px; background: rgba(29, 35, 39, .9); color: #fff; font-size: 14px;
+}
