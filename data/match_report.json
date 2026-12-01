@@ -173,9 +173,10 @@
    "address": "대전 유성구 유성대로1647"
   }
  ],
+ "merged": 2,
  "by_match": {
   "jibun": 2,
-  "road": 52,
+  "road": 50,
   "phone": 2
  }
 }
