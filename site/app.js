@@ -47,9 +47,14 @@ function initMap(center) {
   const { maps } = window.kakao;
   state.map = new maps.Map($('map'), { center: new maps.LatLng(center.lat, center.lng), level: 7 });
   showMe();
-  // 지도 빈 곳을 누르면 목록 칸을 가장 작게 (네이버 지도처럼 지도를 넓게 보기)
-  maps.event.addListener(state.map, 'click', () => {
-    if (performance.now() - pinTapAt < 400) return;
+  // 지도 빈 곳을 누르면 목록 칸을 가장 작게 (네이버 지도처럼 지도를 넓게 보기).
+  // 지도 라이브러리의 click은 터치·마우스 환경에 따라 안 오기도 해서 화면 요소의 눌림을 직접 본다. 끌어서 옮긴 건 제외
+  const mapEl = $('map');
+  let down = null;
+  mapEl.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; });
+  mapEl.addEventListener('click', (e) => {
+    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 8) return;
+    if (e.target.closest?.('.pin, .me') || performance.now() - pinTapAt < 400) return;
     if (sheetH > SHEET_MIN) animateSheet(SHEET_MIN);
   });
   for (const s of state.stations) {
