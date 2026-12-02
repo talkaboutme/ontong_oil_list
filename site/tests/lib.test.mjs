@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   distanceKm, sortStations, effectivePrice, formatPrice, formatDistance, orNone,
-  navLinks, installMode, shouldAsk, fuelForMode, modeForFuel, pinLabel, focusBox, sheetStop,
+  navLinks, installMode, shouldAsk, fuelForMode, modeForFuel, pinLabel, focusBox, sheetStop, locationStatus, installHelp,
 } from '../lib.js';
 
 const CITY_HALL = { lat: 36.3504, lng: 127.3845 };
@@ -126,4 +126,22 @@ test('sheetStop: 목록 칸은 최소~화면 절반 사이에서 놓은 자리�
   assert.equal(sheetStop(80, 0, 150, 420), 150);        // 최소보다 작게는 못 내림
   assert.equal(sheetStop(300, 0.9, 150, 420), 420);     // 위로 튕기면 절반까지
   assert.equal(sheetStop(300, -0.9, 150, 420), 150);    // 아래로 튕기면 최소로
+});
+
+test('locationStatus: 설정에서 끈 것이 먼저, 그다음 브라우저 권한', () => {
+  assert.equal(locationStatus(true, 'granted'), 'off');
+  assert.equal(locationStatus(false, 'denied'), 'blocked');
+  assert.equal(locationStatus(false, 'granted'), 'on');
+  assert.equal(locationStatus(false, 'prompt'), 'ask');
+  assert.equal(locationStatus(false, undefined), 'ask');
+});
+
+test('installHelp: 기기마다 홈 화면 추가 버튼과 안내', () => {
+  assert.deepEqual(installHelp('installed'), { button: null, hint: '이미 홈 화면에 추가되어 있어요.' });
+  assert.equal(installHelp('prompt').button, '홈 화면에 추가');
+  assert.equal(installHelp('ios').button, null);
+  assert.match(installHelp('ios').hint, /공유 버튼.*홈 화면에 추가/);
+  assert.equal(installHelp('inapp').button, '브라우저로 열기');
+  assert.equal(installHelp('none').button, null);
+  assert.match(installHelp('none').hint, /메뉴.*홈 화면에 추가/);
 });

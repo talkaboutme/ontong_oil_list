@@ -1,12 +1,13 @@
 import {
   sortStations, effectivePrice, formatPrice, formatDistance, orNone, navLinks, installMode, shouldAsk,
-  fuelForMode, modeForFuel, pinLabel, focusBox, sheetStop,
+  fuelForMode, modeForFuel, pinLabel, focusBox, sheetStop, locationStatus, installHelp,
 } from './lib.js';
 
 const CITY_HALL = { lat: 36.3504, lng: 127.3845 };
 const PAGE_URL = location.origin + location.pathname.replace(/index\.html$/, '');
 const IS_ANDROID = /Android/i.test(navigator.userAgent);
 const $ = (id) => document.getElementById(id);
+let pinTapAt = 0;
 
 const state = {
   stations: [], meta: {}, origin: null, mode: 'distance', fuel: 'gasoline',
@@ -46,10 +47,19 @@ function initMap(center) {
   const { maps } = window.kakao;
   state.map = new maps.Map($('map'), { center: new maps.LatLng(center.lat, center.lng), level: 7 });
   showMe();
+  // 지도 빈 곳을 누르면 목록 칸을 가장 작게 (네이버 지도처럼 지도를 넓게 보기)
+  maps.event.addListener(state.map, 'click', () => {
+    if (performance.now() - pinTapAt < 400) return;
+    if (sheetH > SHEET_MIN) animateSheet(SHEET_MIN);
+  });
   for (const s of state.stations) {
     const el = document.createElement('div');
     el.className = 'pin';
-    el.addEventListener('click', () => select(s, 'map'));
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      pinTapAt = performance.now();
+      select(s, 'map');
+    });
     // 핀 글자·크기가 나중에 바뀌어도 어긋나지 않게 기준점은 왼쪽 위(0,0)로 두고 CSS로 가운데를 맞춘다
     const ov = new maps.CustomOverlay({ position: new maps.LatLng(s.lat, s.lng), content: el, xAnchor: 0, yAnchor: 0, zIndex: 1 });
     ov.setMap(state.map);
@@ -76,19 +86,43 @@ function showMe() {
   state.me.setMap(state.map);
 }
 
-// 내 위치 버튼: 위치를 아직 모르면 권한을 물어 받고, 지도를 내 위치로
-async function goToMe() {
-  const btn = $('locate');
-  btn.classList.add('on');
-  const o = await locate();
-  btn.classList.remove('on');
-  if (!o) return toast('위치 권한을 허용하면 내 위치와 가까운 순서를 보여 드려요.');
+function applyOrigin(o) {
   const first = !state.origin;
   state.origin = o;
   $('notice').hidden = true;
   showMe();
   if (first) setMode('distance');
   else render();
+}
+
+function dropOrigin() {
+  state.origin = null;
+  if (state.me) state.me.setMap(null);
+  state.me = null;
+  showNotice();
+  if (state.mode === 'distance') setMode('gasoline');
+  else render();
+}
+
+function showNotice() {
+  $('notice').textContent = locOff()
+    ? '위치 사용이 꺼져 있어 대전시청 기준으로 보여 드려요. 오른쪽 위 설정(⚙)에서 켤 수 있어요.'
+    : '위치 권한이 없어 대전시청 기준으로 보여 드려요. 오른쪽 위 설정(⚙)에서 위치 사용을 켤 수 있어요.';
+  $('notice').hidden = false;
+}
+
+// 내 위치 버튼: 누르는 것 자체가 위치를 쓰겠다는 뜻이므로 꺼 두었어도 다시 켜고, 지도를 내 위치로
+async function goToMe() {
+  const btn = $('locate');
+  btn.classList.add('on');
+  store.set(LOC_OFF, 0);
+  const o = await locate();
+  btn.classList.remove('on');
+  if (!o) {
+    showNotice();
+    return toast('위치를 받지 못했어요. 브라우저의 위치 권한을 확인해 주세요.');
+  }
+  applyOrigin(o);
   if (state.map) {
     const { maps } = window.kakao;
     const c = new maps.LatLng(o.lat, o.lng);
@@ -330,6 +364,44 @@ function initSheet() {
     animateSheet(sheetH < (SHEET_MIN + sheetMax()) / 2 ? sheetMax() : SHEET_MIN);
   });
   window.addEventListener('resize', () => setSheet(sheetH));
+  initPullDown();
+}
+
+// 목록을 맨 위까지 올린 상태에서 아래로 당기면 목록 칸이 내려간다 (터치 화면)
+function initPullDown() {
+  const panel = $('panel');
+  let t = null;
+  panel.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) return;
+    const y = e.touches[0].clientY;
+    t = { y, h: sheetH, active: false, samples: [[y, e.timeStamp]] };
+  }, { passive: true });
+  panel.addEventListener('touchmove', (e) => {
+    if (!t) return;
+    const y = e.touches[0].clientY;
+    if (!t.active) {
+      const dy = y - t.y;
+      if (panel.scrollTop <= 0 && dy > 6) Object.assign(t, { active: true, y, h: sheetH, samples: [[y, e.timeStamp]] });
+      else if (Math.abs(dy) > 6) { t = null; return; } // 보통 스크롤
+      else return;
+    }
+    e.preventDefault();
+    t.samples.push([y, e.timeStamp]);
+    if (t.samples.length > 5) t.samples.shift();
+    setSheet(t.h - (y - t.y));
+  }, { passive: false });
+  const end = (e) => {
+    if (!t) return;
+    const d = t;
+    t = null;
+    if (!d.active) return;
+    const [y0, t0] = d.samples[0];
+    const y = e.changedTouches[0]?.clientY ?? y0;
+    const v = (y0 - y) / Math.max(1, e.timeStamp - t0);
+    animateSheet(sheetStop(sheetH, v, SHEET_MIN, sheetMax()));
+  };
+  panel.addEventListener('touchend', end);
+  panel.addEventListener('touchcancel', end);
 }
 
 // ---------- 공유 ----------
@@ -359,30 +431,35 @@ const store = {
   set: (k, v) => { try { localStorage.setItem(k, String(v)); } catch { /* 저장 불가 환경 */ } },
 };
 
-function showInstall() {
+const LOC_OFF = 'locationOff';
+const locOff = () => store.get(LOC_OFF) === 1;
+
+function currentInstallMode() {
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  const mode = installMode(navigator.userAgent, standalone, !!deferredPrompt);
-  if (mode === 'installed' || mode === 'none' || !shouldAsk(store.get('installDismissed'), Date.now())) return;
-  const hint = $('install-hint');
-  const ok = $('install-ok');
-  if (mode === 'ios') {
-    hint.textContent = 'Safari 아래쪽 공유 버튼을 누른 뒤 \'홈 화면에 추가\'를 선택해 주세요.';
-    ok.textContent = '알겠어요';
+  return installMode(navigator.userAgent, standalone, !!deferredPrompt);
+}
+
+// 홈 화면에 추가 실행 (첫 화면 안내와 설정에서 같이 씀)
+async function doInstall(mode) {
+  if (mode === 'prompt' && deferredPrompt) {
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice.catch(() => null);
+    deferredPrompt = null;
   } else if (mode === 'inapp') {
-    hint.textContent = '이 앱 안에서는 추가할 수 없어요. 크롬이나 삼성 인터넷 같은 브라우저로 열어 주세요.';
-    ok.textContent = '브라우저로 열기';
-  } else {
-    hint.textContent = '앱처럼 아이콘으로 바로 열 수 있어요.';
-    ok.textContent = '추가';
+    if (/KAKAOTALK/i.test(navigator.userAgent)) location.href = `kakaotalk://web/openExternal?url=${encodeURIComponent(PAGE_URL)}`;
+    else toast('오른쪽 위 메뉴에서 \'다른 브라우저로 열기\'를 눌러 주세요.');
   }
+}
+
+function showInstall() {
+  const mode = currentInstallMode();
+  if (mode === 'installed' || mode === 'none' || !shouldAsk(store.get('installDismissed'), Date.now())) return;
+  const help = installHelp(mode);
+  $('install-hint').textContent = help.hint;
+  const ok = $('install-ok');
+  ok.textContent = help.button || '알겠어요';
   ok.onclick = async () => {
-    if (mode === 'prompt' && deferredPrompt) {
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice.catch(() => null);
-      deferredPrompt = null;
-    } else if (mode === 'inapp' && /KAKAOTALK/i.test(navigator.userAgent)) {
-      location.href = `kakaotalk://web/openExternal?url=${encodeURIComponent(PAGE_URL)}`;
-    }
+    await doInstall(mode);
     $('install').hidden = true;
   };
   $('install-later').onclick = () => {
@@ -392,10 +469,73 @@ function showInstall() {
   $('install').hidden = false;
 }
 
+// ---------- 설정 ----------
+async function permissionState() {
+  try {
+    return (await navigator.permissions.query({ name: 'geolocation' })).state;
+  } catch {
+    return undefined;
+  }
+}
+
+const LOC_TEXT = {
+  on: ['허용됨 — 거리순으로 볼 수 있어요.', false],
+  off: ['꺼져 있어요. 켜면 위치 권한을 물어봐요.', false],
+  ask: ['아직 허용하지 않았어요. 켜면 위치 권한을 물어봐요.', false],
+  blocked: ['브라우저에서 위치 권한이 막혀 있어요. 주소창의 자물쇠(사이트 정보) 또는 브라우저 설정 > 사이트 설정 > 위치에서 이 사이트를 허용으로 바꿔 주세요.', true],
+};
+
+async function refreshSettings() {
+  const status = locationStatus(locOff(), await permissionState());
+  const on = status === 'on' || (!locOff() && !!state.origin);
+  $('loc-toggle').setAttribute('aria-checked', String(on));
+  const [text, warn] = LOC_TEXT[on ? 'on' : status];
+  $('loc-status').textContent = text;
+  $('loc-status').classList.toggle('warn', warn);
+  const help = installHelp(currentInstallMode());
+  $('inst-hint').textContent = help.hint;
+  $('inst-btn').hidden = !help.button;
+  $('inst-btn').textContent = help.button || '';
+}
+
+async function toggleLocation() {
+  const turnOn = $('loc-toggle').getAttribute('aria-checked') !== 'true';
+  if (!turnOn) {
+    store.set(LOC_OFF, 1);
+    dropOrigin();
+    toast('위치 사용을 껐어요.');
+    return refreshSettings();
+  }
+  store.set(LOC_OFF, 0);
+  $('loc-toggle').setAttribute('aria-checked', 'true');
+  const o = await locate();
+  if (o) {
+    applyOrigin(o);
+    toast('위치 사용을 켰어요. 가까운 순으로 보여 드려요.');
+  } else showNotice();
+  refreshSettings();
+}
+
+function openSettings() {
+  refreshSettings();
+  $('settings').hidden = false;
+  $('settings-close').focus();
+}
+
+function closeSettings() {
+  $('settings').hidden = true;
+}
+
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   deferredPrompt = e;
   showInstall();
+  if (!$('settings').hidden) refreshSettings();
+});
+window.addEventListener('appinstalled', () => {
+  $('install').hidden = true;
+  toast('홈 화면에 추가했어요.');
+  if (!$('settings').hidden) refreshSettings();
 });
 
 // ---------- 시작 ----------
@@ -405,16 +545,22 @@ async function start() {
   for (const b of document.querySelectorAll('.fuel button')) b.addEventListener('click', () => setFuel(b.dataset.fuel));
   $('locate').addEventListener('click', goToMe);
   initSheet();
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') deselect(); });
+  $('settings-btn').addEventListener('click', openSettings);
+  $('settings-close').addEventListener('click', closeSettings);
+  $('settings').addEventListener('click', (e) => { if (e.target === $('settings')) closeSettings(); });
+  $('loc-toggle').addEventListener('click', toggleLocation);
+  $('inst-btn').addEventListener('click', async () => { await doInstall(currentInstallMode()); refreshSettings(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (!$('settings').hidden) closeSettings();
+    else deselect();
+  });
 
-  const [origin] = await Promise.all([locate(), loadData().catch((e) => {
+  const [origin] = await Promise.all([locOff() ? null : locate(), loadData().catch((e) => {
     $('list').innerHTML = `<li class="empty">주유소 정보를 불러오지 못했어요. (${e.message})</li>`;
   })]);
   state.origin = origin;
-  if (!origin) {
-    $('notice').textContent = '위치 권한이 없어 대전시청 기준으로 보여 드려요. 거리순을 쓰려면 위치 권한을 허용해 주세요.';
-    $('notice').hidden = false;
-  }
+  if (!origin) showNotice();
   setMode(origin ? 'distance' : 'gasoline');
   const center = origin || CITY_HALL;
   if (window.kakao?.maps?.load) window.kakao.maps.load(() => initMap(center));

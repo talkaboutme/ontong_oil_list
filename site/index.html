@@ -21,10 +21,15 @@
 
   <header class="bar">
     <h1 class="title"><img src="icons/icon-192.png" alt="" width="28" height="28">온통대전 캐시백 주유소</h1>
-    <button id="share" class="icon-btn" type="button" aria-label="공유">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1Z" fill="currentColor"/></svg>
-      <span>공유</span>
-    </button>
+    <div class="bar-actions">
+      <button id="settings-btn" class="icon-btn only" type="button" aria-label="설정" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.5 7.5 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z" transform="translate(-1 0)" fill="currentColor"/></svg>
+      </button>
+      <button id="share" class="icon-btn" type="button" aria-label="공유">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1Z" fill="currentColor"/></svg>
+        <span>공유</span>
+      </button>
+    </div>
   </header>
 
   <main id="main">
@@ -59,6 +64,32 @@
       </div>
     </section>
   </main>
+
+  <div id="settings" class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+    <div class="modal-card">
+      <button id="settings-close" class="modal-close" type="button" aria-label="닫기">×</button>
+      <h2 id="settings-title">설정</h2>
+
+      <section class="set">
+        <div class="set-row">
+          <div>
+            <h3 id="loc-title">위치 정보 사용</h3>
+            <p class="set-desc">내 위치에서 가까운 주유소를 보여 드려요. 위치는 이 기기 안에서만 쓰고 저장하거나 보내지 않아요.</p>
+          </div>
+          <button id="loc-toggle" class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="loc-title"><span></span></button>
+        </div>
+        <p id="loc-status" class="set-status"></p>
+      </section>
+
+      <section class="set">
+        <h3>홈 화면에 아이콘 추가</h3>
+        <p id="inst-hint" class="set-desc"></p>
+        <button id="inst-btn" class="set-btn" type="button" hidden></button>
+      </section>
+
+      <p class="set-links"><a href="about.html">이용 안내</a> · <a href="privacy.html">개인정보처리방침</a></p>
+    </div>
+  </div>
 
   <div id="install" class="install" role="dialog" aria-live="polite" hidden>
     <p class="install-q">해당 페이지를 홈 화면에 추가할까요?</p>

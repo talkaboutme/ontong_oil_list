@@ -133,3 +133,22 @@ export function sheetStop(h, velocity, min, max, flick = 0.5) {
   if (velocity < -flick) return min;
   return Math.min(max, Math.max(min, h));
 }
+
+// 설정 화면의 위치 정보 상태. off: 이 사이트 설정에서 끔 / blocked: 브라우저가 막음 / on: 허용됨 / ask: 아직 안 물음
+export function locationStatus(userOff, permission) {
+  if (userOff) return 'off';
+  if (permission === 'denied') return 'blocked';
+  if (permission === 'granted') return 'on';
+  return 'ask';
+}
+
+// 설정 화면의 '홈 화면에 추가' 버튼 이름(null이면 버튼 없이 안내만)과 안내 문구
+export function installHelp(mode) {
+  switch (mode) {
+    case 'installed': return { button: null, hint: '이미 홈 화면에 추가되어 있어요.' };
+    case 'prompt': return { button: '홈 화면에 추가', hint: '아이콘을 눌러 앱처럼 바로 열 수 있어요.' };
+    case 'ios': return { button: null, hint: 'Safari 아래쪽 공유 버튼을 누른 뒤 \'홈 화면에 추가\'를 선택해 주세요.' };
+    case 'inapp': return { button: '브라우저로 열기', hint: '이 앱 안에서는 추가할 수 없어요. 크롬이나 삼성 인터넷 같은 브라우저로 열어 주세요.' };
+    default: return { button: null, hint: '브라우저 메뉴(⋮ 또는 공유)에서 \'홈 화면에 추가\' 또는 \'앱 설치\'를 선택해 주세요.' };
+  }
+}
