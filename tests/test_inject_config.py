@@ -32,3 +32,11 @@ def test_bad_values_are_ignored():
     out = ic.render(HTML, 'k"><script>', "ca-pub-1<x>", "1")
     assert "<script>\"" not in out and 'k"><script>' not in out
     assert "adsbygoogle" not in out
+
+
+def test_client_only_adds_site_verification_but_no_banner():
+    out = ic.render(HTML, "k", "ca-pub-1234567890123456", None)
+    assert 'adsbygoogle.js?client=ca-pub-1234567890123456' in out
+    assert '<meta name="google-adsense-account" content="ca-pub-1234567890123456">' in out
+    assert 'class="adsbygoogle"' not in out
+    assert 'data-ad="1"' not in out
