@@ -125,3 +125,11 @@ export function focusBox(st, origin, maxKm = 30) {
   const mirror = { lat: 2 * st.lat - origin.lat, lng: 2 * st.lng - origin.lng };
   return { center, points: [{ lat: origin.lat, lng: origin.lng }, mirror] };
 }
+
+// 목록 칸(아래 시트)을 손가락으로 끌다 놓았을 때 멈출 높이. velocity는 위로 px/ms(+), 아래로(-).
+// 천천히 놓으면 그 자리(최소~최대 안), 빠르게 튕기면 그 방향 끝까지 — 네이버 지도 목록과 같은 느낌.
+export function sheetStop(h, velocity, min, max, flick = 0.5) {
+  if (velocity > flick) return max;
+  if (velocity < -flick) return min;
+  return Math.min(max, Math.max(min, h));
+}

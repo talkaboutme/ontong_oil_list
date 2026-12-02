@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   distanceKm, sortStations, effectivePrice, formatPrice, formatDistance, orNone,
-  navLinks, installMode, shouldAsk, fuelForMode, modeForFuel, pinLabel, focusBox,
+  navLinks, installMode, shouldAsk, fuelForMode, modeForFuel, pinLabel, focusBox, sheetStop,
 } from '../lib.js';
 
 const CITY_HALL = { lat: 36.3504, lng: 127.3845 };
@@ -118,4 +118,12 @@ test('focusBox: 주유소가 한가운데, 내 위치와 그 반대편 점을 �
   assert.ok(Math.abs(b.lat - 36.34) < 1e-9 && Math.abs(b.lng - 127.36) < 1e-9);
   assert.equal(focusBox(st, null).points, null);
   assert.equal(focusBox(st, { lat: 37.5665, lng: 126.978 }).points, null); // 서울: 너무 멀면 주유소만
+});
+
+test('sheetStop: 목록 칸은 최소~화면 절반 사이에서 놓은 자리에 멈추고, 빠르게 튕기면 끝까지', () => {
+  assert.equal(sheetStop(300, 0, 150, 420), 300);       // 천천히 놓으면 그 자리
+  assert.equal(sheetStop(600, 0, 150, 420), 420);       // 절반 넘게는 못 올림
+  assert.equal(sheetStop(80, 0, 150, 420), 150);        // 최소보다 작게는 못 내림
+  assert.equal(sheetStop(300, 0.9, 150, 420), 420);     // 위로 튕기면 절반까지
+  assert.equal(sheetStop(300, -0.9, 150, 420), 150);    // 아래로 튕기면 최소로
 });

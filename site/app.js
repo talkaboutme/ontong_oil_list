@@ -1,6 +1,6 @@
 import {
   sortStations, effectivePrice, formatPrice, formatDistance, orNone, navLinks, installMode, shouldAsk,
-  fuelForMode, modeForFuel, pinLabel, focusBox,
+  fuelForMode, modeForFuel, pinLabel, focusBox, sheetStop,
 } from './lib.js';
 
 const CITY_HALL = { lat: 36.3504, lng: 127.3845 };
@@ -10,7 +10,7 @@ const $ = (id) => document.getElementById(id);
 
 const state = {
   stations: [], meta: {}, origin: null, mode: 'distance', fuel: 'gasoline',
-  map: null, pins: new Map(), items: new Map(), selected: null,
+  map: null, pins: new Map(), items: new Map(), selected: null, me: null,
 };
 
 // ---------- 데이터 ----------
@@ -45,11 +45,7 @@ function initMap(center) {
   }
   const { maps } = window.kakao;
   state.map = new maps.Map($('map'), { center: new maps.LatLng(center.lat, center.lng), level: 7 });
-  if (state.origin) {
-    const me = document.createElement('div');
-    me.className = 'me';
-    new maps.CustomOverlay({ position: new maps.LatLng(state.origin.lat, state.origin.lng), content: me, zIndex: 3 }).setMap(state.map);
-  }
+  showMe();
   for (const s of state.stations) {
     const el = document.createElement('div');
     el.className = 'pin';
@@ -66,6 +62,38 @@ function initMap(center) {
     const bounds = new maps.LatLngBounds();
     for (const s of state.stations) bounds.extend(new maps.LatLng(s.lat, s.lng));
     state.map.setBounds(bounds);
+  }
+}
+
+function showMe() {
+  if (!state.map || !state.origin) return;
+  const { maps } = window.kakao;
+  const pos = new maps.LatLng(state.origin.lat, state.origin.lng);
+  if (state.me) return state.me.setPosition(pos);
+  const el = document.createElement('div');
+  el.className = 'me';
+  state.me = new maps.CustomOverlay({ position: pos, content: el, zIndex: 3 });
+  state.me.setMap(state.map);
+}
+
+// 내 위치 버튼: 위치를 아직 모르면 권한을 물어 받고, 지도를 내 위치로
+async function goToMe() {
+  const btn = $('locate');
+  btn.classList.add('on');
+  const o = await locate();
+  btn.classList.remove('on');
+  if (!o) return toast('위치 권한을 허용하면 내 위치와 가까운 순서를 보여 드려요.');
+  const first = !state.origin;
+  state.origin = o;
+  $('notice').hidden = true;
+  showMe();
+  if (first) setMode('distance');
+  else render();
+  if (state.map) {
+    const { maps } = window.kakao;
+    const c = new maps.LatLng(o.lat, o.lng);
+    state.map.setCenter(c);
+    if (state.map.getLevel() > 5) state.map.setLevel(5, { anchor: c });
   }
 }
 
@@ -169,7 +197,8 @@ function select(s, from) {
   }
   state.selected = s.id;
   refreshPins();
-  focusMap(s);
+  setSheet(sheetMax());  // 상세가 보이게 목록 칸을 절반까지 올린 뒤
+  focusMap(s);           // 남은 지도 한가운데에 주유소
   const cur = state.items.get(s.id);
   if (cur) {
     cur.li.classList.add('on');
@@ -232,6 +261,75 @@ function openWithFallback(appUrl, fallback) {
   }, 1500);
   document.addEventListener('visibilitychange', () => clearTimeout(timer), { once: true });
   location.href = appUrl;
+}
+
+// ---------- 목록 칸(아래 시트): 끌어서 크기 조절, 화면 절반까지 ----------
+const SHEET_MIN = 150;
+const sheetMax = () => Math.max(SHEET_MIN + 60, Math.round(window.innerHeight * 0.5));
+let sheetH = 0;
+
+function setSheet(h) {
+  const next = Math.round(Math.min(sheetMax(), Math.max(SHEET_MIN, h)));
+  if (next === sheetH) return;
+  sheetH = next;
+  const center = state.map?.getCenter();
+  $('main').style.setProperty('--sheet-h', `${sheetH}px`);
+  if (state.map) {  // 지도 칸이 줄거나 늘어도 보던 곳이 가운데 그대로
+    state.map.relayout();
+    state.map.setCenter(center);
+  }
+}
+
+function animateSheet(to) {
+  const from = sheetH;
+  const t0 = performance.now();
+  const step = (t) => {
+    const k = Math.min(1, (t - t0) / 220);
+    setSheet(from + (to - from) * (1 - (1 - k) ** 3));
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+function initSheet() {
+  setSheet(Math.round(window.innerHeight * 0.34));
+  const head = $('sheet-head');
+  let drag = null;
+  let lastDragEnd = 0;
+  const move = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (!drag.moved && Math.abs(e.clientY - drag.y) < 6) return;
+    drag.moved = true;
+    drag.samples.push([e.clientY, e.timeStamp]);
+    if (drag.samples.length > 5) drag.samples.shift();
+    setSheet(drag.h + (drag.y - e.clientY));
+  };
+  const end = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag;
+    drag = null;
+    window.removeEventListener('pointermove', move);
+    window.removeEventListener('pointerup', end);
+    window.removeEventListener('pointercancel', end);
+    if (!d.moved) return; // 칩이나 손잡이를 누른 것
+    lastDragEnd = performance.now();
+    const [y0, t0] = d.samples[0];
+    const v = (y0 - e.clientY) / Math.max(1, e.timeStamp - t0); // 위로 +
+    animateSheet(sheetStop(sheetH, v, SHEET_MIN, sheetMax()));
+  };
+  // 목록 칸 머리(손잡이·정렬 칩 줄)를 끌어 크기 조절. 손가락이 머리 밖으로 나가도 계속 따라가게 window에서 받는다
+  head.addEventListener('pointerdown', (e) => {
+    drag = { id: e.pointerId, y: e.clientY, h: sheetH, moved: false, samples: [[e.clientY, e.timeStamp]] };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
+  });
+  // 손잡이를 톡 누르면 최소 ↔ 절반
+  $('grip').addEventListener('click', () => {
+    if (performance.now() - lastDragEnd < 300) return; // 끌기를 마친 손을 뗀 것
+    animateSheet(sheetH < (SHEET_MIN + sheetMax()) / 2 ? sheetMax() : SHEET_MIN);
+  });
+  window.addEventListener('resize', () => setSheet(sheetH));
 }
 
 // ---------- 공유 ----------
@@ -305,6 +403,8 @@ async function start() {
   for (const b of document.querySelectorAll('.chips button')) b.addEventListener('click', () => setMode(b.dataset.mode));
   $('share').addEventListener('click', share);
   for (const b of document.querySelectorAll('.fuel button')) b.addEventListener('click', () => setFuel(b.dataset.fuel));
+  $('locate').addEventListener('click', goToMe);
+  initSheet();
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') deselect(); });
 
   const [origin] = await Promise.all([locate(), loadData().catch((e) => {
