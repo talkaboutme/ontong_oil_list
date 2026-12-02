@@ -54,7 +54,8 @@ function initMap(center) {
     const el = document.createElement('div');
     el.className = 'pin';
     el.addEventListener('click', () => select(s, 'map'));
-    const ov = new maps.CustomOverlay({ position: new maps.LatLng(s.lat, s.lng), content: el, yAnchor: 1, zIndex: 1 });
+    // 핀 글자·크기가 나중에 바뀌어도 어긋나지 않게 기준점은 왼쪽 위(0,0)로 두고 CSS로 가운데를 맞춘다
+    const ov = new maps.CustomOverlay({ position: new maps.LatLng(s.lat, s.lng), content: el, xAnchor: 0, yAnchor: 0, zIndex: 1 });
     ov.setMap(state.map);
     state.pins.set(s.id, { el, ov });
   }
