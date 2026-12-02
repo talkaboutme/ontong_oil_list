@@ -35,6 +35,10 @@
   <main id="main">
     <div class="map-wrap">
       <div id="map" class="map" role="region" aria-label="지도"></div>
+      <div id="map-loading" class="map-loading" role="status" aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="map-loading-text">지도를 불러오는 중…</span>
+      </div>
       <div class="fuel" role="group" aria-label="지도에 표시할 가격">
         <button type="button" data-fuel="gasoline" aria-pressed="true">휘발유</button>
         <button type="button" data-fuel="diesel" aria-pressed="false">경유</button>
@@ -55,7 +59,7 @@
       </div>
       <div id="panel" class="panel">
         <p id="notice" class="notice" hidden></p>
-        <ul id="list" class="list" aria-live="polite"></ul>
+        <ul id="list" class="list" aria-live="polite"><li class="empty">주유소 정보를 불러오는 중…</li></ul>
         <footer class="foot">
           <p id="source"></p>
           <p>정확한 가맹·캐시백 여부는 온통대전 앱에서 확인해 주세요.</p>

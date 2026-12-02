@@ -1,6 +1,6 @@
 import {
   sortStations, effectivePrice, formatPrice, formatDistance, orNone, navLinks, installMode, shouldAsk,
-  fuelForMode, modeForFuel, pinLabel, focusBox, sheetStop, locationStatus, installHelp, anchorInsets,
+  fuelForMode, modeForFuel, pinLabel, focusBox, sheetStop, locationStatus, installHelp, anchorInsets, onLateLocation,
 } from './lib.js';
 
 const CITY_HALL = { lat: 36.3504, lng: 127.3845 };
@@ -12,6 +12,7 @@ let pinTapAt = 0;
 const state = {
   stations: [], meta: {}, origin: null, mode: 'distance', fuel: 'gasoline',
   map: null, pins: new Map(), items: new Map(), selected: null, me: null,
+  mapTouched: false, modeTouched: false,
 };
 
 // ---------- 데이터 ----------
@@ -39,19 +40,32 @@ function locate() {
 }
 
 // ---------- 지도 ----------
+function loadingText(text) {
+  $('map-loading-text').textContent = text;
+}
+
+function loadingDone() {
+  $('map-loading').classList.add('done');
+}
+
 function initMap(center) {
   if (!window.kakao?.maps) {
     $('map').innerHTML = '<p class="empty">지도를 불러오지 못했어요. 목록은 그대로 쓸 수 있어요.</p>';
+    loadingDone();
     return;
   }
   const { maps } = window.kakao;
-  state.map = new maps.Map($('map'), { center: new maps.LatLng(center.lat, center.lng), level: 7 });
+  loadingText('지도를 그리는 중…');
+  const start = state.origin || center; // 위치가 지도보다 먼저 왔으면 내 위치에서 시작
+  state.map = new maps.Map($('map'), { center: new maps.LatLng(start.lat, start.lng), level: state.origin ? 6 : 7 });
+  maps.event.addListener(state.map, 'tilesloaded', loadingDone); // 지도 그림이 다 그려지면 로딩 표시를 걷는다
+  setTimeout(loadingDone, 6000); // 혹시 신호가 안 와도 6초 뒤에는 걷는다
   showMe();
   // 지도 빈 곳을 누르면 목록 칸을 가장 작게 (네이버 지도처럼 지도를 넓게 보기).
   // 지도 라이브러리의 click은 터치·마우스 환경에 따라 안 오기도 해서 화면 요소의 눌림을 직접 본다. 끌어서 옮긴 건 제외
   const mapEl = $('map');
   let down = null;
-  mapEl.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; });
+  mapEl.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; state.mapTouched = true; });
   mapEl.addEventListener('click', (e) => {
     if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 8) return;
     if (e.target.closest?.('.pin, .me') || performance.now() - pinTapAt < 400) return;
@@ -570,7 +584,7 @@ window.addEventListener('appinstalled', () => {
 
 // ---------- 시작 ----------
 async function start() {
-  for (const b of document.querySelectorAll('.chips button')) b.addEventListener('click', () => setMode(b.dataset.mode));
+  for (const b of document.querySelectorAll('.chips button')) b.addEventListener('click', () => { state.modeTouched = true; setMode(b.dataset.mode); });
   $('share').addEventListener('click', share);
   for (const b of document.querySelectorAll('.fuel button')) b.addEventListener('click', () => setFuel(b.dataset.fuel));
   $('locate').addEventListener('click', goToMe);
@@ -587,15 +601,33 @@ async function start() {
     else deselect();
   });
 
-  const [origin] = await Promise.all([locOff() ? null : locate(), loadData().catch((e) => {
+  // 지도는 내 위치를 기다리지 않고 바로 띄운다 (위치 응답은 몇 초~권한 창을 누를 때까지 걸릴 수 있음)
+  const locating = locOff() ? Promise.resolve(null) : locate();
+  if (!locOff()) $('locate').classList.add('on');
+  loadingText('주유소 정보를 불러오는 중…');
+  await loadData().catch((e) => {
     $('list').innerHTML = `<li class="empty">주유소 정보를 불러오지 못했어요. (${e.message})</li>`;
-  })]);
-  state.origin = origin;
-  if (!origin) showNotice();
-  setMode(origin ? 'distance' : 'gasoline');
-  const center = origin || CITY_HALL;
-  if (window.kakao?.maps?.load) window.kakao.maps.load(() => initMap(center));
-  else initMap(center);
+  });
+  setMode('gasoline');
+  if (window.kakao?.maps?.load) window.kakao.maps.load(() => initMap(CITY_HALL));
+  else initMap(CITY_HALL);
+
+  locating.then((o) => {
+    $('locate').classList.remove('on');
+    if (!o) return showNotice();
+    const first = !state.origin;
+    state.origin = o;
+    $('notice').hidden = true;
+    showMe();
+    const follow = onLateLocation(state);
+    if (first && follow.distance) setMode('distance');
+    else render();
+    if (follow.recenter && state.map) {
+      const c = new window.kakao.maps.LatLng(o.lat, o.lng);
+      state.map.setCenter(c);
+      state.map.setLevel(6, { anchor: c });
+    }
+  });
   setTimeout(showInstall, 1200);
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

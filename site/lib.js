@@ -165,3 +165,9 @@ export function anchorInsets(rects, vh) {
   }
   return { top, bottom };
 }
+
+// 지도를 먼저 띄우고 내 위치가 늦게 도착했을 때: 지도를 이미 움직였거나 주유소를 골랐으면 화면을 옮기지 않고,
+// 정렬을 직접 바꿨으면 거리순으로 바꾸지 않는다.
+export function onLateLocation({ mapTouched, selected, modeTouched }) {
+  return { recenter: !mapTouched && !selected, distance: !modeTouched };
+}

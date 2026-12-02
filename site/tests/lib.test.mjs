@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   distanceKm, sortStations, effectivePrice, formatPrice, formatDistance, orNone,
-  navLinks, installMode, shouldAsk, fuelForMode, modeForFuel, pinLabel, focusBox, sheetStop, locationStatus, installHelp, anchorInsets,
+  navLinks, installMode, shouldAsk, fuelForMode, modeForFuel, pinLabel, focusBox, sheetStop, locationStatus, installHelp, anchorInsets, onLateLocation,
 } from '../lib.js';
 
 const CITY_HALL = { lat: 36.3504, lng: 127.3845 };
@@ -153,4 +153,11 @@ test('anchorInsets: 구글 앵커 광고가 위·아래 어디에 떴는지에 �
   assert.deepEqual(anchorInsets([{ top: 740, bottom: 800, height: 60 }], vh), { top: 0, bottom: 60 });
   assert.deepEqual(anchorInsets([{ top: 0, bottom: 0, height: 0 }], vh), { top: 0, bottom: 0 });   // 닫힘·숨김
   assert.deepEqual(anchorInsets([{ top: -60, bottom: 0, height: 60 }], vh), { top: 0, bottom: 0 }); // 화면 밖
+});
+
+test('onLateLocation: 지도가 먼저 뜬 뒤 위치가 늦게 오면, 사용자가 손대지 않았을 때만 따라간다', () => {
+  assert.deepEqual(onLateLocation({ mapTouched: false, selected: null, modeTouched: false }), { recenter: true, distance: true });
+  assert.deepEqual(onLateLocation({ mapTouched: true, selected: null, modeTouched: false }), { recenter: false, distance: true });
+  assert.deepEqual(onLateLocation({ mapTouched: false, selected: 'A1', modeTouched: false }), { recenter: false, distance: true });
+  assert.deepEqual(onLateLocation({ mapTouched: false, selected: null, modeTouched: true }), { recenter: true, distance: false });
 });

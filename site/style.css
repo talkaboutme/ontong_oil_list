@@ -50,6 +50,18 @@ main { position: fixed; left: 0; right: 0; top: calc(var(--ad-h) + var(--bar-h) 
 }
 .fuel button { padding: 7px 14px; border: 0; border-radius: 999px; background: none; color: var(--muted); font-size: 14px; font-weight: 600; }
 .fuel button[aria-pressed="true"] { background: var(--teal); color: #fff; }
+/* 처음 들어왔을 때 지도가 뜨기 전까지 */
+.map-loading {
+  position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  background: #e9eeec; color: var(--muted); font-size: 14px; transition: opacity .3s;
+}
+.map-loading.done { opacity: 0; pointer-events: none; }
+.spinner { width: 34px; height: 34px; border-radius: 50%; border: 4px solid #cfd8d5; border-top-color: var(--teal); animation: spin .9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.5s; } }
+.fab.on svg { animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+
 .fab {
   position: absolute; right: 10px; bottom: 26px; z-index: 1; display: grid; place-items: center;
   width: 42px; height: 42px; border: 0; border-radius: 50%; background: #fff; color: #1971c2;
