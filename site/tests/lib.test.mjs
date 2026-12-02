@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   distanceKm, sortStations, effectivePrice, formatPrice, formatDistance, orNone,
-  navLinks, installMode, shouldAsk, fuelForMode, modeForFuel, pinLabel, focusBox, sheetStop, locationStatus, installHelp,
+  navLinks, installMode, shouldAsk, fuelForMode, modeForFuel, pinLabel, focusBox, sheetStop, locationStatus, installHelp, anchorInsets,
 } from '../lib.js';
 
 const CITY_HALL = { lat: 36.3504, lng: 127.3845 };
@@ -144,4 +144,13 @@ test('installHelp: 기기마다 홈 화면 추가 버튼과 안내', () => {
   assert.equal(installHelp('inapp').button, '브라우저로 열기');
   assert.equal(installHelp('none').button, null);
   assert.match(installHelp('none').hint, /메뉴.*홈 화면에 추가/);
+});
+
+test('anchorInsets: 구글 앵커 광고가 위·아래 어디에 떴는지에 따라 비켜 줄 높이', () => {
+  const vh = 800;
+  assert.deepEqual(anchorInsets([], vh), { top: 0, bottom: 0 });
+  assert.deepEqual(anchorInsets([{ top: 0, bottom: 60, height: 60 }], vh), { top: 60, bottom: 0 });
+  assert.deepEqual(anchorInsets([{ top: 740, bottom: 800, height: 60 }], vh), { top: 0, bottom: 60 });
+  assert.deepEqual(anchorInsets([{ top: 0, bottom: 0, height: 0 }], vh), { top: 0, bottom: 0 });   // 닫힘·숨김
+  assert.deepEqual(anchorInsets([{ top: -60, bottom: 0, height: 60 }], vh), { top: 0, bottom: 0 }); // 화면 밖
 });

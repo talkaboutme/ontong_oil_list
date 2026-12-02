@@ -1,6 +1,6 @@
 import {
   sortStations, effectivePrice, formatPrice, formatDistance, orNone, navLinks, installMode, shouldAsk,
-  fuelForMode, modeForFuel, pinLabel, focusBox, sheetStop, locationStatus, installHelp,
+  fuelForMode, modeForFuel, pinLabel, focusBox, sheetStop, locationStatus, installHelp, anchorInsets,
 } from './lib.js';
 
 const CITY_HALL = { lat: 36.3504, lng: 127.3845 };
@@ -409,6 +409,31 @@ function initPullDown() {
   panel.addEventListener('touchcancel', end);
 }
 
+// ---------- 구글 자동 앵커 광고: 위나 아래 끝에 뜨면 지도·목록을 그만큼 비켜 준다 ----------
+function watchAnchorAds() {
+  if (!document.querySelector('script[src*="adsbygoogle"]')) return;
+  let queued = false;
+  let last = '';
+  const update = () => {
+    queued = false;
+    const rects = [...document.querySelectorAll('ins.adsbygoogle')]
+      .filter((el) => getComputedStyle(el).position === 'fixed')
+      .map((el) => el.getBoundingClientRect());
+    const { top, bottom } = anchorInsets(rects, window.innerHeight);
+    const key = `${top}/${bottom}`;
+    if (key === last) return;
+    last = key;
+    document.documentElement.style.setProperty('--anchor-top', `${top}px`);
+    document.documentElement.style.setProperty('--anchor-bottom', `${bottom}px`);
+    const keep = sheetH;
+    sheetH = 0;
+    setSheet(keep); // 지도 칸 크기 다시 맞추기
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  new MutationObserver(queue).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'data-anchor-status'] });
+  window.addEventListener('resize', queue);
+}
+
 // ---------- 공유 ----------
 async function share() {
   const data = { title: '온통대전 캐시백 주유소', text: '온통대전 캐시백 되는 주유소를 가까운 순·최저가 순으로', url: PAGE_URL };
@@ -550,6 +575,7 @@ async function start() {
   for (const b of document.querySelectorAll('.fuel button')) b.addEventListener('click', () => setFuel(b.dataset.fuel));
   $('locate').addEventListener('click', goToMe);
   initSheet();
+  watchAnchorAds();
   $('settings-btn').addEventListener('click', openSettings);
   $('settings-close').addEventListener('click', closeSettings);
   $('settings').addEventListener('click', (e) => { if (e.target === $('settings')) closeSettings(); });

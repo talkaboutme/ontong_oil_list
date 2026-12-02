@@ -152,3 +152,16 @@ export function installHelp(mode) {
     default: return { button: null, hint: '브라우저 메뉴(⋮ 또는 공유)에서 \'홈 화면에 추가\' 또는 \'앱 설치\'를 선택해 주세요.' };
   }
 }
+
+// 구글 자동 '앵커 광고'(화면 위나 아래 끝에 붙는 광고)가 떴을 때 지도·목록이 가려지지 않게 비켜 줄 높이.
+// rects: 앵커 광고 요소들의 화면 위치. 닫히거나 화면 밖이면 0.
+export function anchorInsets(rects, vh) {
+  let top = 0;
+  let bottom = 0;
+  for (const r of rects) {
+    if (r.height <= 0 || r.bottom <= 0 || r.top >= vh) continue;
+    if (r.top <= vh / 2 - r.height / 2 && r.top < 1) top = Math.max(top, Math.round(r.bottom));
+    else if (r.bottom >= vh - 1) bottom = Math.max(bottom, Math.round(vh - r.top));
+  }
+  return { top, bottom };
+}

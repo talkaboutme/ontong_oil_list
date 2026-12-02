@@ -6,6 +6,8 @@
   --line: #e3e7ea;
   --bg: #f6f8f9;
   --ad-h: 0px;
+  --anchor-top: 0px;     /* 구글 자동 앵커 광고가 위에 떴을 때 비켜 줄 높이 */
+  --anchor-bottom: 0px;  /* 아래에 떴을 때 */
   --bar-h: 52px;
   font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
   color: var(--ink);
@@ -25,7 +27,7 @@ body[data-ad="1"] .ad {
 }
 
 .bar {
-  position: fixed; top: var(--ad-h); left: 0; right: 0; height: var(--bar-h); z-index: 25;
+  position: fixed; top: calc(var(--ad-h) + var(--anchor-top)); left: 0; right: 0; height: var(--bar-h); z-index: 25;
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   padding: 0 12px; background: var(--teal); color: #fff;
 }
@@ -39,7 +41,7 @@ body[data-ad="1"] .ad {
 }
 
 /* 네이버 지도처럼: 지도가 화면 전체, 목록은 아래에서 끌어 올리는 칸(화면 절반까지) */
-main { position: fixed; left: 0; right: 0; top: calc(var(--ad-h) + var(--bar-h)); bottom: 0; --sheet-h: 34vh; background: #e9eeec; }
+main { position: fixed; left: 0; right: 0; top: calc(var(--ad-h) + var(--bar-h) + var(--anchor-top)); bottom: var(--anchor-bottom); --sheet-h: 34vh; background: #e9eeec; }
 .map-wrap { position: absolute; left: 0; right: 0; top: 0; bottom: var(--sheet-h); }
 .map { position: absolute; inset: 0; z-index: 0; background: #dde5e3; }
 .fuel {
@@ -130,7 +132,7 @@ main { position: fixed; left: 0; right: 0; top: calc(var(--ad-h) + var(--bar-h))
 
 /* 홈 화면 추가 안내 */
 .install {
-  position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 35;
+  position: fixed; left: 12px; right: 12px; bottom: calc(12px + var(--anchor-bottom) + env(safe-area-inset-bottom)); z-index: 35;
   max-width: 696px; margin: 0 auto; padding: 14px 16px; border-radius: 14px; background: #fff;
   box-shadow: 0 6px 24px rgba(0, 0, 0, .2);
 }
@@ -142,7 +144,7 @@ main { position: fixed; left: 0; right: 0; top: calc(var(--ad-h) + var(--bar-h))
 .install-actions .ghost { background: none; color: var(--muted); }
 
 .toast {
-  position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); z-index: 50;
+  position: fixed; left: 50%; bottom: calc(90px + var(--anchor-bottom)); transform: translateX(-50%); z-index: 50;
   padding: 10px 16px; border-radius: 999px; background: rgba(29, 35, 39, .9); color: #fff; font-size: 14px;
 }
 
