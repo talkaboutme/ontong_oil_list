@@ -1,5 +1,6 @@
 import {
   sortStations, effectivePrice, formatPrice, formatDistance, orNone, navLinks, installMode, shouldAsk,
+  fuelForMode, modeForFuel, pinLabel, focusBox,
 } from './lib.js';
 
 const CITY_HALL = { lat: 36.3504, lng: 127.3845 };
@@ -7,7 +8,10 @@ const PAGE_URL = location.origin + location.pathname.replace(/index\.html$/, '')
 const IS_ANDROID = /Android/i.test(navigator.userAgent);
 const $ = (id) => document.getElementById(id);
 
-const state = { stations: [], meta: {}, origin: null, mode: 'distance', map: null, pins: new Map(), selected: null };
+const state = {
+  stations: [], meta: {}, origin: null, mode: 'distance', fuel: 'gasoline',
+  map: null, pins: new Map(), items: new Map(), selected: null,
+};
 
 // ---------- 데이터 ----------
 async function loadData() {
@@ -34,11 +38,6 @@ function locate() {
 }
 
 // ---------- 지도 ----------
-function priceLabel(s) {
-  const p = s.prices?.[state.mode === 'diesel' ? 'diesel' : 'gasoline'];
-  return p == null ? s.name.slice(0, 6) : formatPrice(p).replace('원', '');
-}
-
 function initMap(center) {
   if (!window.kakao?.maps) {
     $('map').innerHTML = '<p class="empty">지도를 불러오지 못했어요. 목록은 그대로 쓸 수 있어요.</p>';
@@ -54,13 +53,15 @@ function initMap(center) {
   for (const s of state.stations) {
     const el = document.createElement('div');
     el.className = 'pin';
-    el.addEventListener('click', () => select(s, false));
-    const ov = new maps.CustomOverlay({ position: new maps.LatLng(s.lat, s.lng), content: el, yAnchor: 1 });
+    el.addEventListener('click', () => select(s, 'map'));
+    const ov = new maps.CustomOverlay({ position: new maps.LatLng(s.lat, s.lng), content: el, yAnchor: 1, zIndex: 1 });
     ov.setMap(state.map);
-    state.pins.set(s.id, el);
+    state.pins.set(s.id, { el, ov });
   }
   refreshPins();
-  if (!state.origin && state.stations.length && maps.LatLngBounds) {  // 내 위치를 모르면 대전 전체가 보이게
+  const picked = state.stations.find((s) => s.id === state.selected);
+  if (picked) focusMap(picked);
+  else if (!state.origin && state.stations.length && maps.LatLngBounds) {  // 내 위치를 모르면 대전 전체가 보이게
     const bounds = new maps.LatLngBounds();
     for (const s of state.stations) bounds.extend(new maps.LatLng(s.lat, s.lng));
     state.map.setBounds(bounds);
@@ -69,21 +70,49 @@ function initMap(center) {
 
 function refreshPins() {
   for (const s of state.stations) {
-    const el = state.pins.get(s.id);
-    if (!el) continue;
-    el.textContent = priceLabel(s);
-    const key = state.mode === 'diesel' ? 'diesel' : 'gasoline';
-    el.classList.toggle('none', s.prices?.[key] == null);
-    el.classList.toggle('on', state.selected === s.id);
+    const pin = state.pins.get(s.id);
+    if (!pin) continue;
+    const on = state.selected === s.id;
+    pin.el.textContent = pinLabel(s, state.fuel);
+    pin.el.classList.toggle('none', s.prices?.[state.fuel] == null);
+    pin.el.classList.toggle('on', on);
+    pin.ov.setZIndex(on ? 10 : 1);
   }
 }
 
+// 고른 주유소를 지도 한가운데로. 내 위치가 있으면 둘 다 보이게 축척을 맞춘다.
+function focusMap(s) {
+  if (!state.map) return;
+  const { maps } = window.kakao;
+  const { center, points } = focusBox(s, state.origin);
+  const c = new maps.LatLng(center.lat, center.lng);
+  if (points) {
+    const bounds = new maps.LatLngBounds();
+    for (const p of points) bounds.extend(new maps.LatLng(p.lat, p.lng));
+    state.map.setBounds(bounds, 48, 48, 48, 48);
+    if (state.map.getLevel() < 4) state.map.setLevel(4);
+  } else if (state.map.getLevel() > 6) {
+    state.map.setLevel(6);
+  }
+  state.map.setCenter(c);
+}
+
 // ---------- 목록 ----------
-function render() {
+function priceLine(s) {
   const rate = state.meta.cashback_rate ?? 0;
+  const shown = [['휘발유', s.prices?.gasoline], ['경유', s.prices?.diesel]].filter(([, p]) => p != null);
+  if (!shown.length && s.prices?.lpg != null) shown.push(['LPG', s.prices.lpg]);
+  const prices = shown.map(([k, p]) => `${k} <span class="price">${formatPrice(p)}</span>`).join(' · ');
+  const cb = shown.map(([k, p]) => `${k} ${formatPrice(effectivePrice(p, rate))}`).join(' · ');
+  return `<span class="meta">${prices || '가격 정보 없음'}</span>`
+    + (cb ? `<span class="meta cb">캐시백 ${rate}% 적용 시 ${cb}</span>` : '');
+}
+
+function render() {
   const rows = sortStations(state.stations, state.mode, state.origin);
   const list = $('list');
   list.textContent = '';
+  state.items.clear();
   if (!rows.length) {
     list.innerHTML = '<li class="empty">표시할 주유소가 없어요.</li>';
     return;
@@ -92,63 +121,105 @@ function render() {
     const li = document.createElement('li');
     li.className = 'item';
     li.tabIndex = 0;
-    const g = s.prices?.gasoline;
-    const d = s.prices?.diesel;
-    const l = s.prices?.lpg;
-    const shown = [['휘발유', g], ['경유', d]].filter(([, p]) => p != null);
-    if (!shown.length && l != null) shown.push(['LPG', l]);
-    const prices = shown.map(([k, p]) => `${k} <span class="price">${formatPrice(p)}</span>`).join(' · ');
-    const cb = shown.map(([k, p]) => `${k} ${formatPrice(effectivePrice(p, rate))}`).join(' · ');
-    li.innerHTML = `<span class="name"></span><span class="dist">${formatDistance(s.distance)}</span>`
-      + `<span class="meta">${prices || '가격 정보 없음'}</span>`
-      + (cb ? `<span class="meta cb">캐시백 ${rate}% 적용 시 ${cb}</span>` : '');
+    li.innerHTML = `<span class="name"></span><span class="dist">${formatDistance(s.distance)}</span>${priceLine(s)}`;
     li.querySelector('.name').textContent = s.name;
-    li.addEventListener('click', () => select(s, true));
-    li.addEventListener('keydown', (e) => { if (e.key === 'Enter') select(s, true); });
+    li.addEventListener('click', () => select(s, 'list'));
+    li.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === li) select(s, 'list'); });
+    if (state.selected === s.id) {
+      li.classList.add('on');
+      li.appendChild(detailEl(s));
+    }
     list.appendChild(li);
+    state.items.set(s.id, { li, s });
   }
+}
+
+function syncControls() {
+  for (const b of document.querySelectorAll('.chips button')) b.setAttribute('aria-pressed', String(b.dataset.mode === state.mode));
+  for (const b of document.querySelectorAll('.fuel button')) b.setAttribute('aria-pressed', String(b.dataset.fuel === state.fuel));
 }
 
 function setMode(mode) {
   state.mode = mode;
-  for (const b of document.querySelectorAll('.chips button')) b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
+  state.fuel = fuelForMode(mode, state.fuel);
+  syncControls();
   render();
+  refreshPins();
+  $('panel').scrollTop = 0;
+}
+
+function setFuel(fuel) {
+  state.fuel = fuel;
+  const mode = modeForFuel(state.mode, fuel);
+  if (mode !== state.mode) return setMode(mode); // 최저가 정렬 중이면 그 연료 최저가로
+  syncControls();
   refreshPins();
 }
 
-// ---------- 상세 ----------
-function select(s, pan) {
+// ---------- 고르기 (지도·목록 어느 쪽에서든 같은 주유소가 함께 선택) ----------
+function select(s, from) {
+  if (from === 'list' && state.selected === s.id) return deselect(); // 펼친 항목을 다시 누르면 접기
+  const prev = state.items.get(state.selected);
+  if (prev) {
+    prev.li.classList.remove('on');
+    prev.li.querySelector('.detail')?.remove();
+  }
   state.selected = s.id;
   refreshPins();
-  if (pan && state.map) state.map.panTo(new window.kakao.maps.LatLng(s.lat, s.lng));
+  focusMap(s);
+  const cur = state.items.get(s.id);
+  if (cur) {
+    cur.li.classList.add('on');
+    cur.li.appendChild(detailEl(s));
+    cur.li.scrollIntoView({ block: from === 'map' ? 'start' : 'nearest', behavior: 'smooth' });
+  }
+}
+
+function deselect() {
+  const prev = state.items.get(state.selected);
+  if (prev) {
+    prev.li.classList.remove('on');
+    prev.li.querySelector('.detail')?.remove();
+  }
+  state.selected = null;
+  refreshPins();
+}
+
+function detailEl(s) {
   const rate = state.meta.cashback_rate ?? 0;
-  $('sheet-name').textContent = s.name;
-  $('sheet-badge').textContent = `온통대전 캐시백 ${rate}%`;
+  const box = document.createElement('div');
+  box.className = 'detail';
+  box.addEventListener('click', (e) => e.stopPropagation());
   const rows = [['휘발유', s.prices?.gasoline], ['경유', s.prices?.diesel]];
   if (s.prices?.lpg != null) rows.push(['LPG', s.prices.lpg]);
-  $('sheet-prices').innerHTML = '<tr><th></th><td>판매가</td><td class="cb">캐시백 적용</td></tr>'
-    + rows.map(([k, p]) => `<tr><th>${k}</th><td>${formatPrice(p)}</td><td class="cb">${p == null ? '-' : formatPrice(effectivePrice(p, rate))}</td></tr>`).join('');
-  $('sheet-address').textContent = orNone(s.address);
+  box.innerHTML = `<table class="prices"><tr><th></th><td>판매가</td><td class="cb">캐시백 ${rate}% 적용</td></tr>`
+    + rows.map(([k, p]) => `<tr><th>${k}</th><td>${formatPrice(p)}</td><td class="cb">${p == null ? '-' : formatPrice(effectivePrice(p, rate))}</td></tr>`).join('')
+    + '</table><dl class="info"><dt>주소</dt><dd class="addr"></dd><dt>전화</dt><dd class="tel"></dd></dl>'
+    + '<p class="nav-label">길안내 앱으로 보내기</p><div class="nav">'
+    + '<a class="nav-btn naver" data-app="naver" href="#">네이버지도</a>'
+    + '<a class="nav-btn kakao" data-app="kakao" href="#">카카오맵</a>'
+    + '<a class="nav-btn tmap" data-app="tmap" href="#">티맵</a></div>';
+  box.querySelector('.addr').textContent = orNone(s.address);
   const phone = orNone(s.phone);
-  $('sheet-phone').innerHTML = '';
-  if (phone === '없음') $('sheet-phone').textContent = phone;
+  const tel = box.querySelector('.tel');
+  if (phone === '없음') tel.textContent = phone;
   else {
     const a = document.createElement('a');
     a.href = `tel:${phone.replace(/[^\d+]/g, '')}`;
     a.textContent = phone;
-    $('sheet-phone').appendChild(a);
+    tel.appendChild(a);
   }
   const links = navLinks(s, PAGE_URL, IS_ANDROID);
-  for (const app of ['naver', 'kakao', 'tmap']) {
-    const a = $(`nav-${app}`);
-    a.href = links[app].primary;
-    a.onclick = (e) => {
+  for (const a of box.querySelectorAll('.nav-btn')) {
+    const link = links[a.dataset.app];
+    a.href = link.primary;
+    a.addEventListener('click', (e) => {
       if (IS_ANDROID) return; // intent URL이 앱이 없을 때 알아서 대체 주소로 간다
       e.preventDefault();
-      openWithFallback(links[app].primary, links[app].fallback);
-    };
+      openWithFallback(link.primary, link.fallback);
+    });
   }
-  $('sheet').hidden = false;
+  return box;
 }
 
 function openWithFallback(appUrl, fallback) {
@@ -158,12 +229,6 @@ function openWithFallback(appUrl, fallback) {
   }, 1500);
   document.addEventListener('visibilitychange', () => clearTimeout(timer), { once: true });
   location.href = appUrl;
-}
-
-function closeSheet() {
-  $('sheet').hidden = true;
-  state.selected = null;
-  refreshPins();
 }
 
 // ---------- 공유 ----------
@@ -236,9 +301,8 @@ window.addEventListener('beforeinstallprompt', (e) => {
 async function start() {
   for (const b of document.querySelectorAll('.chips button')) b.addEventListener('click', () => setMode(b.dataset.mode));
   $('share').addEventListener('click', share);
-  $('sheet-close').addEventListener('click', closeSheet);
-  $('sheet').addEventListener('click', (e) => { if (e.target === $('sheet')) closeSheet(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
+  for (const b of document.querySelectorAll('.fuel button')) b.addEventListener('click', () => setFuel(b.dataset.fuel));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') deselect(); });
 
   const [origin] = await Promise.all([locate(), loadData().catch((e) => {
     $('list').innerHTML = `<li class="empty">주유소 정보를 불러오지 못했어요. (${e.message})</li>`;

@@ -28,42 +28,31 @@
   </header>
 
   <main>
-    <div id="map" class="map" role="region" aria-label="지도"></div>
-
-    <nav class="chips" aria-label="정렬">
-      <button type="button" data-mode="distance">거리순</button>
-      <button type="button" data-mode="gasoline">휘발유 최저가</button>
-      <button type="button" data-mode="diesel">경유 최저가</button>
-    </nav>
-
-    <p id="notice" class="notice" hidden></p>
-    <ul id="list" class="list" aria-live="polite"></ul>
-
-    <footer class="foot">
-      <p id="source"></p>
-      <p>정확한 가맹·캐시백 여부는 온통대전 앱에서 확인해 주세요.</p>
-      <p><a href="about.html">이용 안내</a> · <a href="privacy.html">개인정보처리방침</a></p>
-    </footer>
-  </main>
-
-  <div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-name" hidden>
-    <div class="sheet-card">
-      <button id="sheet-close" class="sheet-close" type="button" aria-label="닫기">×</button>
-      <h2 id="sheet-name"></h2>
-      <p id="sheet-badge" class="badge"></p>
-      <table class="prices" id="sheet-prices"></table>
-      <dl class="info">
-        <dt>주소</dt><dd id="sheet-address"></dd>
-        <dt>전화</dt><dd id="sheet-phone"></dd>
-      </dl>
-      <p class="nav-label">길안내 앱으로 보내기</p>
-      <div class="nav">
-        <a id="nav-naver" class="nav-btn naver" href="#">네이버지도</a>
-        <a id="nav-kakao" class="nav-btn kakao" href="#">카카오맵</a>
-        <a id="nav-tmap" class="nav-btn tmap" href="#">티맵</a>
+    <div class="map-wrap">
+      <div id="map" class="map" role="region" aria-label="지도"></div>
+      <div class="fuel" role="group" aria-label="지도에 표시할 가격">
+        <button type="button" data-fuel="gasoline" aria-pressed="true">휘발유</button>
+        <button type="button" data-fuel="diesel" aria-pressed="false">경유</button>
       </div>
     </div>
-  </div>
+
+    <section id="panel" class="panel">
+      <nav class="chips" aria-label="정렬">
+        <button type="button" data-mode="distance">거리순</button>
+        <button type="button" data-mode="gasoline">휘발유 최저가</button>
+        <button type="button" data-mode="diesel">경유 최저가</button>
+      </nav>
+
+      <p id="notice" class="notice" hidden></p>
+      <ul id="list" class="list" aria-live="polite"></ul>
+
+      <footer class="foot">
+        <p id="source"></p>
+        <p>정확한 가맹·캐시백 여부는 온통대전 앱에서 확인해 주세요.</p>
+        <p><a href="about.html">이용 안내</a> · <a href="privacy.html">개인정보처리방침</a></p>
+      </footer>
+    </section>
+  </main>
 
   <div id="install" class="install" role="dialog" aria-live="polite" hidden>
     <p class="install-q">해당 페이지를 홈 화면에 추가할까요?</p>

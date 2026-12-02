@@ -102,3 +102,26 @@ const WEEK = 7 * 86400000;
 export function shouldAsk(lastDismissMs, nowMs) {
   return !lastDismissMs || nowMs - lastDismissMs >= WEEK;
 }
+
+// 지도 연료 스위치(휘발유/경유)와 목록 정렬을 맞춘다: 최저가 정렬은 연료를 따라가고 거리순은 그대로.
+export function fuelForMode(mode, fuel) {
+  return mode === 'gasoline' || mode === 'diesel' ? mode : fuel;
+}
+
+export function modeForFuel(mode, fuel) {
+  return mode === 'distance' ? mode : fuel;
+}
+
+export function pinLabel(s, fuel) {
+  const p = s.prices?.[fuel];
+  return p == null ? s.name.slice(0, 6) : formatPrice(p).replace('원', '');
+}
+
+// 주유소를 화면 한가운데 두면서 내 위치도 보이게: 내 위치와 주유소 맞은편 점을 함께 담는 범위.
+// 내 위치가 없거나 너무 멀면(maxKm 초과) points는 null — 주유소만 가운데로.
+export function focusBox(st, origin, maxKm = 30) {
+  const center = { lat: st.lat, lng: st.lng };
+  if (!origin || distanceKm(origin, st) > maxKm) return { center, points: null };
+  const mirror = { lat: 2 * st.lat - origin.lat, lng: 2 * st.lng - origin.lng };
+  return { center, points: [{ lat: origin.lat, lng: origin.lng }, mirror] };
+}

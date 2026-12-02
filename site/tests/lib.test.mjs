@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   distanceKm, sortStations, effectivePrice, formatPrice, formatDistance, orNone,
-  navLinks, installMode, shouldAsk,
+  navLinks, installMode, shouldAsk, fuelForMode, modeForFuel, pinLabel, focusBox,
 } from '../lib.js';
 
 const CITY_HALL = { lat: 36.3504, lng: 127.3845 };
@@ -91,4 +91,31 @@ test('shouldAsk: 거절 후 7일 동안 묻지 않음', () => {
   assert.equal(shouldAsk(null, now), true);
   assert.equal(shouldAsk(now - 6 * day, now), false);
   assert.equal(shouldAsk(now - 8 * day, now), true);
+});
+
+test('지도 연료 스위치와 정렬: 최저가 정렬은 연료를 따라가고 거리순은 그대로', () => {
+  assert.equal(fuelForMode('diesel', 'gasoline'), 'diesel');
+  assert.equal(fuelForMode('gasoline', 'diesel'), 'gasoline');
+  assert.equal(fuelForMode('distance', 'diesel'), 'diesel');
+  assert.equal(modeForFuel('gasoline', 'diesel'), 'diesel');
+  assert.equal(modeForFuel('diesel', 'gasoline'), 'gasoline');
+  assert.equal(modeForFuel('distance', 'diesel'), 'distance');
+});
+
+test('pinLabel: 고른 연료 가격, 없으면 상호 앞 6글자', () => {
+  const s = { name: '유성바이오충전소', prices: { gasoline: 1650, diesel: null, lpg: 1050 } };
+  assert.equal(pinLabel(s, 'gasoline'), '1,650');
+  assert.equal(pinLabel(s, 'diesel'), '유성바이오충');
+});
+
+test('focusBox: 주유소가 한가운데, 내 위치와 그 반대편 점을 함께 담는다', () => {
+  const st = { lat: 36.35, lng: 127.38 };
+  const me = { lat: 36.36, lng: 127.40 };
+  const box = focusBox(st, me);
+  assert.deepEqual(box.center, st);
+  const [a, b] = box.points;
+  assert.deepEqual(a, me);
+  assert.ok(Math.abs(b.lat - 36.34) < 1e-9 && Math.abs(b.lng - 127.36) < 1e-9);
+  assert.equal(focusBox(st, null).points, null);
+  assert.equal(focusBox(st, { lat: 37.5665, lng: 126.978 }).points, null); // 서울: 너무 멀면 주유소만
 });

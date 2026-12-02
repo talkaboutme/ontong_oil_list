@@ -12,7 +12,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); padding-top: calc(var(--ad-h) + var(--bar-h)); }
+body { margin: 0; background: var(--bg); padding-top: calc(var(--ad-h) + var(--bar-h)); overflow: hidden; }
 body[data-ad="1"] { --ad-h: 60px; }
 button { font: inherit; cursor: pointer; }
 
@@ -36,11 +36,24 @@ body[data-ad="1"] .ad {
   background: rgba(255, 255, 255, .16); color: #fff; font-size: 14px;
 }
 
-main { max-width: 720px; margin: 0 auto; }
-.map { height: 45vh; min-height: 260px; background: #dde5e3; }
+/* 지도는 늘 화면 위쪽에 고정, 아래 목록 칸만 스크롤 */
+main {
+  display: flex; flex-direction: column; max-width: 720px; margin: 0 auto;
+  height: calc(100vh - var(--ad-h) - var(--bar-h));
+  height: calc(100dvh - var(--ad-h) - var(--bar-h));
+}
+.map-wrap { position: relative; flex: 0 0 42%; min-height: 220px; }
+.map { position: absolute; inset: 0; z-index: 0; background: #dde5e3; }
+.fuel {
+  position: absolute; top: 10px; right: 10px; z-index: 1; display: flex; padding: 3px;
+  border-radius: 999px; background: #fff; box-shadow: 0 1px 6px rgba(0, 0, 0, .25);
+}
+.fuel button { padding: 7px 14px; border: 0; border-radius: 999px; background: none; color: var(--muted); font-size: 14px; font-weight: 600; }
+.fuel button[aria-pressed="true"] { background: var(--teal); color: #fff; }
+.panel { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 
 .chips {
-  position: sticky; top: calc(var(--ad-h) + var(--bar-h)); z-index: 10;
+  position: sticky; top: 0; z-index: 10;
   display: flex; gap: 8px; padding: 10px 12px; background: var(--bg); overflow-x: auto;
 }
 .chips button {
@@ -57,7 +70,10 @@ main { max-width: 720px; margin: 0 auto; }
   margin-bottom: 8px; padding: 12px 14px; border-radius: 12px; background: #fff;
   border: 1px solid var(--line); cursor: pointer;
 }
+.item { scroll-margin-top: 58px; }
 .item:active { background: var(--teal-soft); }
+.item.on { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
+.item .detail { grid-column: 1 / -1; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line); cursor: default; }
 .item .name { font-weight: 600; font-size: 15px; }
 .item .dist { color: var(--muted); font-size: 13px; text-align: right; }
 .item .meta { grid-column: 1 / -1; color: var(--muted); font-size: 13px; }
@@ -71,22 +87,19 @@ main { max-width: 720px; margin: 0 auto; }
 
 /* 지도 표시 */
 .pin {
-  transform: translateY(-50%); padding: 3px 7px; border-radius: 10px; background: var(--teal); color: #fff;
+  position: relative; transform: translateY(-50%); padding: 3px 7px; border-radius: 10px; background: var(--teal); color: #fff;
   font-size: 12px; font-weight: 700; white-space: nowrap; box-shadow: 0 1px 4px rgba(0, 0, 0, .3); cursor: pointer;
 }
 .pin.none { background: #8a9499; }
-.pin.on { background: #e8590c; z-index: 2; }
+/* 고른 주유소: 크게, 아래 꼬리를 달아 자리에 꽂힌 핀처럼 */
+.pin.on { background: #e8590c; padding: 5px 10px; font-size: 14px; transform: translateY(-70%); box-shadow: 0 2px 8px rgba(0, 0, 0, .4); }
+.pin.on::after {
+  content: ""; position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%);
+  border: 7px solid transparent; border-bottom: 0; border-top-color: #e8590c;
+}
 .me { width: 16px; height: 16px; border-radius: 50%; background: #1971c2; border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(25, 113, 194, .25); }
 
-/* 상세 시트 */
-.sheet { position: fixed; inset: 0; z-index: 40; display: flex; align-items: flex-end; justify-content: center; background: rgba(0, 0, 0, .35); }
-.sheet[hidden] { display: none; }
-.sheet-card {
-  position: relative; width: 100%; max-width: 720px; max-height: 85vh; overflow: auto;
-  padding: 20px 18px calc(18px + env(safe-area-inset-bottom)); border-radius: 18px 18px 0 0; background: #fff;
-}
-.sheet-close { position: absolute; top: 8px; right: 10px; border: 0; background: none; font-size: 28px; color: var(--muted); }
-.sheet h2 { margin: 0 32px 6px 0; font-size: 19px; }
+/* 고른 주유소 상세 (목록 안에서 펼침) */
 .badge { display: inline-block; margin: 0 0 12px; padding: 3px 8px; border-radius: 6px; background: var(--teal-soft); color: var(--teal); font-size: 12px; font-weight: 700; }
 .prices { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 14px; }
 .prices th { text-align: left; font-weight: 400; color: var(--muted); padding: 6px 0; }
