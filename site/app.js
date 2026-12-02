@@ -90,11 +90,13 @@ function focusMap(s) {
     const bounds = new maps.LatLngBounds();
     for (const p of points) bounds.extend(new maps.LatLng(p.lat, p.lng));
     state.map.setBounds(bounds, 48, 48, 48, 48);
-    if (state.map.getLevel() < 4) state.map.setLevel(4);
-  } else if (state.map.getLevel() > 6) {
-    state.map.setLevel(6);
   }
   state.map.setCenter(c);
+  const level = state.map.getLevel();
+  if (points && level < 4) state.map.setLevel(4, { anchor: c });  // 너무 가까우면 조금 넓게
+  else if (!points && level > 6) state.map.setLevel(6, { anchor: c });  // 너무 멀리서 보고 있었으면 가까이
+  // 축척 변경이 한 박자 늦게 끝나는 경우가 있어 다음 프레임에 한 번 더 가운데로
+  requestAnimationFrame(() => state.map.setCenter(c));
 }
 
 // ---------- 목록 ----------
