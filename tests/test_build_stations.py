@@ -136,3 +136,10 @@ def test_partners_registered_twice_for_one_station_become_one_pin():
     out = bs.build(partners, {}, details, lambda a: (36.36, 127.33), rate=13, prices_at="t", scanned_at="s")
     assert [s["name"] for s in out["stations"]] == ["가수원셀프주유소", "좌표만"]
     assert out["report"]["merged"] == 2
+
+
+def test_prices_fresh_skips_refetch_within_window():
+    assert bs.prices_fresh("2026-12-02T09:00:00+09:00", "2026-12-02T10:30:00+09:00", 120) is True
+    assert bs.prices_fresh("2026-12-02T09:00:00+09:00", "2026-12-02T11:30:00+09:00", 120) is False
+    assert bs.prices_fresh(None, "2026-12-02T10:30:00+09:00", 120) is False
+    assert bs.prices_fresh("2026-12-02T09:00:00+09:00", "2026-12-02T09:10:00+09:00", 0) is False

@@ -46,6 +46,8 @@ jobs:
         env:
           OPINET_KEY: ${{ secrets.OPINET_KEY }}
           KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
+          # 코드 push로 도는 배포는 2시간 안에 받은 가격이 있으면 오피넷을 부르지 않는다
+          PRICE_MIN_AGE_MIN: ${{ github.event_name == 'push' && '120' || '0' }}
         run: python scripts/build_stations.py
       - name: 설정 넣기
         env:

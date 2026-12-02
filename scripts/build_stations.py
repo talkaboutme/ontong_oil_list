@@ -106,6 +106,16 @@ def price_targets(partners, details):
     return pts, lpg
 
 
+def prices_fresh(prices_at, now, minutes):
+    """코드만 바꿔 배포할 때는 최근 가격을 다시 받지 않는다 (오피넷 하루 한도 아끼기)."""
+    if not prices_at or minutes <= 0:
+        return False
+    try:
+        return datetime.fromisoformat(now) - datetime.fromisoformat(prices_at) < timedelta(minutes=minutes)
+    except ValueError:
+        return False
+
+
 def _uncovered(points, centers, radius=4800):
     return [p for p in points if all(math.dist(p, c) > radius for c in centers)]
 
@@ -248,8 +258,12 @@ def main():
 
     pts, lpg = price_targets(partners["stations"], details)
     centers, lpg_centers = opinet.cover_centers(pts), opinet.cover_centers(lpg)
-    stations, ok = opinet.fetch_prices(fetch, centers, lpg_centers, budget)
     disc = state.setdefault("discovery", {})
+    if prices_fresh(state.get("prices_at"), now, int(os.environ.get("PRICE_MIN_AGE_MIN") or 0)):
+        stations, ok = {}, False
+        print("::notice title=opinet::최근에 받은 가격이 있어 이번 배포에서는 오피넷을 부르지 않음")
+    else:
+        stations, ok = opinet.fetch_prices(fetch, centers, lpg_centers, budget)
     if ok:
         known = len(details)
         details = opinet.discover(fetch, details, disc, budget, reserve=RESERVE, now=now)
