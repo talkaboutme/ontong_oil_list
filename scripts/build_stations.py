@@ -259,7 +259,8 @@ def main():
     pts, lpg = price_targets(partners["stations"], details)
     centers, lpg_centers = opinet.cover_centers(pts), opinet.cover_centers(lpg)
     disc = state.setdefault("discovery", {})
-    if prices_fresh(state.get("prices_at"), now, int(os.environ.get("PRICE_MIN_AGE_MIN") or 0)):
+    skipped = prices_fresh(state.get("prices_at"), now, int(os.environ.get("PRICE_MIN_AGE_MIN") or 0))
+    if skipped:
         stations, ok = {}, False
         print("::notice title=opinet::최근에 받은 가격이 있어 이번 배포에서는 오피넷을 부르지 않음")
     else:
@@ -275,7 +276,8 @@ def main():
                 stations.setdefault(uid, st)
     if stations:
         state["prices_at"] = now
-    print(f"::notice title=opinet::가격 {len(stations)}곳 ({'정상' if ok else '한도 소진 또는 오류로 중단, 직전 가격 유지'}), "
+    status = "건너뜀, 직전 가격 유지" if skipped else ("정상" if ok else "한도 소진 또는 오류로 중단, 직전 가격 유지")
+    print(f"::notice title=opinet::가격 {len(stations)}곳 ({status}), "
           f"오늘 호출 {state['calls']}/{budget.cap}, 탐색 {len(disc.get('done', []))}/{2 * len(opinet.daejeon_grid())}, "
           f"상세 대기 {len(disc.get('pending', []))}, 상세 {len(details)}곳")
     stations = merge_last(stations, last)

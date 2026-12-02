@@ -1,6 +1,6 @@
 import {
   sortStations, effectivePrice, formatPrice, formatDistance, orNone, navLinks, installMode, shouldAsk,
-  pinLabel, focusBox, sellsFuel, FUELS, sheetStop, locationStatus, installHelp, anchorInsets, onLateLocation, locateWithRetry, geoErrorText,
+  pinLabel, focusBox, sellsFuel, FUELS, telHref, sheetStop, locationStatus, installHelp, anchorInsets, onLateLocation, locateWithRetry, geoErrorText,
 } from './lib.js';
 
 const CITY_HALL = { lat: 36.3504, lng: 127.3845 };
@@ -306,16 +306,36 @@ function detailEl(s) {
     + '<a class="nav-btn naver" data-app="naver" href="#">네이버지도</a>'
     + '<a class="nav-btn kakao" data-app="kakao" href="#">카카오맵</a>'
     + '<a class="nav-btn tmap" data-app="tmap" href="#">티맵</a></div>';
-  box.querySelector('.addr').textContent = orNone(s.address);
-  const phone = orNone(s.phone);
+  // 주소: 주소를 누르거나 옆 '복사'를 누르면 복사 (길안내 앱에 붙여 넣기용)
+  const addr = box.querySelector('.addr');
+  if (s.address) {
+    const text = document.createElement('button');
+    text.type = 'button';
+    text.className = 'addr-text';
+    text.textContent = s.address;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'copy-btn';
+    btn.textContent = '복사';
+    const copy = async () => {
+      const ok = await copyText(s.address);
+      toast(ok ? '주소를 복사했어요. 길안내 앱 검색창에 붙여 넣으세요.' : '복사하지 못했어요. 주소를 길게 눌러 복사해 주세요.');
+    };
+    text.addEventListener('click', copy);
+    btn.addEventListener('click', copy);
+    addr.append(text, btn);
+  } else addr.textContent = '없음';
+  // 전화: 누르면 전화 앱으로
   const tel = box.querySelector('.tel');
-  if (phone === '없음') tel.textContent = phone;
-  else {
+  const href = telHref(s.phone);
+  if (href) {
     const a = document.createElement('a');
-    a.href = `tel:${phone.replace(/[^\d+]/g, '')}`;
-    a.textContent = phone;
+    a.className = 'call-btn';
+    a.href = href;
+    a.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg>';
+    a.append(` ${s.phone} 전화 걸기`);
     tel.appendChild(a);
-  }
+  } else tel.textContent = '없음';
   const links = navLinks(s, PAGE_URL, IS_ANDROID);
   for (const a of box.querySelectorAll('.nav-btn')) {
     const link = links[a.dataset.app];
@@ -327,6 +347,23 @@ function detailEl(s) {
     });
   }
   return box;
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch { /* 권한·구형 브라우저면 아래 방법으로 */ }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch { ok = false; }
+  ta.remove();
+  return ok;
 }
 
 function openWithFallback(appUrl, fallback) {

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   distanceKm, sortStations, effectivePrice, formatPrice, formatDistance, orNone,
-  navLinks, installMode, shouldAsk, pinLabel, focusBox, sellsFuel, FUELS, sheetStop, locationStatus, installHelp, anchorInsets, onLateLocation, locateWithRetry, geoErrorText,
+  navLinks, installMode, shouldAsk, pinLabel, focusBox, sellsFuel, FUELS, telHref, sheetStop, locationStatus, installHelp, anchorInsets, onLateLocation, locateWithRetry, geoErrorText,
 } from '../lib.js';
 
 const CITY_HALL = { lat: 36.3504, lng: 127.3845 };
@@ -64,8 +64,11 @@ test('navLinks: 아이폰 등 — 앱 스킴 + 대체 주소', () => {
   assert.match(l.naver.primary, /appname=https%3A%2F%2Ftalkaboutme/);
   assert.equal(l.kakao.fallback, `https://map.kakao.com/link/to/${encodeURIComponent(st.name)},36.30123,127.35456`);
   assert.match(l.kakao.primary, /^kakaomap:\/\/route\?ep=36\.30123,127\.35456&by=CAR$/);
+  // 티맵: 안드로이드는 goalname/goalx/goaly만 목적지로 받는다 (rGo… 는 iOS 옛 방식이라 함께 둔다)
+  assert.match(l.tmap.primary, /^tmap:\/\/route\?goalname=/);
+  assert.match(l.tmap.primary, /goalx=127\.35456/);
+  assert.match(l.tmap.primary, /goaly=36\.30123/);
   assert.match(l.tmap.primary, /rGoX=127\.35456/);
-  assert.match(l.tmap.primary, /rGoY=36\.30123/);
   assert.match(l.tmap.fallback, /apps\.apple\.com/);
 });
 
@@ -74,6 +77,7 @@ test('navLinks: 안드로이드 — intent URL에 패키지와 대체 주소', (
   assert.match(l.naver.primary, /^intent:\/\/route\/car\?.*#Intent;scheme=nmap;.*package=com\.nhn\.android\.nmap;S\.browser_fallback_url=.*;end$/);
   assert.match(l.kakao.primary, /package=net\.daum\.android\.map/);
   assert.match(l.tmap.primary, /package=com\.skt\.tmap\.ku/);
+  assert.match(l.tmap.primary, /^intent:\/\/route\?goalname=.*goalx=127\.35456.*goaly=36\.30123/);
   assert.match(l.tmap.fallback, /play\.google\.com/);
 });
 
@@ -192,4 +196,11 @@ test('geoErrorText: 위치 실패 이유별 안내', () => {
   assert.match(geoErrorText(2), /위치 서비스/);
   assert.match(geoErrorText(3), /시간/);
   assert.match(geoErrorText('unsupported'), /지원하지 않/);
+});
+
+test('telHref: 전화번호를 누르면 바로 걸 수 있는 링크로', () => {
+  assert.equal(telHref('042-626-6626'), 'tel:0426266626');
+  assert.equal(telHref('1588-5299'), 'tel:15885299');
+  assert.equal(telHref(null), null);
+  assert.equal(telHref('없음'), null);
 });

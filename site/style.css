@@ -133,8 +133,19 @@ main { position: fixed; left: 0; right: 0; top: calc(var(--ad-h) + var(--bar-h) 
 .prices td.cb { color: var(--teal); }
 .info { display: grid; grid-template-columns: 48px 1fr; gap: 6px 8px; margin: 0 0 14px; font-size: 14px; }
 .info dt { color: var(--muted); }
-.info dd { margin: 0; }
+.info dt { align-self: center; }
+.info dd { margin: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .info a { color: var(--teal); }
+.addr-text {
+  padding: 0; border: 0; background: none; color: var(--ink, #1d2327); font: inherit; text-align: left;
+  text-decoration: underline dotted #9aa5ab; text-underline-offset: 3px; cursor: copy;
+}
+.copy-btn, .call-btn {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px;
+  border: 1px solid var(--teal); background: #fff; color: var(--teal); font-size: 13px; font-weight: 600; text-decoration: none;
+}
+.call-btn { padding: 6px 12px; }
+.copy-btn:active, .call-btn:active { background: var(--teal-soft); }
 .nav-label { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
 .nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .nav-btn { padding: 12px 0; border-radius: 10px; text-align: center; text-decoration: none; font-weight: 700; font-size: 14px; }

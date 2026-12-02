@@ -72,7 +72,8 @@ export function navLinks(st, pageUrl, isAndroid) {
   const schemes = {
     naver: [`nmap://route/car?dlat=${lat}&dlng=${lng}&dname=${name}&appname=${encodeURIComponent(pageUrl)}`, naverWeb],
     kakao: [`kakaomap://route?ep=${lat},${lng}&by=CAR`, kakaoWeb],
-    tmap: [`tmap://route?rGoName=${name}&rGoX=${lng}&rGoY=${lat}`, null],
+    // 티맵 안드로이드는 goalname/goalx/goaly만 목적지로 읽는다. rGo… 는 예전 iOS 방식이라 함께 둔다
+    tmap: [`tmap://route?goalname=${name}&goalx=${lng}&goaly=${lat}&rGoName=${name}&rGoX=${lng}&rGoY=${lat}`, null],
   };
   const out = {};
   for (const [app, [scheme, web]] of Object.entries(schemes)) {
@@ -205,4 +206,10 @@ export function geoErrorText(code) {
     case 'unsupported': return '이 브라우저는 위치 기능을 지원하지 않아요.';
     default: return '위치를 받지 못했어요. 잠시 뒤 다시 시도해 주세요.';
   }
+}
+
+// 전화번호 → 누르면 전화 앱으로 넘어가는 tel: 링크 (번호가 없으면 null)
+export function telHref(phone) {
+  const digits = (phone || '').replace(/[^\d+]/g, '');
+  return digits.length >= 7 ? `tel:${digits}` : null;
 }
