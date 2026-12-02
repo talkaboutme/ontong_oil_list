@@ -92,7 +92,7 @@ main {
 }
 .pin.none { background: #8a9499; }
 /* 고른 주유소: 크게, 아래 꼬리를 달아 자리에 꽂힌 핀처럼 */
-.pin.on { background: #e8590c; padding: 5px 10px; font-size: 14px; transform: translateY(-70%); box-shadow: 0 2px 8px rgba(0, 0, 0, .4); }
+.pin.on { background: #e8590c; padding: 5px 10px; font-size: 14px; transform: translateY(-7px); box-shadow: 0 2px 8px rgba(0, 0, 0, .4); }
 .pin.on::after {
   content: ""; position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%);
   border: 7px solid transparent; border-bottom: 0; border-top-color: #e8590c;
