@@ -44,8 +44,8 @@ def main():
     (dst / ".nojekyll").write_text("")
     key = os.environ.get("KAKAO_JS_KEY")
     client, slot = os.environ.get("ADSENSE_CLIENT"), os.environ.get("ADSENSE_SLOT")
-    idx = dst / "index.html"
-    idx.write_text(render(idx.read_text(encoding="utf-8"), key, client, slot), encoding="utf-8")
+    for page in dst.glob("*.html"):  # 모든 페이지에 카카오 키·애드센스 코드 (이용 안내·개인정보 페이지 포함)
+        page.write_text(render(page.read_text(encoding="utf-8"), key, client, slot), encoding="utf-8")
     ads = "배너 켜짐" if _ok(SAFE_CLIENT, client) and _ok(SAFE_SLOT, slot) else ("사이트 확인 코드만" if _ok(SAFE_CLIENT, client) else "꺼짐")
     print(f"::notice title=site::카카오 키 {'있음' if _ok(SAFE_KEY, key) else '없음(지도 안 뜸)'}, 광고 {ads}")
     if not (dst / "data" / "stations.json").exists():
