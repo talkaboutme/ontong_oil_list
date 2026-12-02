@@ -181,9 +181,9 @@ export function onLateLocation({ mapTouched, selected, modeTouched }) {
 // 내 위치 받기: 먼저 빠른 대략 위치(와이파이·기지국), 시간 초과나 위치 없음이면 정밀 위치(GPS)로 한 번 더.
 // get(options)는 {lat, lng}로 풀리거나 {code}로 거절되는 함수. 결과: {pos} 또는 {error: 코드}
 export async function locateWithRetry(get) {
-  const tries = [ // 합쳐서 10초 안 (권한 창이 떠 있는 시간은 브라우저가 따로 세지 않으므로 화면 쪽에서도 10초로 끊는다)
-    { enableHighAccuracy: false, timeout: 4000, maximumAge: 300000 },
-    { enableHighAccuracy: true, timeout: 6000, maximumAge: 0 },
+  const tries = [ // 합쳐서 30초 (권한 창이 떠 있는 시간은 브라우저가 따로 세지 않으므로 화면 쪽에서도 30초로 끊는다)
+    { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 },
+    { enableHighAccuracy: true, timeout: 22000, maximumAge: 0 },
   ];
   let error = null;
   for (const opts of tries) {

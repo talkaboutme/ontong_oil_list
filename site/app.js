@@ -39,8 +39,8 @@ async function loadData() {
 
 // ---------- 위치 ----------
 // 결과: {pos: {lat, lng}} 또는 {error: 1 권한 거부 | 2 위치 알 수 없음 | 3 시간 초과 | 'unsupported'}
-// 10초 안에 못 찾으면 기다리지 않고 '시간 초과'로 돌려준다. 그 뒤에라도 위치가 오면(권한 창을 늦게 눌렀을 때 등) onLate로 알려 준다.
-const GEO_DEADLINE = 10000;
+// 30초 안에 못 찾으면 기다리지 않고 '시간 초과'로 돌려준다. 그 뒤에라도 위치가 오면(권한 창을 늦게 눌렀을 때 등) onLate로 알려 준다.
+const GEO_DEADLINE = 30000;
 async function locate(onLate) {
   if (!navigator.geolocation) return { error: 'unsupported' };
   geoStatus(true);
@@ -58,7 +58,7 @@ async function locate(onLate) {
   return r;
 }
 
-// 지도 한가운데 '내 위치 찾는 중…' (화면을 막지 않는 안내)
+// 내 위치 버튼 옆 '내 위치 찾는 중…' (화면을 막지 않는 안내)
 function geoStatus(on) {
   $('geo-status').hidden = !on;
   $('locate').classList.toggle('on', on);
@@ -698,7 +698,7 @@ async function start() {
   });
 
   // 지도는 내 위치를 기다리지 않고 바로 띄운다 (위치 응답은 몇 초~권한 창을 누를 때까지 걸릴 수 있음)
-  // 지도·목록은 위치와 상관없이 바로 쓴다. 위치는 최대 10초 찾고, 못 찾으면 대전시청 기준으로 (늦게 오면 그때 반영)
+  // 지도·목록은 위치와 상관없이 바로 쓴다. 위치는 최대 30초 찾고, 못 찾으면 대전시청 기준으로 (늦게 오면 그때 반영)
   const locating = locOff() ? Promise.resolve({}) : locate(applyStartLocation);
   loadingText('주유소 정보를 불러오는 중…');
   await loadData().catch((e) => {

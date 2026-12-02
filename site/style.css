@@ -199,11 +199,11 @@ main { position: fixed; left: 0; right: 0; top: calc(var(--ad-h) + var(--bar-h) 
 .item .meta .cb b { font-weight: 700; }
 .item .meta.other { font-size: 12px; color: var(--muted); }
 
-/* 내 위치 찾는 동안 지도 한가운데 안내 (눌러도 지도는 그대로 움직인다) */
+/* 내 위치 찾는 동안 내 위치 버튼 바로 왼쪽 안내 (눌러도 지도는 그대로 움직인다) */
 .geo-status {
-  position: absolute; left: 50%; top: 56%; z-index: 3; transform: translate(-50%, -50%);
-  display: flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px;
-  background: rgba(29, 35, 39, .82); color: #fff; font-size: 14px; font-weight: 600; pointer-events: none;
+  position: absolute; right: 60px; bottom: 30px; z-index: 3; white-space: nowrap;
+  display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
+  background: rgba(25, 113, 194, .92); color: #fff; font-size: 14px; font-weight: 600; pointer-events: none;
 }
 .geo-status[hidden] { display: none; }
 .spinner.small { width: 16px; height: 16px; border-width: 3px; border-color: rgba(255, 255, 255, .35); border-top-color: #fff; }
