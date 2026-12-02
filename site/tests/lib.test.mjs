@@ -204,3 +204,10 @@ test('telHref: 전화번호를 누르면 바로 걸 수 있는 링크로', () =>
   assert.equal(telHref(null), null);
   assert.equal(telHref('없음'), null);
 });
+
+test('locateWithRetry: 두 번 시도의 제한 시간을 합쳐 10초 안', async () => {
+  const opts = [];
+  await locateWithRetry((o) => { opts.push(o); return Promise.reject({ code: 3 }); });
+  assert.equal(opts.length, 2);
+  assert.ok(opts[0].timeout + opts[1].timeout <= 10000);
+});

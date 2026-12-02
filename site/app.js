@@ -39,15 +39,29 @@ async function loadData() {
 
 // ---------- 위치 ----------
 // 결과: {pos: {lat, lng}} 또는 {error: 1 권한 거부 | 2 위치 알 수 없음 | 3 시간 초과 | 'unsupported'}
-async function locate() {
+// 10초 안에 못 찾으면 기다리지 않고 '시간 초과'로 돌려준다. 그 뒤에라도 위치가 오면(권한 창을 늦게 눌렀을 때 등) onLate로 알려 준다.
+const GEO_DEADLINE = 10000;
+async function locate(onLate) {
   if (!navigator.geolocation) return { error: 'unsupported' };
-  const r = await locateWithRetry((opts) => new Promise((ok, no) => navigator.geolocation.getCurrentPosition(
+  geoStatus(true);
+  const search = locateWithRetry((opts) => new Promise((ok, no) => navigator.geolocation.getCurrentPosition(
     (p) => ok({ lat: p.coords.latitude, lng: p.coords.longitude }),
     (e) => no({ code: e.code }),
     opts,
   )));
+  let timedOut = false;
+  const timer = new Promise((ok) => setTimeout(() => { timedOut = true; ok({ error: 3 }); }, GEO_DEADLINE));
+  const r = await Promise.race([search, timer]);
+  geoStatus(false);
+  if (timedOut && onLate) search.then((late) => { if (late.pos) { state.geoError = null; onLate(late.pos); } });
   state.geoError = r.pos ? null : r.error;
   return r;
+}
+
+// 지도 한가운데 '내 위치 찾는 중…' (화면을 막지 않는 안내)
+function geoStatus(on) {
+  $('geo-status').hidden = !on;
+  $('locate').classList.toggle('on', on);
 }
 
 const GEO_SHORT = { 1: '위치 권한이 막혀 있어', 2: '기기 위치 서비스가 꺼져 있어', 3: '위치를 찾지 못해' };
@@ -145,15 +159,16 @@ function showNotice() {
 
 // 내 위치 버튼: 누르는 것 자체가 위치를 쓰겠다는 뜻이므로 꺼 두었어도 다시 켜고, 지도를 내 위치로
 async function goToMe() {
-  const btn = $('locate');
-  btn.classList.add('on');
   store.set(LOC_OFF, 0);
-  const { pos: o, error } = await locate();
-  btn.classList.remove('on');
+  const { pos: o, error } = await locate(centerOnMe);
   if (!o) {
     showNotice();
     return toast(geoErrorText(error));
   }
+  centerOnMe(o);
+}
+
+function centerOnMe(o) {
   applyOrigin(o);
   if (state.map) {
     const { maps } = window.kakao;
@@ -614,7 +629,7 @@ async function toggleLocation() {
   $('loc-toggle').setAttribute('aria-checked', 'true');
   $('loc-status').textContent = '내 위치를 찾는 중…';
   $('loc-status').classList.remove('warn');
-  const { pos: o, error } = await locate();
+  const { pos: o, error } = await locate((late) => { applyOrigin(late); refreshSettings(); });
   if (o) {
     applyOrigin(o);
     toast('위치 사용을 켰어요. 가까운 순으로 보여 드려요.');
@@ -648,6 +663,22 @@ window.addEventListener('appinstalled', () => {
 });
 
 // ---------- 시작 ----------
+// 처음 들어올 때 받은 내 위치 반영: 사용자가 이미 지도를 움직였거나 정렬을 바꿨으면 그 선택을 존중
+function applyStartLocation(o) {
+  const first = !state.origin;
+  state.origin = o;
+  $('notice').hidden = true;
+  showMe();
+  const follow = onLateLocation(state);
+  if (first && follow.distance) setMode('distance');
+  else render();
+  if (follow.recenter && state.map) {
+    const c = new window.kakao.maps.LatLng(o.lat, o.lng);
+    state.map.setCenter(c);
+    state.map.setLevel(6, { anchor: c });
+  }
+}
+
 async function start() {
   for (const b of document.querySelectorAll('.chips button')) b.addEventListener('click', () => { state.modeTouched = true; setMode(b.dataset.mode); });
   $('share').addEventListener('click', share);
@@ -667,8 +698,8 @@ async function start() {
   });
 
   // 지도는 내 위치를 기다리지 않고 바로 띄운다 (위치 응답은 몇 초~권한 창을 누를 때까지 걸릴 수 있음)
-  const locating = locOff() ? Promise.resolve({}) : locate();
-  if (!locOff()) $('locate').classList.add('on');
+  // 지도·목록은 위치와 상관없이 바로 쓴다. 위치는 최대 10초 찾고, 못 찾으면 대전시청 기준으로 (늦게 오면 그때 반영)
+  const locating = locOff() ? Promise.resolve({}) : locate(applyStartLocation);
   loadingText('주유소 정보를 불러오는 중…');
   await loadData().catch((e) => {
     $('list').innerHTML = `<li class="empty">주유소 정보를 불러오지 못했어요. (${e.message})</li>`;
@@ -677,22 +708,7 @@ async function start() {
   if (window.kakao?.maps?.load) window.kakao.maps.load(() => initMap(CITY_HALL));
   else initMap(CITY_HALL);
 
-  locating.then(({ pos: o }) => {
-    $('locate').classList.remove('on');
-    if (!o) return showNotice();
-    const first = !state.origin;
-    state.origin = o;
-    $('notice').hidden = true;
-    showMe();
-    const follow = onLateLocation(state);
-    if (first && follow.distance) setMode('distance');
-    else render();
-    if (follow.recenter && state.map) {
-      const c = new window.kakao.maps.LatLng(o.lat, o.lng);
-      state.map.setCenter(c);
-      state.map.setLevel(6, { anchor: c });
-    }
-  });
+  locating.then(({ pos: o }) => (o ? applyStartLocation(o) : showNotice()));
   setTimeout(showInstall, 1200);
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
