@@ -1,6 +1,6 @@
 import {
   sortStations, effectivePrice, formatPrice, formatDistance, orNone, navLinks, installMode, shouldAsk,
-  fuelForMode, modeForFuel, pinLabel, focusBox, sheetStop, locationStatus, installHelp, anchorInsets, onLateLocation,
+  fuelForMode, modeForFuel, pinLabel, focusBox, sheetStop, locationStatus, installHelp, anchorInsets, onLateLocation, locateWithRetry, geoErrorText,
 } from './lib.js';
 
 const CITY_HALL = { lat: 36.3504, lng: 127.3845 };
@@ -12,7 +12,7 @@ let pinTapAt = 0;
 const state = {
   stations: [], meta: {}, origin: null, mode: 'distance', fuel: 'gasoline',
   map: null, pins: new Map(), items: new Map(), selected: null, me: null,
-  mapTouched: false, modeTouched: false,
+  mapTouched: false, modeTouched: false, geoError: null,
 };
 
 // ---------- 데이터 ----------
@@ -28,16 +28,19 @@ async function loadData() {
 }
 
 // ---------- 위치 ----------
-function locate() {
-  return new Promise((resolve) => {
-    if (!navigator.geolocation) return resolve(null);
-    navigator.geolocation.getCurrentPosition(
-      (p) => resolve({ lat: p.coords.latitude, lng: p.coords.longitude }),
-      () => resolve(null),
-      { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 },
-    );
-  });
+// 결과: {pos: {lat, lng}} 또는 {error: 1 권한 거부 | 2 위치 알 수 없음 | 3 시간 초과 | 'unsupported'}
+async function locate() {
+  if (!navigator.geolocation) return { error: 'unsupported' };
+  const r = await locateWithRetry((opts) => new Promise((ok, no) => navigator.geolocation.getCurrentPosition(
+    (p) => ok({ lat: p.coords.latitude, lng: p.coords.longitude }),
+    (e) => no({ code: e.code }),
+    opts,
+  )));
+  state.geoError = r.pos ? null : r.error;
+  return r;
 }
+
+const GEO_SHORT = { 1: '위치 권한이 막혀 있어', 2: '기기 위치 서비스가 꺼져 있어', 3: '위치를 찾지 못해' };
 
 // ---------- 지도 ----------
 function loadingText(text) {
@@ -126,7 +129,7 @@ function dropOrigin() {
 function showNotice() {
   $('notice').textContent = locOff()
     ? '위치 사용이 꺼져 있어 대전시청 기준으로 보여 드려요. 오른쪽 위 설정(⚙)에서 켤 수 있어요.'
-    : '위치 권한이 없어 대전시청 기준으로 보여 드려요. 오른쪽 위 설정(⚙)에서 위치 사용을 켤 수 있어요.';
+    : `${GEO_SHORT[state.geoError] || '내 위치를 받지 못해'} 대전시청 기준으로 보여 드려요. 오른쪽 위 설정(⚙)에서 이유와 해결 방법을 볼 수 있어요.`;
   $('notice').hidden = false;
 }
 
@@ -135,11 +138,11 @@ async function goToMe() {
   const btn = $('locate');
   btn.classList.add('on');
   store.set(LOC_OFF, 0);
-  const o = await locate();
+  const { pos: o, error } = await locate();
   btn.classList.remove('on');
   if (!o) {
     showNotice();
-    return toast('위치를 받지 못했어요. 브라우저의 위치 권한을 확인해 주세요.');
+    return toast(geoErrorText(error));
   }
   applyOrigin(o);
   if (state.map) {
@@ -533,7 +536,8 @@ async function refreshSettings() {
   const status = locationStatus(locOff(), await permissionState());
   const on = status === 'on' || (!locOff() && !!state.origin);
   $('loc-toggle').setAttribute('aria-checked', String(on));
-  const [text, warn] = LOC_TEXT[on ? 'on' : status];
+  let [text, warn] = LOC_TEXT[on ? 'on' : status];
+  if (!on && !locOff() && state.geoError) [text, warn] = [geoErrorText(state.geoError), true]; // 실제로 실패한 이유를 그대로
   $('loc-status').textContent = text;
   $('loc-status').classList.toggle('warn', warn);
   const help = installHelp(currentInstallMode());
@@ -552,11 +556,16 @@ async function toggleLocation() {
   }
   store.set(LOC_OFF, 0);
   $('loc-toggle').setAttribute('aria-checked', 'true');
-  const o = await locate();
+  $('loc-status').textContent = '내 위치를 찾는 중…';
+  $('loc-status').classList.remove('warn');
+  const { pos: o, error } = await locate();
   if (o) {
     applyOrigin(o);
     toast('위치 사용을 켰어요. 가까운 순으로 보여 드려요.');
-  } else showNotice();
+  } else {
+    showNotice();
+    toast(geoErrorText(error));
+  }
   refreshSettings();
 }
 
@@ -602,7 +611,7 @@ async function start() {
   });
 
   // 지도는 내 위치를 기다리지 않고 바로 띄운다 (위치 응답은 몇 초~권한 창을 누를 때까지 걸릴 수 있음)
-  const locating = locOff() ? Promise.resolve(null) : locate();
+  const locating = locOff() ? Promise.resolve({}) : locate();
   if (!locOff()) $('locate').classList.add('on');
   loadingText('주유소 정보를 불러오는 중…');
   await loadData().catch((e) => {
@@ -612,7 +621,7 @@ async function start() {
   if (window.kakao?.maps?.load) window.kakao.maps.load(() => initMap(CITY_HALL));
   else initMap(CITY_HALL);
 
-  locating.then((o) => {
+  locating.then(({ pos: o }) => {
     $('locate').classList.remove('on');
     if (!o) return showNotice();
     const first = !state.origin;

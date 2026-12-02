@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   distanceKm, sortStations, effectivePrice, formatPrice, formatDistance, orNone,
-  navLinks, installMode, shouldAsk, fuelForMode, modeForFuel, pinLabel, focusBox, sheetStop, locationStatus, installHelp, anchorInsets, onLateLocation,
+  navLinks, installMode, shouldAsk, fuelForMode, modeForFuel, pinLabel, focusBox, sheetStop, locationStatus, installHelp, anchorInsets, onLateLocation, locateWithRetry, geoErrorText,
 } from '../lib.js';
 
 const CITY_HALL = { lat: 36.3504, lng: 127.3845 };
@@ -160,4 +160,27 @@ test('onLateLocation: 지도가 먼저 뜬 뒤 위치가 늦게 오면, 사용�
   assert.deepEqual(onLateLocation({ mapTouched: true, selected: null, modeTouched: false }), { recenter: false, distance: true });
   assert.deepEqual(onLateLocation({ mapTouched: false, selected: 'A1', modeTouched: false }), { recenter: false, distance: true });
   assert.deepEqual(onLateLocation({ mapTouched: false, selected: null, modeTouched: true }), { recenter: true, distance: false });
+});
+
+test('locateWithRetry: 대략 위치가 안 되면(시간 초과·위치 없음) 정밀 위치(GPS)로 한 번 더, 권한 거부면 그만', async () => {
+  const calls = [];
+  const fake = (answers) => (opts) => { calls.push(opts.enableHighAccuracy); const a = answers.shift(); return a.code ? Promise.reject(a) : Promise.resolve(a); };
+  let r = await locateWithRetry(fake([{ code: 3 }, { lat: 36.35, lng: 127.38 }]));
+  assert.deepEqual(r, { pos: { lat: 36.35, lng: 127.38 } });
+  assert.deepEqual(calls, [false, true]);
+  calls.length = 0;
+  r = await locateWithRetry(fake([{ code: 1 }]));
+  assert.deepEqual(r, { error: 1 });
+  assert.deepEqual(calls, [false]);
+  calls.length = 0;
+  r = await locateWithRetry(fake([{ code: 2 }, { code: 2 }]));
+  assert.deepEqual(r, { error: 2 });
+  assert.equal(calls.length, 2);
+});
+
+test('geoErrorText: 위치 실패 이유별 안내', () => {
+  assert.match(geoErrorText(1), /권한.*사이트 설정/);
+  assert.match(geoErrorText(2), /위치 서비스/);
+  assert.match(geoErrorText(3), /시간/);
+  assert.match(geoErrorText('unsupported'), /지원하지 않/);
 });

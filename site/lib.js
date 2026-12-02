@@ -171,3 +171,33 @@ export function anchorInsets(rects, vh) {
 export function onLateLocation({ mapTouched, selected, modeTouched }) {
   return { recenter: !mapTouched && !selected, distance: !modeTouched };
 }
+
+// 내 위치 받기: 먼저 빠른 대략 위치(와이파이·기지국), 시간 초과나 위치 없음이면 정밀 위치(GPS)로 한 번 더.
+// get(options)는 {lat, lng}로 풀리거나 {code}로 거절되는 함수. 결과: {pos} 또는 {error: 코드}
+export async function locateWithRetry(get) {
+  const tries = [
+    { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 },
+    { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 },
+  ];
+  let error = null;
+  for (const opts of tries) {
+    try {
+      return { pos: await get(opts) };
+    } catch (e) {
+      error = e?.code ?? 'unknown';
+      if (error === 1) break; // 권한 거부는 다시 물어도 같다
+    }
+  }
+  return { error };
+}
+
+// 위치를 못 받았을 때 이유별 안내 (1 권한 거부, 2 위치 알 수 없음, 3 시간 초과)
+export function geoErrorText(code) {
+  switch (code) {
+    case 1: return '위치 권한이 막혀 있어요. 주소창 왼쪽 아이콘(사이트 설정) → 위치 → 허용으로 바꾼 뒤 다시 켜 주세요. 크롬은 위치 요청 창을 여러 번 닫으면 자동으로 막기도 해요.';
+    case 2: return '기기의 위치 서비스가 꺼져 있거나 위치를 알 수 없어요. 휴대폰 설정에서 위치를 켜고, 크롬 앱에 위치 권한이 있는지 확인해 주세요.';
+    case 3: return '위치를 찾는 데 시간이 너무 걸렸어요. 잠시 뒤 다시 시도해 주세요.';
+    case 'unsupported': return '이 브라우저는 위치 기능을 지원하지 않아요.';
+    default: return '위치를 받지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+  }
+}
