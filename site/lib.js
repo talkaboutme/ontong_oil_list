@@ -103,13 +103,18 @@ export function shouldAsk(lastDismissMs, nowMs) {
   return !lastDismissMs || nowMs - lastDismissMs >= WEEK;
 }
 
-// 지도 연료 스위치(휘발유/경유)와 목록 정렬을 맞춘다: 최저가 정렬은 연료를 따라가고 거리순은 그대로.
-export function fuelForMode(mode, fuel) {
-  return mode === 'gasoline' || mode === 'diesel' ? mode : fuel;
-}
+// 기름 종류 (지도 스위치·목록·상세 공통 순서)
+export const FUELS = { gasoline: '휘발유', diesel: '경유', premium: '고급유', lpg: 'LPG' };
 
-export function modeForFuel(mode, fuel) {
-  return mode === 'distance' ? mode : fuel;
+const LPG_NAME = /충전|LPG|가스/i;
+
+// 고른 기름을 파는 주유소인지. 가격이 있으면 판다고 보고, 가격을 전혀 모르면 이름으로 충전소인지 가려
+// 충전소는 LPG 목록에, 나머지는 휘발유·경유 목록에 '정보 없음'으로 넣는다.
+export function sellsFuel(s, fuel) {
+  const p = s.prices || {};
+  if (p[fuel] != null) return true;
+  if (Object.values(p).some((v) => v != null)) return false;
+  return LPG_NAME.test(s.name || '') ? fuel === 'lpg' : fuel === 'gasoline' || fuel === 'diesel';
 }
 
 export function pinLabel(s, fuel) {

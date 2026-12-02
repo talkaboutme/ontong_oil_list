@@ -72,7 +72,7 @@ def test_build_outputs_only_cashback_with_prices_and_meta():
         partner("좌표만", "대전 유성구 구암동505-1"),
         partner("못찾음", "대전 유성구 없는동1"),
     ]
-    stations = {"R1": {"uni_id": "R1", "prices": {"gasoline": 1650, "diesel": None, "lpg": None}}}
+    stations = {"R1": {"uni_id": "R1", "prices": {"gasoline": 1650, "diesel": None, "premium": None, "lpg": None}}}
 
     def geocode(addr):
         return (36.36, 127.33) if "구암동" in addr else None
@@ -82,10 +82,10 @@ def test_build_outputs_only_cashback_with_prices_and_meta():
     names = [s["name"] for s in out["stations"]]
     assert names == ["가", "좌표만"]
     first = out["stations"][0]
-    assert first["prices"] == {"gasoline": 1650, "diesel": None, "lpg": None}
+    assert first["prices"] == {"gasoline": 1650, "diesel": None, "premium": None, "lpg": None}
     assert first["phone"] is None  # 자리표시 번호는 없음 처리 (오피넷에도 없음)
     assert abs(first["lat"] - 36.30) < 1e-4 and abs(first["lng"] - 127.35) < 1e-4
-    assert out["stations"][1]["prices"] == {"gasoline": None, "diesel": None, "lpg": None}
+    assert out["stations"][1]["prices"] == {"gasoline": None, "diesel": None, "premium": None, "lpg": None}
     assert out["stations"][1]["match"] == "geocode"
     assert out["meta"]["cashback_rate"] == 13
     assert out["meta"]["prices_at"] == "2026-12-01T18:00:00+09:00"
@@ -100,8 +100,8 @@ def test_phone_falls_back_to_opinet():
 
 
 def test_merge_last_keeps_previous_prices_for_missing_stations():
-    now = {"A": {"uni_id": "A", "prices": {"gasoline": 1600, "diesel": None, "lpg": None}}}
-    last = {"A": {"gasoline": 1590, "diesel": 1500, "lpg": None}, "B": {"gasoline": 1700, "diesel": 1600, "lpg": None}}
+    now = {"A": {"uni_id": "A", "prices": {"gasoline": 1600, "diesel": None, "premium": None, "lpg": None}}}
+    last = {"A": {"gasoline": 1590, "diesel": 1500, "premium": None, "lpg": None}, "B": {"gasoline": 1700, "diesel": 1600, "premium": None, "lpg": None}}
     merged = bs.merge_last(now, last)
     assert merged["A"]["prices"]["gasoline"] == 1600          # 이번 값 우선
     assert merged["A"]["prices"]["diesel"] == 1500            # 이번에 빠진 값은 직전 값

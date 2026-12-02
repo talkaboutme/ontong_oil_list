@@ -1,6 +1,6 @@
 import {
   sortStations, effectivePrice, formatPrice, formatDistance, orNone, navLinks, installMode, shouldAsk,
-  fuelForMode, modeForFuel, pinLabel, focusBox, sheetStop, locationStatus, installHelp, anchorInsets, onLateLocation, locateWithRetry, geoErrorText,
+  pinLabel, focusBox, sellsFuel, FUELS, sheetStop, locationStatus, installHelp, anchorInsets, onLateLocation, locateWithRetry, geoErrorText,
 } from './lib.js';
 
 const CITY_HALL = { lat: 36.3504, lng: 127.3845 };
@@ -9,8 +9,18 @@ const IS_ANDROID = /Android/i.test(navigator.userAgent);
 const $ = (id) => document.getElementById(id);
 let pinTapAt = 0;
 
+// 마지막으로 고른 기름 종류를 기억 (경유차면 다음에도 경유로)
+function savedFuel() {
+  try {
+    const f = localStorage.getItem('fuel');
+    return ['gasoline', 'diesel', 'premium', 'lpg'].includes(f) ? f : 'gasoline';
+  } catch {
+    return 'gasoline';
+  }
+}
+
 const state = {
-  stations: [], meta: {}, origin: null, mode: 'distance', fuel: 'gasoline',
+  stations: [], meta: {}, origin: null, mode: 'price', fuel: savedFuel(),
   map: null, pins: new Map(), items: new Map(), selected: null, me: null,
   mapTouched: false, modeTouched: false, geoError: null,
 };
@@ -122,7 +132,7 @@ function dropOrigin() {
   if (state.me) state.me.setMap(null);
   state.me = null;
   showNotice();
-  if (state.mode === 'distance') setMode('gasoline');
+  if (state.mode === 'distance') setMode('price');
   else render();
 }
 
@@ -158,6 +168,7 @@ function refreshPins() {
     const pin = state.pins.get(s.id);
     if (!pin) continue;
     const on = state.selected === s.id;
+    pin.el.style.display = sellsFuel(s, state.fuel) || on ? '' : 'none'; // 고른 기름을 파는 곳만
     pin.el.textContent = pinLabel(s, state.fuel);
     pin.el.classList.toggle('none', s.prices?.[state.fuel] == null);
     pin.el.classList.toggle('on', on);
@@ -187,21 +198,25 @@ function focusMap(s) {
 // ---------- 목록 ----------
 function priceLine(s) {
   const rate = state.meta.cashback_rate ?? 0;
-  const shown = [['휘발유', s.prices?.gasoline], ['경유', s.prices?.diesel]].filter(([, p]) => p != null);
-  if (!shown.length && s.prices?.lpg != null) shown.push(['LPG', s.prices.lpg]);
-  const prices = shown.map(([k, p]) => `${k} <span class="price">${formatPrice(p)}</span>`).join(' · ');
-  const cb = shown.map(([k, p]) => `${k} ${formatPrice(effectivePrice(p, rate))}`).join(' · ');
-  return `<span class="meta">${prices || '가격 정보 없음'}</span>`
-    + (cb ? `<span class="meta cb">캐시백 ${rate}% 적용 시 ${cb}</span>` : '');
+  const f = state.fuel;
+  const p = s.prices?.[f];
+  const main = p == null
+    ? `<span class="meta">${FUELS[f]} 가격 정보 없음</span>`
+    : `<span class="meta">${FUELS[f]} <span class="price">${formatPrice(p)}</span>`
+      + ` <span class="cb">→ 캐시백 ${rate}% 적용 <b>${formatPrice(effectivePrice(p, rate))}</b></span></span>`;
+  const others = Object.keys(FUELS).filter((k) => k !== f && s.prices?.[k] != null)
+    .map((k) => `${FUELS[k]} ${formatPrice(s.prices[k])}`).join(' · ');
+  return main + (others ? `<span class="meta other">${others}</span>` : '');
 }
 
 function render() {
-  const rows = sortStations(state.stations, state.mode, state.origin);
+  const selling = state.stations.filter((s) => sellsFuel(s, state.fuel)); // 고른 기름을 파는 곳만
+  const rows = sortStations(selling, state.mode === 'price' ? state.fuel : 'distance', state.origin);
   const list = $('list');
   list.textContent = '';
   state.items.clear();
   if (!rows.length) {
-    list.innerHTML = '<li class="empty">표시할 주유소가 없어요.</li>';
+    list.innerHTML = `<li class="empty">${FUELS[state.fuel]} 가격이 있는 캐시백 주유소가 아직 없어요. 다음 기름값 갱신 때 채워져요.</li>`;
     return;
   }
   for (const s of rows) {
@@ -224,23 +239,27 @@ function render() {
 function syncControls() {
   for (const b of document.querySelectorAll('.chips button')) b.setAttribute('aria-pressed', String(b.dataset.mode === state.mode));
   for (const b of document.querySelectorAll('.fuel button')) b.setAttribute('aria-pressed', String(b.dataset.fuel === state.fuel));
+  $('price-chip').textContent = `${FUELS[state.fuel]} 최저가`;
 }
 
 function setMode(mode) {
   state.mode = mode;
-  state.fuel = fuelForMode(mode, state.fuel);
   syncControls();
   render();
   refreshPins();
   $('panel').scrollTop = 0;
 }
 
+// 지도 위 기름 종류 스위치: 핀 가격, 목록(그 기름을 파는 곳만), 최저가 정렬 기준이 함께 바뀐다
 function setFuel(fuel) {
   state.fuel = fuel;
-  const mode = modeForFuel(state.mode, fuel);
-  if (mode !== state.mode) return setMode(mode); // 최저가 정렬 중이면 그 연료 최저가로
+  try { localStorage.setItem('fuel', fuel); } catch { /* 저장 못 해도 이번 화면에선 동작 */ }
+  const picked = state.stations.find((s) => s.id === state.selected);
+  if (picked && !sellsFuel(picked, fuel)) state.selected = null; // 그 기름을 안 파는 곳을 골라 두었으면 풀기
   syncControls();
+  render();
   refreshPins();
+  $('panel').scrollTop = 0;
 }
 
 // ---------- 고르기 (지도·목록 어느 쪽에서든 같은 주유소가 함께 선택) ----------
@@ -278,8 +297,8 @@ function detailEl(s) {
   const box = document.createElement('div');
   box.className = 'detail';
   box.addEventListener('click', (e) => e.stopPropagation());
-  const rows = [['휘발유', s.prices?.gasoline], ['경유', s.prices?.diesel]];
-  if (s.prices?.lpg != null) rows.push(['LPG', s.prices.lpg]);
+  let rows = Object.entries(FUELS).filter(([k]) => s.prices?.[k] != null).map(([k, label]) => [label, s.prices[k]]);
+  if (!rows.length) rows = [[FUELS[state.fuel], null]];
   box.innerHTML = `<table class="prices"><tr><th></th><td>판매가</td><td class="cb">캐시백 ${rate}% 적용</td></tr>`
     + rows.map(([k, p]) => `<tr><th>${k}</th><td>${formatPrice(p)}</td><td class="cb">${p == null ? '-' : formatPrice(effectivePrice(p, rate))}</td></tr>`).join('')
     + '</table><dl class="info"><dt>주소</dt><dd class="addr"></dd><dt>전화</dt><dd class="tel"></dd></dl>'
@@ -617,7 +636,7 @@ async function start() {
   await loadData().catch((e) => {
     $('list').innerHTML = `<li class="empty">주유소 정보를 불러오지 못했어요. (${e.message})</li>`;
   });
-  setMode('gasoline');
+  setMode('price');
   if (window.kakao?.maps?.load) window.kakao.maps.load(() => initMap(CITY_HALL));
   else initMap(CITY_HALL);
 

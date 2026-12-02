@@ -36,15 +36,15 @@ def test_fetch_prices_reads_each_product_at_its_centers():
 
     def fetch(api, params):
         calls.append((params["x"], params["prodcd"]))
-        price = {"B027": 1650, "D047": 1550, "K015": 1050}[params["prodcd"]]
+        price = {"B027": 1650, "D047": 1550, "B034": 1900, "K015": 1050}[params["prodcd"]]
         return around(dict(ROW, PRICE=price))
 
     b = opinet.Budget({}, today="2026-12-02", cap=280)
     stations, ok = opinet.fetch_prices(fetch, centers=[(1, 1), (2, 2)], lpg_centers=[(3, 3)], budget=b)
     assert ok is True
-    assert sorted(calls) == [(1, "B027"), (1, "D047"), (2, "B027"), (2, "D047"), (3, "K015")]
-    assert stations["A0001"]["prices"] == {"gasoline": 1650, "diesel": 1550, "lpg": 1050}
-    assert b.state["calls"] == 5
+    assert sorted(calls) == [(1, "B027"), (1, "B034"), (1, "D047"), (2, "B027"), (2, "B034"), (2, "D047"), (3, "K015")]
+    assert stations["A0001"]["prices"] == {"gasoline": 1650, "diesel": 1550, "premium": 1900, "lpg": 1050}
+    assert b.state["calls"] == 7
 
 
 def test_fetch_prices_stops_at_first_empty_answer_because_quota_is_spent():
@@ -130,3 +130,18 @@ def test_discover_confirms_trailing_zero_points_with_one_known_good_call():
                     reserve=0, now="2026-12-02T04:07:00+09:00")
     assert disc["completed_at"] == "2026-12-02T04:07:00+09:00"
     assert calls[-1] == (0, "B027") and len(calls) == 5
+
+
+def test_fetch_prices_adds_premium_last_and_an_empty_premium_answer_is_not_quota():
+    calls = []
+
+    def fetch(api, params):
+        calls.append((params["x"], params["prodcd"]))
+        if params["prodcd"] == "B034":
+            return EMPTY if params["x"] == 1 else around(dict(ROW, PRICE=2050))  # 1번 자리 근처엔 고급유 파는 곳 없음
+        return around(dict(ROW, PRICE=1650))
+
+    stations, ok = opinet.fetch_prices(fetch, centers=[(1, 1), (2, 2)], lpg_centers=[], budget=opinet.Budget({}, "d", 280))
+    assert ok is True
+    assert [p for _, p in calls] == ["B027", "D047", "B027", "D047", "B034", "B034"]
+    assert stations["A0001"]["prices"]["premium"] == 2050

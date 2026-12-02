@@ -293,7 +293,7 @@ def main():
     _save("data/geocode_cache.json", cache)
     _save("data/last_prices.json", {uid: st["prices"] for uid, st in stations.items()})
     _save("data/opinet_state.json", state)
-    with_price = sum(1 for s in out["stations"] if s["prices"]["gasoline"] or s["prices"]["diesel"] or s["prices"]["lpg"])
+    with_price = sum(1 for s in out["stations"] if any(v is not None for v in s["prices"].values()))
     print(f"::notice title=stations::캐시백 주유소 {out['meta']['count']}곳 (가격 있음 {with_price}), "
           f"매칭 {report['by_match']}, 빠짐 {len(report['dropped'])}")
     return 0

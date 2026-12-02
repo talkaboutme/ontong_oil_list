@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   distanceKm, sortStations, effectivePrice, formatPrice, formatDistance, orNone,
-  navLinks, installMode, shouldAsk, fuelForMode, modeForFuel, pinLabel, focusBox, sheetStop, locationStatus, installHelp, anchorInsets, onLateLocation, locateWithRetry, geoErrorText,
+  navLinks, installMode, shouldAsk, pinLabel, focusBox, sellsFuel, FUELS, sheetStop, locationStatus, installHelp, anchorInsets, onLateLocation, locateWithRetry, geoErrorText,
 } from '../lib.js';
 
 const CITY_HALL = { lat: 36.3504, lng: 127.3845 };
@@ -93,13 +93,22 @@ test('shouldAsk: 거절 후 7일 동안 묻지 않음', () => {
   assert.equal(shouldAsk(now - 8 * day, now), true);
 });
 
-test('지도 연료 스위치와 정렬: 최저가 정렬은 연료를 따라가고 거리순은 그대로', () => {
-  assert.equal(fuelForMode('diesel', 'gasoline'), 'diesel');
-  assert.equal(fuelForMode('gasoline', 'diesel'), 'gasoline');
-  assert.equal(fuelForMode('distance', 'diesel'), 'diesel');
-  assert.equal(modeForFuel('gasoline', 'diesel'), 'diesel');
-  assert.equal(modeForFuel('diesel', 'gasoline'), 'gasoline');
-  assert.equal(modeForFuel('distance', 'diesel'), 'distance');
+test('sellsFuel: 고른 기름을 파는 주유소만 (LPG·고급유는 따로)', () => {
+  const gas = { name: '가수원주유소', prices: { gasoline: 1650, diesel: 1550, premium: null, lpg: null } };
+  const lpg = { name: '유성학하충전소', prices: { gasoline: null, diesel: null, premium: null, lpg: 1050 } };
+  const unknownGas = { name: '좌표만주유소', prices: { gasoline: null, diesel: null, premium: null, lpg: null } };
+  const unknownLpg = { name: '동학사LPG충전소', prices: { gasoline: null, diesel: null, premium: null, lpg: null } };
+  assert.equal(sellsFuel(gas, 'gasoline'), true);
+  assert.equal(sellsFuel(gas, 'premium'), false);
+  assert.equal(sellsFuel(gas, 'lpg'), false);
+  assert.equal(sellsFuel(lpg, 'gasoline'), false);
+  assert.equal(sellsFuel(lpg, 'lpg'), true);
+  assert.equal(sellsFuel(unknownGas, 'diesel'), true);   // 가격을 모르는 주유소는 휘발유·경유 목록에 '정보 없음'으로
+  assert.equal(sellsFuel(unknownGas, 'premium'), false);
+  assert.equal(sellsFuel(unknownLpg, 'lpg'), true);      // 이름으로 보아 충전소면 LPG 목록에
+  assert.equal(sellsFuel(unknownLpg, 'gasoline'), false);
+  assert.deepEqual(Object.keys(FUELS), ['gasoline', 'diesel', 'premium', 'lpg']);
+  assert.equal(FUELS.premium, '고급유');
 });
 
 test('pinLabel: 고른 연료 가격, 없으면 상호 앞 6글자', () => {

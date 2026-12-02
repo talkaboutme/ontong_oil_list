@@ -71,5 +71,5 @@ def test_parse_detail():
     assert d["road_addr"] == "대전광역시 서구 도산로 213 (가수원동)"
     assert d["jibun_addr"] == "대전광역시 서구 가수원동 100-1"
     assert d["phone"] == "042-111-2222"
-    assert d["prices"] == {"gasoline": 1650, "diesel": 1550, "lpg": None}
+    assert d["prices"] == {"gasoline": 1650, "diesel": 1550, "premium": 1900, "lpg": None}
     assert d["lpg_yn"] == "N"

@@ -16,7 +16,8 @@ from pyproj import Transformer
 BASE = "https://www.opinet.co.kr/api/"
 KATEC = ("+proj=tmerc +lat_0=38 +lon_0=128 +k=0.9999 +x_0=400000 +y_0=600000 +ellps=bessel "
          "+units=m +no_defs +towgs84=-115.80,474.99,674.11,1.16,-2.31,-1.63,6.43")
-PRODUCTS = {"B027": "gasoline", "D047": "diesel", "K015": "lpg"}
+PRODUCTS = {"B027": "gasoline", "D047": "diesel", "B034": "premium", "K015": "lpg"}
+OPTIONAL = {"B034"}  # 파는 곳이 드물어 0건이 정상일 수 있는 제품 (한도 소진 판단에서 뺀다)
 RADIUS = 5000
 DAEJEON_BBOX = (36.18, 127.25, 36.50, 127.56)  # 남, 서, 북, 동
 
@@ -163,12 +164,13 @@ def _add(stations, rows):
 
 
 def fetch_prices(fetch, centers, lpg_centers, budget):
-    """중심점마다 휘발유·경유(LPG 중심은 LPG) 반경검색. 0건이면 한도 소진으로 보고 멈춘다.
+    """중심점마다 휘발유·경유·고급유(LPG 중심은 LPG) 반경검색. 휘발유·경유·LPG가 0건이면 한도 소진으로 보고 멈춘다.
 
     반환: (주유소별 가격, 끝까지 받았는지)
     """
     stations, ok = {}, True
-    jobs = [(c, p) for c in centers for p in ("B027", "D047")] + [(c, "K015") for c in lpg_centers]
+    jobs = ([(c, p) for c in centers for p in ("B027", "D047")] + [(c, "K015") for c in lpg_centers]
+            + [(c, "B034") for c in centers])  # 고급유는 맨 뒤: 한도가 그 사이에 끊겨도 기본 가격은 먼저 받는다
     for (x, y), prodcd in jobs:
         if not budget.take():
             return stations, False
@@ -178,7 +180,7 @@ def fetch_prices(fetch, centers, lpg_centers, budget):
             ok = False
             continue
         rows = parse_around(resp, prodcd)
-        if not rows:  # 중심이 주유소 자리라 진짜 0건일 수 없다
+        if not rows and prodcd not in OPTIONAL:  # 중심이 주유소 자리라 진짜 0건일 수 없다
             return stations, False
         _add(stations, rows)
     return stations, ok
