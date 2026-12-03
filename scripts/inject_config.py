@@ -2,6 +2,8 @@
 
 환경 변수: KAKAO_JS_KEY, ADSENSE_CLIENT(ca-pub-…), ADSENSE_SLOT(숫자). 광고 값이 없으면 광고 칸을 만들지 않는다.
 """
+import html as htmllib
+import json
 import os
 import pathlib
 import re
@@ -36,6 +38,62 @@ def render(html, kakao_key, client, slot):
     return html
 
 
+FUELS = {"gasoline": "휘발유", "diesel": "경유", "premium": "고급유", "lpg": "LPG"}
+
+
+def _won(v):
+    return f"{v:,}원"
+
+
+def _effective(price, rate):
+    return int(price * (100 - rate) / 100 + 0.5)
+
+
+def prerender(html, data):
+    """주유소 목록과 요약 글을 페이지 HTML에 미리 넣는다.
+
+    화면을 그리기 전(또는 스크립트를 실행하지 않는 검색·광고 크롤러)에도 실제 내용이 보이게 하려는 것.
+    화면이 뜨면 app.js가 같은 데이터로 목록을 다시 그린다.
+    """
+    meta, stations = data.get("meta", {}), data.get("stations", [])
+    rate = meta.get("cashback_rate") or 0
+    esc = htmllib.escape
+
+    def cheapest(fuel):
+        priced = [s for s in stations if (s.get("prices") or {}).get(fuel) is not None]
+        return min(priced, key=lambda s: s["prices"][fuel]) if priced else None
+
+    parts = [f"대전 온통대전 캐시백 주유소 {len(stations)}곳"]
+    for fuel in ("gasoline", "diesel"):
+        c = cheapest(fuel)
+        if c:
+            parts.append(f"{FUELS[fuel]} 최저 {_won(c['prices'][fuel])}({esc(c['name'])})")
+    at = meta.get("prices_at") or ""
+    m = re.match(r"\d{4}-(\d{2})-(\d{2})T(\d{2}:\d{2})", at)
+    if m:
+        parts.append(f"{int(m.group(1))}월 {int(m.group(2))}일 {m.group(3)} 오피넷 가격 기준")
+    summary = " · ".join(parts)
+
+    def key(s):
+        g = (s.get("prices") or {}).get("gasoline")
+        return (g is None, g or 0, s.get("name", ""))
+
+    items = []
+    for s in sorted(stations, key=key):
+        p = s.get("prices") or {}
+        main = next((f for f in FUELS if p.get(f) is not None), None)
+        if main:
+            line = (f"{FUELS[main]} {_won(p[main])} → 캐시백 {rate}% 적용 {_won(_effective(p[main], rate))}")
+        else:
+            line = "가격 정보 없음"
+        others = [f"{FUELS[f]} {_won(p[f])}" for f in FUELS if f != main and p.get(f) is not None]
+        others.append(esc(s.get("address") or "주소 없음"))
+        items.append(f'<li class="item"><span class="name">{esc(s.get("name", ""))}</span>'
+                     f'<span class="meta">{line}</span><span class="meta other">{" · ".join(others)}</span></li>')
+    html = html.replace("<!--SUMMARY-->", summary)
+    return html.replace("<!--STATIONS_LIST-->", "".join(items) or '<li class="empty">주유소 정보를 불러오는 중…</li>')
+
+
 def main():
     src, dst = ROOT / "site", ROOT / "_site"
     if dst.exists():
@@ -44,8 +102,11 @@ def main():
     (dst / ".nojekyll").write_text("")
     key = os.environ.get("KAKAO_JS_KEY")
     client, slot = os.environ.get("ADSENSE_CLIENT"), os.environ.get("ADSENSE_SLOT")
-    for page in dst.glob("*.html"):  # 모든 페이지에 카카오 키·애드센스 코드 (이용 안내·개인정보 페이지 포함)
-        page.write_text(render(page.read_text(encoding="utf-8"), key, client, slot), encoding="utf-8")
+    data_file = dst / "data" / "stations.json"
+    data = json.loads(data_file.read_text(encoding="utf-8")) if data_file.exists() else {}
+    for page in dst.glob("*.html"):  # 카카오 키·애드센스 코드(자리가 있는 페이지만), 첫 화면에 주유소 목록 미리 넣기
+        text = render(page.read_text(encoding="utf-8"), key, client, slot)
+        page.write_text(prerender(text, data), encoding="utf-8")
     ads = "배너 켜짐" if _ok(SAFE_CLIENT, client) and _ok(SAFE_SLOT, slot) else ("사이트 확인 코드만" if _ok(SAFE_CLIENT, client) else "꺼짐")
     print(f"::notice title=site::카카오 키 {'있음' if _ok(SAFE_KEY, key) else '없음(지도 안 뜸)'}, 광고 {ads}")
     if not (dst / "data" / "stations.json").exists():

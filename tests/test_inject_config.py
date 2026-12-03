@@ -42,9 +42,31 @@ def test_client_only_adds_site_verification_but_no_banner():
     assert 'data-ad="1"' not in out
 
 
-def test_every_page_has_a_place_for_the_adsense_code():
-    for page in sorted((ROOT / "site").glob("*.html")):
-        assert "<!--ADSENSE_HEAD-->" in page.read_text(encoding="utf-8"), page.name
+def test_ad_code_only_on_content_pages_not_on_privacy():
+    # 애드센스 '게시자 콘텐츠가 없는 화면에 광고' 정책: 개인정보처리방침 같은 안내 화면에는 광고 코드를 넣지 않는다
+    for name in ("index.html", "about.html"):
+        assert "<!--ADSENSE_HEAD-->" in (ROOT / "site" / name).read_text(encoding="utf-8"), name
+    assert "<!--ADSENSE_HEAD-->" not in (ROOT / "site" / "privacy.html").read_text(encoding="utf-8")
+
+
+DATA = {
+    "meta": {"prices_at": "2026-12-03T04:13:00+09:00", "cashback_rate": 13},
+    "stations": [
+        {"id": "B", "name": "비싼주유소", "address": "대전 중구 계룡로 1", "prices": {"gasoline": 1900, "diesel": 1800, "premium": None, "lpg": None}},
+        {"id": "A", "name": "싼<주유소>", "address": "대전 서구 도산로 213", "prices": {"gasoline": 1700, "diesel": 1650, "premium": 2100, "lpg": None}},
+        {"id": "L", "name": "가스충전소", "address": "대전 유성구 대학로 9", "prices": {"gasoline": None, "diesel": None, "premium": None, "lpg": 1050}},
+    ],
+}
+
+
+def test_prerender_puts_station_list_and_summary_into_the_page_html():
+    out = ic.prerender(HTML, DATA)
+    assert "<!--STATIONS_LIST-->" not in out and "<!--SUMMARY-->" not in out
+    assert "싼&lt;주유소&gt;" in out and "싼<주유소>" not in out          # 이름은 안전하게
+    assert out.index("싼&lt;주유소&gt;") < out.index("비싼주유소")          # 휘발유 싼 순
+    assert "대전 서구 도산로 213" in out
+    assert "1,700원" in out and "1,479원" in out                           # 캐시백 13% 적용가
+    assert "캐시백 주유소 3곳" in out and "12월 3일 04:13" in out
 
 
 def test_main_renders_every_page(tmp_path, monkeypatch):

@@ -208,3 +208,7 @@ main { position: fixed; left: 0; right: 0; top: calc(var(--ad-h) + var(--bar-h) 
 .geo-status[hidden] { display: none; }
 .spinner.small { width: 16px; height: 16px; border-width: 3px; border-color: rgba(255, 255, 255, .35); border-top-color: #fff; }
 .map-loading:not(.done) ~ .geo-status { display: none; } /* 지도 로딩 표시가 떠 있는 동안은 겹치지 않게 */
+
+/* 목록 위 한 줄 요약 (곳 수·최저가·기준 시각) */
+.summary { margin: 0 14px 8px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.summary:empty { display: none; }
