@@ -73,7 +73,7 @@ def test_guides_are_real_articles_linked_from_the_guide_index_and_the_map():
 
 
 def test_page_urls_cover_nested_pages_and_use_folder_urls_for_index(tmp_path):
-    for name in ("index.html", "about.html", "guide/index.html", "guide/a.html", "data/x.json"):
+    for name in ("index.html", "about.html", "guide/index.html", "guide/a.html", "data/x.json", "google0123abcd.html"):
         (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / name).write_text("x")
     base = "https://talkaboutme.site/"
@@ -125,3 +125,9 @@ def test_site_root_serves_ads_txt_and_sitemap_uses_the_custom_domain():
     # 개인 도메인(talkaboutme.site)에서는 이 사이트가 도메인 첫 화면이라 ads.txt도 여기서 낸다
     assert (SITE / "ads.txt").read_text().strip() == "google.com, pub-6005025488880971, DIRECT, f08c47fec0942fa0"
     assert ic.SITE_URL == "https://talkaboutme.site/"
+
+
+def test_search_console_verification_file_is_served():
+    files = list(SITE.glob("google*.html"))
+    assert len(files) == 1
+    assert files[0].read_text().strip() == f"google-site-verification: {files[0].name}"

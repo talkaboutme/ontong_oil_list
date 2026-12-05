@@ -102,6 +102,8 @@ def page_urls(root, base):
     """root 아래 모든 .html 페이지의 공개 주소 (index.html은 폴더 주소로)."""
     urls = []
     for page in sorted(pathlib.Path(root).rglob("*.html")):
+        if re.fullmatch(r"google[0-9a-f]+\.html", page.name):  # 서치 콘솔 소유 확인 파일은 사이트맵에서 뺀다
+            continue
         rel = page.relative_to(root).as_posix()
         urls.append(base + (rel[: -len("index.html")] if rel.endswith("index.html") else rel))
     return sorted(urls)
