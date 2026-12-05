@@ -76,7 +76,7 @@ def test_page_urls_cover_nested_pages_and_use_folder_urls_for_index(tmp_path):
     for name in ("index.html", "about.html", "guide/index.html", "guide/a.html", "data/x.json"):
         (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / name).write_text("x")
-    base = "https://talkaboutme.github.io/ontong_oil_list/"
+    base = "https://talkaboutme.site/"
     assert ic.page_urls(tmp_path, base) == [base, base + "about.html", base + "guide/", base + "guide/a.html"]
 
 
@@ -119,3 +119,9 @@ def test_main_renders_every_page(tmp_path, monkeypatch):
     assert ic.main() == 0
     for name in ("index.html", "about.html"):
         assert "google-adsense-account" in (tmp_path / "_site" / name).read_text()
+
+
+def test_site_root_serves_ads_txt_and_sitemap_uses_the_custom_domain():
+    # 개인 도메인(talkaboutme.site)에서는 이 사이트가 도메인 첫 화면이라 ads.txt도 여기서 낸다
+    assert (SITE / "ads.txt").read_text().strip() == "google.com, pub-6005025488880971, DIRECT, f08c47fec0942fa0"
+    assert ic.SITE_URL == "https://talkaboutme.site/"

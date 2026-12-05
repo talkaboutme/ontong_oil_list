@@ -95,7 +95,7 @@ def prerender(html, data):
     return html.replace("<!--STATIONS_LIST-->", "".join(items) or '<li class="empty">주유소 정보를 불러오는 중…</li>')
 
 
-SITE_URL = "https://talkaboutme.github.io/ontong_oil_list/"
+SITE_URL = "https://talkaboutme.site/"
 
 
 def page_urls(root, base):
