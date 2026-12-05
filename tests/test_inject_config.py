@@ -42,11 +42,49 @@ def test_client_only_adds_site_verification_but_no_banner():
     assert 'data-ad="1"' not in out
 
 
+SITE = ROOT / "site"
+GUIDES = sorted(p for p in (SITE / "guide").glob("*.html") if p.name != "index.html")
+
+
 def test_ad_code_only_on_content_pages_not_on_privacy():
     # 애드센스 '게시자 콘텐츠가 없는 화면에 광고' 정책: 개인정보처리방침 같은 안내 화면에는 광고 코드를 넣지 않는다
-    for name in ("index.html", "about.html"):
-        assert "<!--ADSENSE_HEAD-->" in (ROOT / "site" / name).read_text(encoding="utf-8"), name
-    assert "<!--ADSENSE_HEAD-->" not in (ROOT / "site" / "privacy.html").read_text(encoding="utf-8")
+    for page in [SITE / "index.html", SITE / "about.html", SITE / "guide" / "index.html", *GUIDES]:
+        assert "<!--ADSENSE_HEAD-->" in page.read_text(encoding="utf-8"), page.name
+    assert "<!--ADSENSE_HEAD-->" not in (SITE / "privacy.html").read_text(encoding="utf-8")
+
+
+def _text(html):
+    import re
+    html = re.sub(r"<(script|style)\b.*?</\1>", "", html, flags=re.S)
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html)).strip()
+
+
+def test_guides_are_real_articles_linked_from_the_guide_index_and_the_map():
+    assert len(GUIDES) >= 4
+    index = (SITE / "guide" / "index.html").read_text(encoding="utf-8")
+    for page in GUIDES:
+        html = page.read_text(encoding="utf-8")
+        assert "<title>" in html and 'name="description"' in html, page.name
+        assert len(_text(html)) >= 1500, (page.name, len(_text(html)))   # 글다운 분량
+        assert 'href="../"' in html, page.name                             # 지도로 돌아가는 길
+        assert f'href="{page.name}"' in index, page.name
+    assert 'href="guide/"' in (SITE / "index.html").read_text(encoding="utf-8")
+    assert 'href="guide/"' in (SITE / "about.html").read_text(encoding="utf-8")
+
+
+def test_page_urls_cover_nested_pages_and_use_folder_urls_for_index(tmp_path):
+    for name in ("index.html", "about.html", "guide/index.html", "guide/a.html", "data/x.json"):
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_text("x")
+    base = "https://talkaboutme.github.io/ontong_oil_list/"
+    assert ic.page_urls(tmp_path, base) == [base, base + "about.html", base + "guide/", base + "guide/a.html"]
+
+
+def test_sitemap_lists_every_url_with_lastmod():
+    xml = ic.sitemap_xml(["https://a.b/x/", "https://a.b/x/g&h.html"], "2026-12-05")
+    assert xml.startswith('<?xml version="1.0" encoding="UTF-8"?>')
+    assert "<loc>https://a.b/x/</loc><lastmod>2026-12-05</lastmod>" in xml
+    assert "g&amp;h.html" in xml
 
 
 DATA = {

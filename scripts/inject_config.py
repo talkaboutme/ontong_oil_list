@@ -2,6 +2,7 @@
 
 환경 변수: KAKAO_JS_KEY, ADSENSE_CLIENT(ca-pub-…), ADSENSE_SLOT(숫자). 광고 값이 없으면 광고 칸을 만들지 않는다.
 """
+import datetime
 import html as htmllib
 import json
 import os
@@ -94,6 +95,24 @@ def prerender(html, data):
     return html.replace("<!--STATIONS_LIST-->", "".join(items) or '<li class="empty">주유소 정보를 불러오는 중…</li>')
 
 
+SITE_URL = "https://talkaboutme.github.io/ontong_oil_list/"
+
+
+def page_urls(root, base):
+    """root 아래 모든 .html 페이지의 공개 주소 (index.html은 폴더 주소로)."""
+    urls = []
+    for page in sorted(pathlib.Path(root).rglob("*.html")):
+        rel = page.relative_to(root).as_posix()
+        urls.append(base + (rel[: -len("index.html")] if rel.endswith("index.html") else rel))
+    return sorted(urls)
+
+
+def sitemap_xml(urls, today):
+    rows = "".join(f"<url><loc>{htmllib.escape(u)}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + "</urlset>\n")
+
+
 def main():
     src, dst = ROOT / "site", ROOT / "_site"
     if dst.exists():
@@ -104,9 +123,13 @@ def main():
     client, slot = os.environ.get("ADSENSE_CLIENT"), os.environ.get("ADSENSE_SLOT")
     data_file = dst / "data" / "stations.json"
     data = json.loads(data_file.read_text(encoding="utf-8")) if data_file.exists() else {}
-    for page in dst.glob("*.html"):  # 카카오 키·애드센스 코드(자리가 있는 페이지만), 첫 화면에 주유소 목록 미리 넣기
+    for page in dst.rglob("*.html"):  # 카카오 키·애드센스 코드(자리가 있는 페이지만), 첫 화면에 주유소 목록 미리 넣기
         text = render(page.read_text(encoding="utf-8"), key, client, slot)
         page.write_text(prerender(text, data), encoding="utf-8")
+    today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date().isoformat()
+    base = os.environ.get("SITE_URL") or SITE_URL  # 개인 도메인을 연결하면 저장소 변수 SITE_URL로 바꾼다
+    base = base if base.endswith("/") else base + "/"
+    (dst / "sitemap.xml").write_text(sitemap_xml(page_urls(dst, base), today), encoding="utf-8")
     ads = "배너 켜짐" if _ok(SAFE_CLIENT, client) and _ok(SAFE_SLOT, slot) else ("사이트 확인 코드만" if _ok(SAFE_CLIENT, client) else "꺼짐")
     print(f"::notice title=site::카카오 키 {'있음' if _ok(SAFE_KEY, key) else '없음(지도 안 뜸)'}, 광고 {ads}")
     if not (dst / "data" / "stations.json").exists():

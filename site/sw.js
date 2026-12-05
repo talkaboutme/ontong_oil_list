@@ -1,6 +1,6 @@
 // 화면 틀은 미리 저장해 두고(오프라인), 우리 사이트 파일은 늘 서버에 새 판인지 물어 받는다.
 // GitHub Pages는 10분 캐시를 걸어 두므로 cache: 'no-cache'로 확인해야 배포 직후 옛 app.js가 섞이지 않는다.
-const VERSION = 'v18';
+const VERSION = 'v19';
 const SHELL = ['./', 'index.html', 'app.js', 'lib.js', 'style.css', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'about.html', 'privacy.html'];
 

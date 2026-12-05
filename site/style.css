@@ -31,13 +31,16 @@ body[data-ad="1"] .ad {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   padding: 0 12px; background: var(--teal); color: #fff;
 }
-.title { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 17px; font-weight: 700; }
+.title { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 17px; font-weight: 700; min-width: 0; white-space: nowrap; }
+.title img { flex: none; }
+@media (max-width: 380px) { .title { font-size: 15px; gap: 6px; } .bar-actions { gap: 4px; } }
 .title img { border-radius: 7px; background: #fff; }
 .bar-actions { display: flex; align-items: center; gap: 6px; }
 .icon-btn.only { padding: 7px; }
+.icon-btn span { white-space: nowrap; }
 .icon-btn {
   display: flex; align-items: center; gap: 4px; padding: 6px 10px; border: 0; border-radius: 999px;
-  background: rgba(255, 255, 255, .16); color: #fff; font-size: 14px;
+  background: rgba(255, 255, 255, .16); color: #fff; font-size: 14px; text-decoration: none;
 }
 
 /* 네이버 지도처럼: 지도가 화면 전체, 목록은 아래에서 끌어 올리는 칸(화면 절반까지) */

@@ -1,0 +1,25 @@
+/* 이용 안내·주유 가이드 같은 글 페이지 공통 모양 */
+body{padding:0;overflow:auto;word-break:keep-all}
+main.article{position:static;max-width:720px;margin:0 auto;padding:20px 18px 48px;line-height:1.8;font-size:15px;background:none}
+.article h1{font-size:22px;line-height:1.4;margin:10px 0 6px}
+.article h2{font-size:17px;margin:32px 0 8px}
+.article h3{font-size:15px;margin:18px 0 4px}
+.article a{color:#1f7a6e}
+.article ul,.article ol{padding-left:20px}
+.article li{margin:4px 0}
+.article .crumb{font-size:13px;color:#69737a}
+.article .crumb a{margin-right:6px}
+.article .byline{color:#69737a;font-size:13px;margin:0 0 18px}
+.article .lead{font-size:16px}
+.article .box{margin:12px 0;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid #e3e7ea}
+.article .box table{width:100%;border-collapse:collapse;font-size:13px}
+.article .box th,.article .box td{padding:6px 3px;border-bottom:1px solid #eef1f3;text-align:right;white-space:nowrap}
+.article .box th:first-child,.article .box td:first-child{text-align:left;white-space:normal}
+.article .box tr:last-child td{border-bottom:0}
+.article .tip{margin:14px 0;padding:10px 14px;border-left:4px solid #1f7a6e;background:#eef7f5;border-radius:0 10px 10px 0}
+.article .note{color:#69737a;font-size:13px}
+.article .cards{list-style:none;padding:0}
+.article .cards li{margin:10px 0;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid #e3e7ea}
+.article .cards a{font-weight:700;font-size:16px;text-decoration:none}
+.article .cards p{margin:4px 0 0;color:#454d52;font-size:14px}
+.article .more{margin-top:36px;padding-top:14px;border-top:1px solid #e3e7ea;font-size:14px}
