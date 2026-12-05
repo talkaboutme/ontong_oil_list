@@ -131,3 +131,9 @@ def test_search_console_verification_file_is_served():
     files = list(SITE.glob("google*.html"))
     assert len(files) == 1
     assert files[0].read_text().strip() == f"google-site-verification: {files[0].name}"
+
+
+def test_robots_txt_allows_crawling_and_points_to_the_sitemap():
+    robots = (SITE / "robots.txt").read_text()
+    assert "Disallow: /\n" not in robots
+    assert "Sitemap: https://talkaboutme.site/sitemap.xml" in robots
