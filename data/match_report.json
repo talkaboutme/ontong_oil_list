@@ -7,9 +7,9 @@
  ],
  "merged": 11,
  "by_match": {
-  "jibun": 2,
   "road": 74,
   "phone": 3,
-  "geocode": 8
+  "geocode": 8,
+  "jibun": 1
  }
 }
