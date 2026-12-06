@@ -39,7 +39,7 @@ jobs:
           node-version: "22"
       - name: 테스트
         run: |
-          pip install -q pyproj pytest
+          pip install -q -r requirements-dev.txt
           python -m pytest tests -q
           node --test site/tests/*.test.mjs
       - name: 기름값 수집과 매칭

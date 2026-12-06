@@ -1,1 +1,2 @@
 pytest>=8
+pyproj>=3.6
