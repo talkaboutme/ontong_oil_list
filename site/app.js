@@ -1,5 +1,5 @@
 import {
-  sortStations, effectivePrice, formatPrice, formatDistance, orNone, navLinks, installMode, shouldAsk,
+  track, sortStations, effectivePrice, formatPrice, formatDistance, orNone, navLinks, installMode, shouldAsk,
   pinLabel, focusBox, sellsFuel, FUELS, telHref, sheetStop, locationStatus, installHelp, anchorInsets, onLateLocation, locateWithRetry, geoErrorText,
 } from './lib.js';
 
@@ -333,6 +333,7 @@ function detailEl(s) {
     btn.className = 'copy-btn';
     btn.textContent = '복사';
     const copy = async () => {
+      track(window, 'copy_address');
       const ok = await copyText(s.address);
       toast(ok ? '주소를 복사했어요. 길안내 앱 검색창에 붙여 넣으세요.' : '복사하지 못했어요. 주소를 길게 눌러 복사해 주세요.');
     };
@@ -349,6 +350,7 @@ function detailEl(s) {
     a.href = href;
     a.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg>';
     a.append(` ${s.phone} 전화 걸기`);
+    a.addEventListener('click', () => track(window, 'call'));
     tel.appendChild(a);
   } else tel.textContent = '없음';
   const links = navLinks(s, PAGE_URL, IS_ANDROID);
@@ -356,6 +358,7 @@ function detailEl(s) {
     const link = links[a.dataset.app];
     a.href = link.primary;
     a.addEventListener('click', (e) => {
+      track(window, 'navigate', { app: a.dataset.app });
       if (IS_ANDROID) return; // intent URL이 앱이 없을 때 알아서 대체 주소로 간다
       e.preventDefault();
       openWithFallback(link.primary, link.fallback);
@@ -524,6 +527,7 @@ function watchAnchorAds() {
 
 // ---------- 공유 ----------
 async function share() {
+  track(window, 'share');
   const data = { title: '온통대전 캐시백 주유소', text: '온통대전 캐시백 되는 주유소를 가까운 순·최저가 순으로', url: PAGE_URL };
   try {
     if (navigator.share) return await navigator.share(data);
@@ -559,6 +563,7 @@ function currentInstallMode() {
 
 // 홈 화면에 추가 실행 (첫 화면 안내와 설정에서 같이 씀)
 async function doInstall(mode) {
+  track(window, 'install_click', { mode });
   if (mode === 'prompt' && deferredPrompt) {
     deferredPrompt.prompt();
     await deferredPrompt.userChoice.catch(() => null);
@@ -682,7 +687,7 @@ function applyStartLocation(o) {
 async function start() {
   for (const b of document.querySelectorAll('.chips button')) b.addEventListener('click', () => { state.modeTouched = true; setMode(b.dataset.mode); });
   $('share').addEventListener('click', share);
-  for (const b of document.querySelectorAll('.fuel button')) b.addEventListener('click', () => setFuel(b.dataset.fuel));
+  for (const b of document.querySelectorAll('.fuel button')) b.addEventListener('click', () => { track(window, 'fuel_switch', { fuel: b.dataset.fuel }); setFuel(b.dataset.fuel); });
   $('locate').addEventListener('click', goToMe);
   initSheet();
   watchAnchorAds();

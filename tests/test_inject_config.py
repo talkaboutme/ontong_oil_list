@@ -137,3 +137,23 @@ def test_robots_txt_allows_crawling_and_points_to_the_sitemap():
     robots = (SITE / "robots.txt").read_text()
     assert "Disallow: /\n" not in robots
     assert "Sitemap: https://talkaboutme.site/sitemap.xml" in robots
+
+
+def test_analytics_adds_gtag_for_a_valid_measurement_id_only():
+    page = "<head>\n<!--ANALYTICS-->\n</head>"
+    out = ic.analytics(page, "G-M8704M5YLV")
+    assert "https://www.googletagmanager.com/gtag/js?id=G-M8704M5YLV" in out
+    assert "gtag('config', 'G-M8704M5YLV')" in out and "<!--ANALYTICS-->" not in out
+    for bad in ("", None, "G-bad id", "UA-12345-1", "G-<script>"):
+        assert ic.analytics(page, bad) == page
+
+
+def test_every_page_has_a_place_for_analytics():
+    for page in sorted(SITE.rglob("*.html")):
+        if page.name.startswith("google"):
+            continue
+        assert "<!--ANALYTICS-->" in page.read_text(encoding="utf-8"), page.name
+
+
+def test_default_measurement_id_is_the_talkaboutme_site_stream():
+    assert ic.GA_ID == "G-M8704M5YLV"

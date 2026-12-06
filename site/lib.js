@@ -213,3 +213,10 @@ export function telHref(phone) {
   const digits = (phone || '').replace(/[^\d+]/g, '');
   return digits.length >= 7 ? `tel:${digits}` : null;
 }
+
+// 방문자 통계(GA4)에 버튼 이벤트를 보낸다. 통계 코드가 없거나 막혀 있어도 화면은 그대로 동작해야 한다.
+export function track(win, name, params) {
+  try {
+    if (typeof win.gtag === 'function') win.gtag('event', name, params);
+  } catch (e) { /* 광고·추적 차단기 등 */ }
+}

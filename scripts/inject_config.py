@@ -96,6 +96,19 @@ def prerender(html, data):
 
 
 SITE_URL = "https://talkaboutme.site/"
+GA_ID = "G-M8704M5YLV"  # 구글 애널리틱스 4 '온통주유 웹' 스트림 측정 ID (공개되는 값)
+SAFE_GA = re.compile(r"G-[A-Z0-9]{4,14}")
+
+
+def analytics(html, ga_id):
+    """방문자 통계(GA4) 코드를 <!--ANALYTICS--> 자리에 넣는다. 측정 ID 모양이 아니면 그대로 둔다."""
+    if not ga_id or not SAFE_GA.fullmatch(ga_id):
+        return html
+    tag = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={ga_id}"></script>\n'
+           "  <script>window.dataLayer = window.dataLayer || [];"
+           "function gtag(){dataLayer.push(arguments);}"
+           f"gtag('js', new Date());gtag('config', '{ga_id}');</script>")
+    return html.replace("<!--ANALYTICS-->", tag)
 
 
 def page_urls(root, base):
@@ -127,6 +140,7 @@ def main():
     data = json.loads(data_file.read_text(encoding="utf-8")) if data_file.exists() else {}
     for page in dst.rglob("*.html"):  # 카카오 키·애드센스 코드(자리가 있는 페이지만), 첫 화면에 주유소 목록 미리 넣기
         text = render(page.read_text(encoding="utf-8"), key, client, slot)
+        text = analytics(text, os.environ.get("GA_ID") or GA_ID)
         page.write_text(prerender(text, data), encoding="utf-8")
     today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date().isoformat()
     base = os.environ.get("SITE_URL") or SITE_URL  # 개인 도메인을 연결하면 저장소 변수 SITE_URL로 바꾼다

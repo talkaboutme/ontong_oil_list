@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   distanceKm, sortStations, effectivePrice, formatPrice, formatDistance, orNone,
-  navLinks, installMode, shouldAsk, pinLabel, focusBox, sellsFuel, FUELS, telHref, sheetStop, locationStatus, installHelp, anchorInsets, onLateLocation, locateWithRetry, geoErrorText,
+  track, navLinks, installMode, shouldAsk, pinLabel, focusBox, sellsFuel, FUELS, telHref, sheetStop, locationStatus, installHelp, anchorInsets, onLateLocation, locateWithRetry, geoErrorText,
 } from '../lib.js';
 
 const CITY_HALL = { lat: 36.3504, lng: 127.3845 };
@@ -210,4 +210,13 @@ test('locateWithRetry: 두 번 시도의 제한 시간을 합쳐 30초', async (
   await locateWithRetry((o) => { opts.push(o); return Promise.reject({ code: 3 }); });
   assert.equal(opts.length, 2);
   assert.equal(opts[0].timeout + opts[1].timeout, 30000);
+});
+
+
+test('track은 gtag가 있을 때만 이벤트를 보낸다', () => {
+  const calls = [];
+  track({ gtag: (...a) => calls.push(a) }, 'navigate', { app: 'tmap' });
+  assert.deepEqual(calls, [['event', 'navigate', { app: 'tmap' }]]);
+  assert.doesNotThrow(() => track({}, 'call'));
+  assert.doesNotThrow(() => track({ gtag: () => { throw new Error('blocked'); } }, 'call'));
 });
