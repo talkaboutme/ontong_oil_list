@@ -1,20 +1,14 @@
 {
   "schema": 1,
-  "scanned_at": "2026-12-01T17:57:02+09:00",
-  "source": "data/raw/scan-20261201-173817.json",
-  "count": 293,
+  "scanned_at": "2026-12-06T16:53:38+09:00",
+  "source": "data/raw/scan-20261206-164514.json",
+  "count": 292,
   "stations": [
     {
       "name": "(유)용명에너지 신대전셀프주유소",
       "phone": null,
       "address": "대전 서구 도산로213",
       "cashback": false
-    },
-    {
-      "name": "(자)유한가스",
-      "phone": "042-222-2700",
-      "address": "대전 중구 중촌동198-1번지 198-2",
-      "cashback": true
     },
     {
       "name": "(주) 뉴월드에너지",
@@ -251,18 +245,6 @@
       "cashback": false
     },
     {
-      "name": "(주)제트에너지서대전주유소",
-      "phone": "042-825-5123",
-      "address": "대전 유성구 계백로212",
-      "cashback": false
-    },
-    {
-      "name": "(주)중앙그린에너지2호점",
-      "phone": "042-931-0771",
-      "address": "대전 대덕구 신탄진로485",
-      "cashback": false
-    },
-    {
       "name": "(주)태석",
       "phone": "042-673-1230",
       "address": "대전 대덕구 한밭대로1180",
@@ -482,6 +464,18 @@
       "name": "SK네트웍스(주)첨단주유소",
       "phone": "042-861-6708",
       "address": "대전 유성구 가정로27",
+      "cashback": false
+    },
+    {
+      "name": "SK네트웍스(주)호성주유소",
+      "phone": "042-932-4611",
+      "address": "대전 대덕구 신탄진로681번길22",
+      "cashback": false
+    },
+    {
+      "name": "SK에너지(주) 교촌주유소",
+      "phone": "042-546-8811",
+      "address": "대전 유성구 유성대로142",
       "cashback": false
     },
     {
@@ -813,12 +807,6 @@
       "phone": null,
       "address": "대전 서구 도산로123",
       "cashback": false
-    },
-    {
-      "name": "도서관셀프주유소",
-      "phone": "042-581-2148",
-      "address": "대전 중구 보문산로353",
-      "cashback": true
     },
     {
       "name": "동광장셀프주유소",
@@ -1646,6 +1634,12 @@
       "name": "한솔주유소",
       "phone": "042-622-6680",
       "address": "대전 대덕구 한밭대로1036",
+      "cashback": true
+    },
+    {
+      "name": "합자회사 유한가스",
+      "phone": "042-222-2700",
+      "address": "대전 중구 유등천동로780",
       "cashback": true
     },
     {
