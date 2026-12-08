@@ -324,8 +324,8 @@
   "lpg": null
  },
  "A0016582": {
-  "gasoline": 2199,
-  "diesel": 2199,
+  "gasoline": 1829,
+  "diesel": 1819,
   "premium": null,
   "lpg": null
  },
@@ -552,7 +552,7 @@
   "lpg": null
  },
  "A0016453": {
-  "gasoline": 1825,
+  "gasoline": 1828,
   "diesel": 1813,
   "premium": null,
   "lpg": null
@@ -1176,7 +1176,7 @@
   "lpg": null
  },
  "A0017449": {
-  "gasoline": 1813,
+  "gasoline": 1809,
   "diesel": 1807,
   "premium": null,
   "lpg": null
