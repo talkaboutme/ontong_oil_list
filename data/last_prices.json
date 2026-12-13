@@ -205,7 +205,7 @@
  },
  "A0014040": {
   "gasoline": 1816,
-  "diesel": 1809,
+  "diesel": 1788,
   "premium": null,
   "lpg": null
  },
@@ -324,8 +324,8 @@
   "lpg": null
  },
  "A0016582": {
-  "gasoline": 2199,
-  "diesel": 2199,
+  "gasoline": 1829,
+  "diesel": 1819,
   "premium": null,
   "lpg": null
  },
@@ -450,8 +450,8 @@
   "lpg": null
  },
  "A0016757": {
-  "gasoline": 1805,
-  "diesel": 1805,
+  "gasoline": 1795,
+  "diesel": 1795,
   "premium": null,
   "lpg": null
  },
@@ -510,8 +510,8 @@
   "lpg": null
  },
  "A0016435": {
-  "gasoline": 1797,
-  "diesel": 1799,
+  "gasoline": 1787,
+  "diesel": 1789,
   "premium": null,
   "lpg": null
  },
@@ -732,7 +732,7 @@
   "lpg": null
  },
  "A0016513": {
-  "gasoline": 1859,
+  "gasoline": 1825,
   "diesel": 1859,
   "premium": null,
   "lpg": null
@@ -750,8 +750,8 @@
   "lpg": null
  },
  "A0017444": {
-  "gasoline": 1829,
-  "diesel": 1814,
+  "gasoline": 1782,
+  "diesel": 1782,
   "premium": 2250,
   "lpg": null
  },
@@ -792,8 +792,8 @@
   "lpg": null
  },
  "A0017447": {
-  "gasoline": 1808,
-  "diesel": 1794,
+  "gasoline": 1784,
+  "diesel": 1773,
   "premium": null,
   "lpg": null
  },
@@ -858,8 +858,8 @@
   "lpg": null
  },
  "A0016469": {
-  "gasoline": 1809,
-  "diesel": 1809,
+  "gasoline": 1779,
+  "diesel": 1779,
   "premium": null,
   "lpg": null
  },
@@ -948,8 +948,8 @@
   "lpg": null
  },
  "A0014443": {
-  "gasoline": 1847,
-  "diesel": 1847,
+  "gasoline": 1814,
+  "diesel": 1792,
   "premium": null,
   "lpg": null
  },
@@ -996,8 +996,8 @@
   "lpg": null
  },
  "A0017442": {
-  "gasoline": 1797,
-  "diesel": 1796,
+  "gasoline": 1782,
+  "diesel": 1782,
   "premium": null,
   "lpg": null
  },
@@ -1020,8 +1020,8 @@
   "lpg": null
  },
  "A0016876": {
-  "gasoline": 1815,
-  "diesel": 1809,
+  "gasoline": 1799,
+  "diesel": 1799,
   "premium": null,
   "lpg": null
  },
@@ -1056,8 +1056,8 @@
   "lpg": null
  },
  "A0013942": {
-  "gasoline": 1879,
-  "diesel": 1839,
+  "gasoline": 1799,
+  "diesel": 1799,
   "premium": null,
   "lpg": null
  },
