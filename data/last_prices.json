@@ -36,8 +36,8 @@
   "lpg": null
  },
  "A0013672": {
-  "gasoline": 1853,
-  "diesel": 1843,
+  "gasoline": 1793,
+  "diesel": 1793,
   "premium": null,
   "lpg": null
  },
@@ -162,8 +162,8 @@
   "lpg": null
  },
  "A0014103": {
-  "gasoline": 1809,
-  "diesel": 1800,
+  "gasoline": 1775,
+  "diesel": 1785,
   "premium": null,
   "lpg": null
  },
@@ -324,8 +324,8 @@
   "lpg": null
  },
  "A0016582": {
-  "gasoline": 1829,
-  "diesel": 1819,
+  "gasoline": 2199,
+  "diesel": 2199,
   "premium": null,
   "lpg": null
  },
@@ -408,7 +408,7 @@
   "lpg": null
  },
  "A0014108": {
-  "gasoline": 1825,
+  "gasoline": 1805,
   "diesel": 1815,
   "premium": null,
   "lpg": null
@@ -451,13 +451,13 @@
  },
  "A0016757": {
   "gasoline": 1805,
-  "diesel": 1818,
+  "diesel": 1805,
   "premium": null,
   "lpg": null
  },
  "A0016789": {
-  "gasoline": 1797,
-  "diesel": 1786,
+  "gasoline": 1787,
+  "diesel": 1776,
   "premium": null,
   "lpg": null
  },
@@ -492,7 +492,7 @@
   "lpg": null
  },
  "A0032662": {
-  "gasoline": 1819,
+  "gasoline": 1797,
   "diesel": 1786,
   "premium": 2260,
   "lpg": null
@@ -504,8 +504,8 @@
   "lpg": null
  },
  "A0016760": {
-  "gasoline": 1829,
-  "diesel": 1819,
+  "gasoline": 1797,
+  "diesel": 1787,
   "premium": null,
   "lpg": null
  },
@@ -582,8 +582,8 @@
   "lpg": null
  },
  "A0016783": {
-  "gasoline": 1809,
-  "diesel": 1813,
+  "gasoline": 1779,
+  "diesel": 1799,
   "premium": null,
   "lpg": 1315
  },
@@ -924,8 +924,8 @@
   "lpg": null
  },
  "A0016857": {
-  "gasoline": 1858,
-  "diesel": 1838,
+  "gasoline": 1829,
+  "diesel": 1819,
   "premium": null,
   "lpg": null
  },
@@ -942,8 +942,8 @@
   "lpg": null
  },
  "A0016545": {
-  "gasoline": 1835,
-  "diesel": 1824,
+  "gasoline": 1823,
+  "diesel": 1813,
   "premium": null,
   "lpg": null
  },
@@ -1092,7 +1092,7 @@
   "lpg": null
  },
  "A0016761": {
-  "gasoline": 1807,
+  "gasoline": 1797,
   "diesel": 1795,
   "premium": null,
   "lpg": null
@@ -1182,8 +1182,8 @@
   "lpg": null
  },
  "A0033110": {
-  "gasoline": 1809,
-  "diesel": 1798,
+  "gasoline": 1782,
+  "diesel": 1789,
   "premium": 2250,
   "lpg": null
  },
