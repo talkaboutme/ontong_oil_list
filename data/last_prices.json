@@ -12,7 +12,7 @@
   "lpg": null
  },
  "A0013977": {
-  "gasoline": 1796,
+  "gasoline": 1778,
   "diesel": 1789,
   "premium": 2249,
   "lpg": null
@@ -108,7 +108,7 @@
   "lpg": null
  },
  "A0013949": {
-  "gasoline": 1771,
+  "gasoline": 1764,
   "diesel": 1762,
   "premium": 2195,
   "lpg": null
@@ -696,19 +696,19 @@
   "lpg": null
  },
  "A0016806": {
-  "gasoline": 1796,
+  "gasoline": 1778,
   "diesel": 1789,
   "premium": 2299,
   "lpg": null
  },
  "A0016817": {
-  "gasoline": 1805,
+  "gasoline": 1781,
   "diesel": 1799,
   "premium": null,
   "lpg": null
  },
  "A0016788": {
-  "gasoline": 1805,
+  "gasoline": 1781,
   "diesel": 1799,
   "premium": 2249,
   "lpg": null
@@ -792,7 +792,7 @@
   "lpg": null
  },
  "A0017433": {
-  "gasoline": 1774,
+  "gasoline": 1764,
   "diesel": 1769,
   "premium": null,
   "lpg": null
@@ -804,7 +804,7 @@
   "lpg": null
  },
  "A0016819": {
-  "gasoline": 1791,
+  "gasoline": 1774,
   "diesel": 1786,
   "premium": 2299,
   "lpg": null
@@ -870,7 +870,7 @@
   "lpg": null
  },
  "A0032990": {
-  "gasoline": 1818,
+  "gasoline": 1759,
   "diesel": 1809,
   "premium": 2270,
   "lpg": null
@@ -882,7 +882,7 @@
   "lpg": null
  },
  "A0016826": {
-  "gasoline": 1798,
+  "gasoline": 1778,
   "diesel": 1789,
   "premium": 2299,
   "lpg": null
@@ -943,7 +943,7 @@
  },
  "A0014443": {
   "gasoline": 1838,
-  "diesel": 1898,
+  "diesel": 1838,
   "premium": null,
   "lpg": null
  },
@@ -978,7 +978,7 @@
   "lpg": null
  },
  "A0016840": {
-  "gasoline": 1791,
+  "gasoline": 1774,
   "diesel": 1786,
   "premium": 2299,
   "lpg": null
@@ -1098,8 +1098,8 @@
   "lpg": null
  },
  "A0013945": {
-  "gasoline": 1795,
-  "diesel": 1785,
+  "gasoline": 1793,
+  "diesel": 1782,
   "premium": null,
   "lpg": null
  },
@@ -1281,7 +1281,7 @@
   "gasoline": null,
   "diesel": null,
   "premium": null,
-  "lpg": 1164
+  "lpg": 1144
  },
  "A0013869": {
   "gasoline": null,
